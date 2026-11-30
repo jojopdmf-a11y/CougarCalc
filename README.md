@@ -31,30 +31,19 @@ npm run deploy   # requires Cloudflare auth + wrangler
 | [docs/preview/](docs/preview/) | HTML mock reference |
 | [public/apps/](public/apps/) | App screenshots |
 
-## Routes (stubbed)
+## Routes
 
-- `/` home scaffold
-- `/apps`, `/apps/podcast-stripper`, `/apps/fixer-mixer`, `/apps/lil-leveler`
+- `/` PodParlor (coming soon) and a link to the free tools
+- `/apps`, `/apps/the-strip`, `/apps/the-decks`, `/apps/the-cut`, `/apps/the-roof`
 - `/tools`, `/audio-live-sound/*`, `/guitar-building/*`
 - `/guitar-building/visualizer` — free in-browser 3D electric guitar spike (Three.js)
-- `/about`, `/buy`
+- `/about`, `/buy` (waitlist only)
 
-## Pricing (Paddle sandbox, already created elsewhere)
+## PodParlor
 
-| Product | USD |
-| --- | --- |
-| Podcast Stripper | $25 |
-| Fixer Mixer | $25 |
-| Lil Leveler | $15 |
-| Podcast Suite | $49 |
+Coming soon. Native macOS 14+ apps for Apple Silicon that run locally on your Mac. The Lounge is the hub. The rooms are TheStrip, TheDecks, TheCut, and TheRoof. TheValet is the Lounge’s project file list.
 
-## Paddle checkout (sandbox)
-
-See [docs/PADDLE-CHECKOUT.md](docs/PADDLE-CHECKOUT.md).
-
-- `/buy` overlay checkout for CougarCalc apps (MemoryMap credits live on the MemoryMap site)
-- Per-app Buy buttons on product pages
-- Requires `.env.local` with `VITE_PADDLE_CLIENT_TOKEN`
+Nothing on these pages is for sale. Join the list with `mailto:hello@cougarcalc.com` (subject `PodParlor waitlist`). `src/lib/paddle.ts` is unchanged and is not called from these pages.
 
 ## Free tools
 
@@ -62,7 +51,7 @@ See [docs/FREE-TOOLS.md](docs/FREE-TOOLS.md). Needs Grokbot Calc pack handoff be
 
 ## Next build pass
 
-1. Implement homepage from kickoff + preview HTML.
-2. Product pages with buy CTAs.
+1. PodParlor stays coming soon until it is actually for sale.
+2. Do not add prices or checkout to the PodParlor pages.
 3. Connect free-tools pack under locked path prefixes.
 4. Staging deploy, then DNS when green-lit.

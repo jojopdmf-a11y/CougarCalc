@@ -154,3 +154,193 @@ button:disabled,
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.site-header a.btn:hover,
+.podparlor a.btn:hover {
+  text-decoration: none;
+}
+
+.podparlor {
+  padding: 48px 0 72px;
+}
+
+.podparlor .kicker {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.podparlor h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.podparlor h2 {
+  margin: 40px 0 14px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.podparlor .lede {
+  margin: 0 0 10px;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.podparlor-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.podparlor-mark .tile {
+  display: grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 0.24em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72em;
+  letter-spacing: 0;
+}
+
+.podparlor-mark .accent {
+  color: var(--accent);
+}
+
+.podparlor .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 0;
+}
+
+.room-name {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.room-name .the {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.lede .room-name .the {
+  color: color-mix(in srgb, var(--text) 42%, var(--text-muted));
+}
+
+.room-name .word {
+  color: var(--text);
+}
+
+.preview-figure {
+  margin: 28px 0 0;
+}
+
+.preview-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: #000;
+  box-shadow: var(--glow-cyan);
+}
+
+.preview-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--glow-cyan);
+}
+
+.room-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.room-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.room-card h3 {
+  margin: 12px 0 4px;
+  font-size: 1.15rem;
+}
+
+.room-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.room-sections {
+  display: grid;
+  gap: 36px;
+}
+
+.room-section h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.room-section h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.room-section h3 a:hover {
+  text-decoration: none;
+}
+
+.room-section > p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.soon {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

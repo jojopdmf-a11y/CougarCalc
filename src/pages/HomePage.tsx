@@ -1,85 +1,49 @@
 import { Link } from 'react-router-dom'
-import { StubPage } from '../components/StubPage'
-
-const apps = [
-  {
-    name: 'Podcast Stripper',
-    path: '/apps/podcast-stripper',
-    blurb: 'Stereo mix → speaker tracks + music.',
-    image: '/apps/podcast-stripper.png',
-  },
-  {
-    name: 'Fixer Mixer',
-    path: '/apps/fixer-mixer',
-    blurb: 'Stems → polish → bounce.',
-    image: '/apps/fixer-mixer.png',
-  },
-  {
-    name: 'Lil Leveler',
-    path: '/apps/lil-leveler',
-    blurb: 'Final mix → platform loudness.',
-    image: '/apps/lil-leveler.png',
-  },
-]
+import { loungeShot, rooms } from '../podparlor'
+import { JoinListLink, PodParlorMark, PreviewFigure, RoomName } from '../components/podparlor'
 
 export function HomePage() {
   return (
-    <StubPage title="Podcast stems → polish → loudness">
-      <p>
-        Scaffold ready. Design pack is in <code>docs/</code>; screenshots are in{' '}
-        <code>public/apps/</code>. Full homepage follows <code>docs/CURSOR-KICKOFF.md</code>.
+    <div className="podparlor">
+      <p className="kicker">Coming soon</p>
+      <h1>
+        <PodParlorMark />
+      </h1>
+      <p className="lede">
+        PodParlor is a suite of native macOS 14+ apps for Apple Silicon. They run locally on your Mac.
       </p>
-      <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-        <Link className="btn btn-primary" to="/apps">
-          See the apps →
-        </Link>
+      <p className="lede">
+        The Lounge is the hub. <RoomName word="Valet" /> is the Lounge’s project file list.
+      </p>
+      <p className="lede">
+        Free calculators for guitar builders and live sound are on this site too.
+      </p>
+      <p className="cta-row">
+        <JoinListLink />
         <Link className="btn btn-ghost" to="/tools">
           Browse free tools
         </Link>
       </p>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: 16,
-          marginTop: 36,
-        }}
-      >
-        {apps.map((app) => (
-          <Link
-            key={app.path}
-            to={app.path}
-            style={{
-              display: 'block',
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-lg)',
-              padding: 12,
-              textDecoration: 'none',
-              color: 'inherit',
-              boxShadow: 'var(--glow-cyan)',
-            }}
-          >
+      <PreviewFigure shot={loungeShot} />
+      <h2>The rooms</h2>
+      <div className="room-grid">
+        {rooms.map((room) => (
+          <Link key={room.slug} className="room-card" to={room.path}>
             <img
-              src={app.image}
-              alt=""
-              style={{
-                width: '100%',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--border)',
-                aspectRatio: '16 / 10',
-                objectFit: 'cover',
-                objectPosition: 'top',
-                background: '#000',
-              }}
+              src={room.card.src}
+              width={room.card.width}
+              height={room.card.height}
+              alt={room.card.alt}
+              decoding="async"
             />
-            <h2 style={{ margin: '12px 0 4px', fontSize: '1.05rem', color: 'var(--text)' }}>
-              {app.name}
-            </h2>
-            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: 14 }}>{app.blurb}</p>
+            <h3>
+              <RoomName word={room.word} />
+            </h3>
+            <p>{room.job}</p>
+            <p className="soon">Coming soon</p>
           </Link>
         ))}
       </div>
-    </StubPage>
+    </div>
   )
 }
