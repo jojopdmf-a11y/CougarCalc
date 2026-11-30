@@ -1,10 +1,6 @@
 # Paddle sandbox checkout
 
-Overlay checkout is wired on:
-
-- `/buy` — CougarCalc apps only
-- `/apps/podcast-stripper`, `/apps/fixer-mixer`, `/apps/lil-leveler` — per-app Buy buttons
-- `/buy/success` — post-checkout thank-you page (UX only)
+PodParlor is coming soon. This site does not show prices, Buy buttons, or Paddle checkout for the podcast apps. `/buy` and `/buy/success` are waitlist pages. `src/lib/paddle.ts` is unchanged for anything else that still needs it.
 
 CougarCalc and MemoryMap are separate sites. They share one CougarCorp Paddle seller account (catalog, webhooks, client tokens). MemoryMap credit products stay in that account; they are not sold on this site.
 
@@ -19,19 +15,9 @@ VITE_PADDLE_ENV=sandbox
 
 Client token for this project: created as **CougarCalc site sandbox** in Paddle (`ctkn_…`). The `test_…` value lives in `.env.local` (gitignored).
 
-## Local test checklist
+## PodParlor
 
-1. `npm run dev`
-2. In [Paddle sandbox](https://sandbox-vendors.paddle.com/):
-   - **Checkout → Checkout settings → Default payment link** = `http://localhost:5173` (or your Vite URL)
-   - Website approval: localhost is fine in sandbox
-3. Open `/buy` → click **Buy** → complete with a [sandbox test card](https://developer.paddle.com/concepts/payment-methods/credit-debit-card#test-payment-credentials)
-4. You should land on `/buy/success`
-
-## Still TODO
-
-- Webhooks to grant CougarCalc licenses (do not trust the success page alone)
-- Live catalog + live client token when taking real money
+Do not wire checkout back onto the Lounge or the rooms while they are coming soon. The waitlist is a `mailto:` link, not a form backend.
 
 ## MemoryMap (same Paddle account, different site)
 

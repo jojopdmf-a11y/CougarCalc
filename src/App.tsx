@@ -3,8 +3,9 @@ import { lazy, Suspense } from 'react'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { StubPage } from './components/StubPage'
-import { AppProductPage } from './pages/AppProductPage'
+import { roomBySlug } from './podparlor'
 import { AppsIndexPage } from './pages/AppsIndexPage'
+import { PodParlorRoomPage } from './pages/PodParlorRoomPage'
 import { BuyPage } from './pages/BuyPage'
 import { BuySuccessPage } from './pages/BuySuccessPage'
 import { HomePage } from './pages/HomePage'
@@ -42,6 +43,13 @@ const GuitarVisualizerPage = lazy(() =>
   import('./pages/GuitarVisualizerPage').then((m) => ({ default: m.GuitarVisualizerPage })),
 )
 
+function PodParlorRoomRoute() {
+  const { slug = '' } = useParams()
+  const room = roomBySlug(slug)
+  if (!room) return <Navigate to="/apps" replace />
+  return <PodParlorRoomPage room={room} />
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -51,39 +59,10 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/apps" element={<AppsIndexPage />} />
-            <Route
-              path="/apps/podcast-stripper"
-              element={
-                <AppProductPage
-                  name="Podcast Stripper"
-                  blurb="Stereo mix → speaker tracks + music."
-                  image="/apps/podcast-stripper.png"
-                  catalogKey="stripper"
-                />
-              }
-            />
-            <Route
-              path="/apps/fixer-mixer"
-              element={
-                <AppProductPage
-                  name="Fixer Mixer"
-                  blurb="Stems → polish → bounce."
-                  image="/apps/fixer-mixer.png"
-                  catalogKey="mixer"
-                />
-              }
-            />
-            <Route
-              path="/apps/lil-leveler"
-              element={
-                <AppProductPage
-                  name="Lil Leveler"
-                  blurb="Final mix → platform loudness."
-                  image="/apps/lil-leveler.png"
-                  catalogKey="leveler"
-                />
-              }
-            />
+            <Route path="/apps/podcast-stripper" element={<Navigate to="/apps/the-strip" replace />} />
+            <Route path="/apps/fixer-mixer" element={<Navigate to="/apps/the-decks" replace />} />
+            <Route path="/apps/lil-leveler" element={<Navigate to="/apps/the-roof" replace />} />
+            <Route path="/apps/:slug" element={<PodParlorRoomRoute />} />
             <Route path="/tools" element={<ToolsIndexPage />} />
             <Route path="/audio-live-sound" element={<AudioHubPage />} />
             <Route path="/audio-live-sound/:slug" element={<AudioToolRoute />} />

@@ -31,20 +31,88 @@ async function settle() {
   })
 }
 
+const retiredNames = [
+  'Podcast Stripper',
+  'Fixer Mixer',
+  'Lil Leveler',
+  'PodStudio',
+  'PodStripper',
+  'PodProducer',
+  'PodLeveler',
+  'FixerMixer',
+  'LilLeveler',
+  'Podcast Suite',
+]
+
+function expectPodParlorWithoutCheckout() {
+  const text = document.body.textContent ?? ''
+  const html = document.body.innerHTML
+  expect(text).toContain('PodParlor')
+  expect(text).toContain('Join the list')
+  expect(text).not.toContain('ClubPod')
+  expect(html.toLowerCase()).not.toContain('clubpod')
+  expect(text).not.toContain('Buy')
+  expect(text).not.toMatch(/\$\d/)
+  for (const name of retiredNames) {
+    expect(text).not.toContain(name)
+  }
+}
+
 describe('existing routes stay mounted beside the calculators', () => {
   it('keeps home, apps, buy, and the guitar visualizer', async () => {
     renderAt('/')
-    expect(document.body.textContent).toContain('Podcast stems')
+    expect(document.body.textContent).toContain('TheStrip')
+    expect(document.body.textContent).toContain('TheDecks')
+    expect(document.body.textContent).toContain('TheCut')
+    expect(document.body.textContent).toContain('TheRoof')
+    expect(document.body.textContent).toContain('TheValet')
+    expect(document.body.textContent).toContain('Preview')
+    expectPodParlorWithoutCheckout()
 
     root?.unmount()
     document.body.innerHTML = ''
     renderAt('/apps')
-    expect(document.body.textContent).toContain('Podcast Stripper')
+    expect(document.body.textContent).toContain('The Lounge')
+    expect(document.body.textContent).toContain('TheStrip')
+    expectPodParlorWithoutCheckout()
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/apps/the-cut')
+    expect(document.body.textContent).toContain('chapter markers')
+    expectPodParlorWithoutCheckout()
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/apps/podcast-stripper')
+    await settle()
+    expect(document.body.textContent).toContain('Music/SFX')
+    expectPodParlorWithoutCheckout()
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/apps/fixer-mixer')
+    await settle()
+    expect(document.body.textContent).toContain('record-and-mix')
+    expectPodParlorWithoutCheckout()
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/apps/lil-leveler')
+    await settle()
+    expect(document.body.textContent).toContain('loudness')
+    expectPodParlorWithoutCheckout()
 
     root?.unmount()
     document.body.innerHTML = ''
     renderAt('/buy')
-    expect(document.body.textContent).toContain('Buy apps')
+    expect(document.body.textContent).toContain('Coming soon')
+    expectPodParlorWithoutCheckout()
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/buy/success')
+    expectPodParlorWithoutCheckout()
 
     root?.unmount()
     document.body.innerHTML = ''

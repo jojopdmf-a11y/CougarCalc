@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom'
-import { StubPage } from '../components/StubPage'
+import { JoinListLink } from '../components/podparlor'
 
 export function BuySuccessPage() {
   return (
-    <StubPage title="Thanks — payment received">
-      <p>
-        Sandbox checkout completed. This page is UX only; real license / credit fulfillment will
-        come from a Paddle webhook next.
+    <div className="podparlor">
+      <p className="kicker">PodParlor · Coming soon</p>
+      <h1>Coming soon</h1>
+      <p className="lede">
+        PodParlor is a suite of native macOS 14+ apps for Apple Silicon. They run locally on your Mac.
       </p>
-      <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-        <Link className="btn btn-primary" to="/buy">
-          Back to buy
-        </Link>
+      <p className="cta-row">
+        <JoinListLink />
         <Link className="btn btn-ghost" to="/apps">
-          See the apps
+          See the rooms
         </Link>
       </p>
-    </StubPage>
+    </div>
   )
 }

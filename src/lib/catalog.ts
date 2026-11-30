@@ -1,4 +1,7 @@
-/** CougarCalc sandbox Paddle catalog — price IDs verified via API. */
+/**
+ * Sandbox Paddle price IDs. Not rendered: PodParlor is coming soon, and these names are retired.
+ * lib/paddle.ts is unchanged for anything else that still needs checkout.
+ */
 
 export type CatalogItem = {
   key: string

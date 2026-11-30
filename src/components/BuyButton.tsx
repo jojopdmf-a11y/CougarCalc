@@ -1,3 +1,4 @@
+/** Not mounted. PodParlor is coming soon, so no page renders a checkout button. */
 import { openCheckout, usePaddle } from '../lib/paddle'
 
 type BuyButtonProps = {
