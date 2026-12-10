@@ -126,14 +126,16 @@ describe('existing routes stay mounted beside the calculators', () => {
     renderAt('/audio-live-sound')
     await settle()
     expect(window.location.pathname).toBe('/audio-live-sound/')
-    expect(document.body.textContent).toContain('12 / 12 tools')
+    expect(document.body.textContent).toContain('12 tools')
+    expect(document.body.textContent).not.toContain('prototype')
 
     root?.unmount()
     document.body.innerHTML = ''
     renderAt('/audio-live-sound/speaker-delay')
     await settle()
     expect(window.location.pathname).toBe('/audio-live-sound/speaker-delay/')
-    expect(document.body.textContent).toContain('Speaker delay / time-alignment')
+    expect(document.body.textContent).toContain('Speaker delay')
+    expect(document.body.textContent).not.toContain('prototype')
     expect(document.body.textContent).toContain('Geometric delay is valid at one seat.')
 
     root?.unmount()

@@ -59,7 +59,7 @@ export default function FretPositionCalc() {
 				<label><input type="radio" name="datum" value="nut" defaultChecked /> Nut face</label>
 				<label>
 					<input type="radio" name="datum" value="zero-fret" disabled />
-					Zero fret (not in this prototype)
+					Zero fret (not included)
 				</label>
 			</div>
 			<p className="hint">Distances are from the nut face. Zero-fret datum shift is not implemented here.</p>
@@ -78,7 +78,7 @@ export default function FretPositionCalc() {
 
 		<details className="drawer">
 			<summary>Fan / multi-scale</summary>
-			<p>Fan table not in this prototype. Parallel 12-TET only. SVG/DXF export is not in this prototype.</p>
+			<p>Fan table is not included. Parallel 12-TET only. SVG/DXF export is not included.</p>
 		</details>
 
 		<div className="errors" data-errors hidden role="alert">

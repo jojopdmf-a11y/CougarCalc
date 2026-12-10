@@ -43,7 +43,7 @@ const lede = 'Sagitta from radius, radius from sagitta, or conical Hartstein/Mot
 		<p>
 			In sagitta mode the large number is s, the height of the circular arc over chord l. Inverse mode returns r.
 			Conical mode returns Hartstein/Mottola Rx at Dx. Warmoth published nut/heel pairs are not listed because
-			they were not re-fetched for this prototype.
+			they were not re-checked.
 		</p>
 	</section>
 	<section className="prose">
@@ -86,7 +86,7 @@ const lede = 'Sagitta from radius, radius from sagitta, or conical Hartstein/Mot
 		<h3>Does the inverse recover r?</h3>
 		<p>Yes, from the same circle identities, within float64. Display rounding is three decimal inches or two decimal millimetres.</p>
 		<h3>Where are Warmoth 10–16 in pairs?</h3>
-		<p>Not re-fetched for this prototype, so not listed. They are not invented here.</p>
+		<p>Not re-checked, so not listed. They are not invented here.</p>
 		<h3>What is Hartstein/Mottola?</h3>
 		<p>A conical (compound) radius at distance Dx from the nut, using nut radius and two widths. That is the only cone in this tool.</p>
 	</section>
@@ -105,7 +105,7 @@ const lede = 'Sagitta from radius, radius from sagitta, or conical Hartstein/Mot
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Arc geometry and Hartstein/Mottola Rx only. Warmoth pairs are not invented. CougarCalc is a Phase 2 prototype.
+			Arc geometry and Hartstein/Mottola Rx only. Warmoth pairs are not invented.
 		</p>
 	</section>
 </ToolPageLayout>

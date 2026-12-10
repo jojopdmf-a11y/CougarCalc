@@ -106,7 +106,7 @@ const lede = 'Tension from unit weight, scale, and frequency. Fail closed if UW 
 			not a safety factor. The newton on the card is T = 4 μ L² f², not lbf × 4.448.
 		</p>
 		<h3>Is there a max-safe tension?</h3>
-		<p>No. This prototype does not give a neck, rod, or tuner limit.</p>
+		<p>No. This tool does not give a neck, rod, or tuner limit.</p>
 	</section>
 	<RelatedTools tools={related} intro="Other live guitar-building tools in this category. All twelve audio / live sound tools are live." />
 	<section className="prose sources">
@@ -122,8 +122,7 @@ const lede = 'Tension from unit weight, scale, and frequency. Fail closed if UW 
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Estimate from a cited unit weight only. Not a max-safe load. Wrong UW gives a wrong T. CougarCalc is a Phase 2
-			prototype.
+			Estimate from a cited unit weight only. Not a max-safe load. Wrong UW gives a wrong T.
 		</p>
 	</section>
 </ToolPageLayout>

@@ -97,7 +97,7 @@ const lede = 'Per-string T from the tension formula; total is the sum. Never a n
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Sum of cited per-string tensions only. Never a neck-safe rating. CougarCalc is a Phase 2 prototype.
+			Sum of cited per-string tensions only. Never a neck-safe rating.
 		</p>
 	</section>
 </ToolPageLayout>

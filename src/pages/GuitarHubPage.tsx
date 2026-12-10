@@ -7,7 +7,7 @@ import { GUITAR_CATEGORY, GUITAR_TOOLS, liveCount } from '../data/catalog.ts'
 import { SITE_NAME } from '../site.ts'
 
 const GUITAR_HUB_DESCRIPTION =
-  'Guitar-building calculators for CougarCalc Phase 2. Twelve tools live in this category.'
+  'Guitar-building calculators. Twelve tools.'
 
 export function GuitarHubPage() {
   const slash = useCanonicalSlash()
@@ -23,7 +23,7 @@ export function GuitarHubPage() {
     }
   }, [])
   if (slash) return <Navigate to={slash} replace />
-  const { live, total } = liveCount(GUITAR_TOOLS)
+  const { live } = liveCount(GUITAR_TOOLS)
   return (
     <div className="tool-col">
       <Breadcrumbs
@@ -36,7 +36,7 @@ export function GuitarHubPage() {
       <h1>{GUITAR_CATEGORY.title}</h1>
       <p className="lede">{GUITAR_CATEGORY.summary}</p>
       <p className="prose">
-        {live} / {total} tools · {live} live in this prototype.
+        {live} tools
       </p>
       <ToolIndex tools={GUITAR_TOOLS} />
       <p className="prose">

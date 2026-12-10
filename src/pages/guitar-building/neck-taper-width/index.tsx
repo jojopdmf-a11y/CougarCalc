@@ -92,8 +92,7 @@ const lede = 'Width at x from two measured stations. Linear only. Fender 1st/12t
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Linear interpolation of measured widths only. Fender 1st/12th table values are depth, not width. CougarCalc
-			is a Phase 2 prototype.
+			Linear interpolation of measured widths only. Fender 1st/12th table values are depth, not width.
 		</p>
 	</section>
 </ToolPageLayout>

@@ -20,7 +20,7 @@ export function AudioHubPage() {
     }
   }, [])
   if (slash) return <Navigate to={slash} replace />
-  const { live, total } = liveCount(AUDIO_TOOLS)
+  const { live } = liveCount(AUDIO_TOOLS)
   return (
     <div className="tool-col">
       <Breadcrumbs
@@ -33,7 +33,7 @@ export function AudioHubPage() {
       <h1>{AUDIO_CATEGORY.title}</h1>
       <p className="lede">{AUDIO_CATEGORY.summary}</p>
       <p className="prose">
-        {live} / {total} tools · {live} live in this prototype.
+        {live} tools
       </p>
       <ToolIndex tools={AUDIO_TOOLS} />
     </div>

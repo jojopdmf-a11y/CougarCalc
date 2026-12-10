@@ -60,7 +60,7 @@ export function bindScaleCompareForm(form: HTMLFormElement): void {
 			const row = PUBLISHED_SCALES.find((s) => s.id === id);
 			sourceEl.textContent = row
 				? row.source
-				: 'Chips are only the published rows in this prototype. No invented scales.';
+				: 'Chips are only the published rows. No invented scales.';
 			form.querySelectorAll<HTMLButtonElement>('[data-scale-chip]').forEach((c) => {
 				c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
 			});
@@ -70,7 +70,7 @@ export function bindScaleCompareForm(form: HTMLFormElement): void {
 
 	form.addEventListener('reset', () => {
 		compareId.value = '';
-		sourceEl.textContent = 'Chips are only the published rows in this prototype. No invented scales.';
+		sourceEl.textContent = 'Chips are only the published rows. No invented scales.';
 		form.querySelectorAll<HTMLButtonElement>('[data-scale-chip]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
 	});
 }

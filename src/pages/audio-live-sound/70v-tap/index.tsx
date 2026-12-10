@@ -82,7 +82,7 @@ const lede = 'Constant-voltage taps for BGM, paging, and under-balcony only. Fir
 		<h3>Why refuse fire alarm?</h3>
 		<p>
 			NFPA 72 and EN 54 speaker circuits have listed hardware, supervision, and intelligibility rules this
-			prototype will not pretend to satisfy. The refusal string is the whole answer — no Z, no I.
+			tool will not pretend to satisfy. The refusal string is the whole answer — no Z, no I.
 		</p>
 		<h3>Is this the same as speaker cable loss?</h3>
 		<p>No. Low-Z copper loops are the speaker-cable tool. This page is transformer taps on a constant-voltage line.</p>
@@ -103,7 +103,6 @@ const lede = 'Constant-voltage taps for BGM, paging, and under-balcony only. Fir
 		<h2>Disclaimer</h2>
 		<p>
 			BGM / paging / under-balcony arithmetic only. Fire-alarm is refused. Not a listed life-safety design.
-			CougarCalc is a Phase 2 prototype.
 		</p>
 	</section>
 </ToolPageLayout>

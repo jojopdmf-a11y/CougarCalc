@@ -9,13 +9,12 @@ export default function ToolIndex({ tools }: { tools: ToolEntry[] }) {
             <a href={tool.href}>
               <span className="title">{tool.title}</span>
               <p className="one-liner">{tool.summary}</p>
-              <span className="muted-status">Live in this prototype</span>
             </a>
           ) : (
             <>
               <span className="title">{tool.title}</span>
               <p className="one-liner">{tool.summary}</p>
-              <span className="muted-status">not in this prototype</span>
+              <span className="muted-status">Coming soon</span>
             </>
           )}
         </li>

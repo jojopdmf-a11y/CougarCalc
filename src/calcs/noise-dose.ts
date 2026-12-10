@@ -4,7 +4,7 @@
  * T = 8 / 2^((L − Lc) / q) hours
  * D% = 100 × Σ (C_i / T_i)
  * NIOSH: Lc = 85 dBA, q = 3 dB. OSHA 1910.95: Lc = 90 dBA, q = 5 dB.
- * NIOSH 98-126 PDF was unavailable to this prototype — that is labeled on the page.
+ * The NIOSH 98-126 PDF is not quoted — that is labeled on the page.
  */
 
 import { fail, type CalcFailure, type FieldError } from './types.ts';
@@ -96,7 +96,7 @@ export function computeNoiseDose(input: NoiseDoseInput): NoiseDoseResult {
 }
 
 export function formatNoiseDoseCopy(result: NoiseDoseSuccess): string {
-	return `Educational only, not compliance, not a dosimeter. NIOSH dose ${formatFixed(result.niosh.dosePct, 1)}% (85 dBA / 3 dB). OSHA dose ${formatFixed(result.osha.dosePct, 1)}% (90 dBA / 5 dB). dBA only. NIOSH 98-126 PDF was unavailable to this prototype.`;
+	return `Educational only, not compliance, not a dosimeter. NIOSH dose ${formatFixed(result.niosh.dosePct, 1)}% (85 dBA / 3 dB). OSHA dose ${formatFixed(result.osha.dosePct, 1)}% (90 dBA / 5 dB). dBA only. The NIOSH 98-126 PDF is not quoted here.`;
 }
 
 export function formatDoseDb(value: number): string {

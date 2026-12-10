@@ -17,13 +17,12 @@ export default function RelatedTools({ tools, intro }: Props) {
               <a href={tool.href}>
                 <strong>{tool.title}</strong>
                 <span className="one-liner">{tool.summary}</span>
-                <span className="muted-status">Live in this prototype</span>
               </a>
             ) : (
               <>
                 <strong>{tool.title}</strong>
                 <p className="one-liner">{tool.summary}</p>
-                <span className="muted-status">not in this prototype</span>
+                <span className="muted-status">Coming soon</span>
               </>
             )}
           </li>

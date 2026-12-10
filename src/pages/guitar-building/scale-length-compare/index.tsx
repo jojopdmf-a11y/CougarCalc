@@ -31,8 +31,8 @@ const lede = 'Double the nut-to-12th distance. Compare only to cited published l
 	<section className="prose">
 		<h2>What the result means</h2>
 		<p>
-			S_actual is twice the nut-to-twelfth distance you measured. Compare chips are only the published rows in
-			this prototype. 25.500 in converted at 25.4 mm/in is 647.7 mm, which is not 650 mm.
+			S_actual is twice the nut-to-twelfth distance you measured. Compare chips are only the published rows.
+			25.500 in converted at 25.4 mm/in is 647.7 mm, which is not 650 mm.
 		</p>
 	</section>
 	<section className="prose">
@@ -96,8 +96,7 @@ const lede = 'Double the nut-to-12th distance. Compare only to cited published l
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			S_actual = 2 × nut-to-12th. 25.500 in is not 650 mm. Cited published lengths only. CougarCalc is a Phase 2
-			prototype.
+			S_actual = 2 × nut-to-12th. 25.500 in is not 650 mm. Cited published lengths only.
 		</p>
 	</section>
 </ToolPageLayout>

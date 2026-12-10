@@ -92,7 +92,7 @@ const lede =
 		</p>
 		<h3>Can I enter another coax’s dB/100 m?</h3>
 		<p>
-			Not in this prototype. The opened figure is Belden 9913 11.8 dB/100 m at 700 MHz (Shure’s 3.6 dB/100 ft).
+			No. The opened figure is Belden 9913 11.8 dB/100 m at 700 MHz (Shure’s 3.6 dB/100 ft).
 			Other α values are not invented.
 		</p>
 		<h3>Is ¼λ enough for diversity?</h3>
@@ -118,7 +118,7 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			RF geometry aid only. Not a coordination plot, not a license check, not a measurement of dropouts. Coax loss
-			at frequencies other than 700 MHz on 9913 is not computed. CougarCalc is a Phase 2 prototype.
+			at frequencies other than 700 MHz on 9913 is not computed.
 		</p>
 	</section>
 </ToolPageLayout>

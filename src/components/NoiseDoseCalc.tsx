@@ -3,7 +3,7 @@ import { bindNoiseDoseForm } from '../islands/noise-dose-ui.ts';
 
 export default function NoiseDoseCalc() {
 const warning =
-	'Educational only. Not a dosimeter, not personal sampling, not OSHA or NIOSH compliance. dBA only. The NIOSH 98-126 PDF was unavailable to this prototype.';
+	'Educational only. Not a dosimeter, not personal sampling, not OSHA or NIOSH compliance. dBA only. The NIOSH 98-126 PDF is not quoted here.';
 	return (
 <CalcShell
 	bind={bindNoiseDoseForm} formId="noise-dose-form" emptyMessage="Enter a dBA band" warning={warning} warningKind="warn">

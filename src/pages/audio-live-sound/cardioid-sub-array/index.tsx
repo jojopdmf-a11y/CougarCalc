@@ -107,7 +107,7 @@ const lede = 'λ/4 physical spacing and rear-sub delay with inverted polarity. N
 		<h2>Disclaimer</h2>
 		<p>
 			Geometric starting point at one frequency. Not a polar prediction, not a factory preset. Verify behind the
-			stack. CougarCalc is a Phase 2 prototype.
+			stack.
 		</p>
 	</section>
 </ToolPageLayout>

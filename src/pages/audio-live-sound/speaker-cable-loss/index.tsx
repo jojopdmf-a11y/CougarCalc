@@ -125,7 +125,6 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			DC copper estimate from the cited 12 AWG cell or the DCR you typed. Not 70 V, not NEC, not a thermal rating.
-			CougarCalc is a Phase 2 prototype.
 		</p>
 	</section>
 </ToolPageLayout>
