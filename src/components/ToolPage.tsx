@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { Children, useEffect, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 
 export function useCanonicalSlash(): string | null {
@@ -24,9 +24,9 @@ type ToolPageProps = {
 }
 
 /**
- * Locked tool-page order: title, lede, safety, calculator (inputs + result + copy),
- * then meaning, formula, example, assumptions, notes, FAQs, related, sources, disclaimer.
- * Children are the sections after the safety line, already in that order.
+ * Tool-page order: title, lede, calculator (inputs + result), then the full safety
+ * note, then meaning, formula, example, assumptions, notes, FAQs, related, sources, disclaimer.
+ * The first child is the calculator. A short safety line stays on the result card.
  */
 export default function ToolPage({
   title,
@@ -59,6 +59,8 @@ export default function ToolPage({
   if (slash) return <Navigate to={slash} replace />
 
   const warningClass = warningKind === 'irreversible' ? 'safety safety-irreversible' : 'safety safety-warn'
+  const nodes = Children.toArray(children).filter((child) => typeof child !== 'string' || child.trim() !== '')
+  const [calculator, ...afterCalculator] = nodes
 
   return (
     <article className="tool-col">
@@ -66,8 +68,9 @@ export default function ToolPage({
       <p className="kicker">{kicker}</p>
       <h1>{title}</h1>
       <p className="lede">{lede}</p>
-      <p className={warningClass}>{warning}</p>
-      {children}
+      {calculator}
+      <p className={`${warningClass} safety-detail`}>{warning}</p>
+      {afterCalculator}
     </article>
   )
 }

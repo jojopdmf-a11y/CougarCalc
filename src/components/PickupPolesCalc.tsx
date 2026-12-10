@@ -18,7 +18,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="e-to-e">E-to-E at pickup</label>
-				<input id="e-to-e" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="e-to-e" type="text" inputMode="decimal" defaultValue={String(DUNCAN_TREMBUCKER_IN)} autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>

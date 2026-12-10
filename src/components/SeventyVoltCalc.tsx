@@ -31,11 +31,11 @@ const warning =
 			<div className="repeat-row" data-row>
 				<div className="field">
 					<label>Tap (W)</label>
-					<input className="js-watts" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-watts" type="text" inputMode="decimal" defaultValue="10" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>Count</label>
-					<input className="js-count" type="text" inputMode="numeric" autoComplete="off" />
+					<input className="js-count" type="text" inputMode="numeric" defaultValue="1" autoComplete="off" />
 				</div>
 				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
 			</div>

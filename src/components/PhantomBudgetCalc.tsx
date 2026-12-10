@@ -14,15 +14,30 @@ const warning =
 			<div className="repeat-row repeat-row-3" data-row>
 				<div className="field">
 					<label>Label (optional)</label>
-					<input className="js-label" type="text" autoComplete="off" />
+					<input className="js-label" type="text" defaultValue="condenser" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>mA each</label>
-					<input className="js-ma" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-ma" type="text" inputMode="decimal" defaultValue="4" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>Count</label>
-					<input className="js-count" type="text" inputMode="numeric" autoComplete="off" />
+					<input className="js-count" type="text" inputMode="numeric" defaultValue="3" autoComplete="off" />
+				</div>
+				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
+			</div>
+			<div className="repeat-row repeat-row-3" data-row>
+				<div className="field">
+					<label>Label (optional)</label>
+					<input className="js-label" type="text" defaultValue="DI" autoComplete="off" />
+				</div>
+				<div className="field">
+					<label>mA each</label>
+					<input className="js-ma" type="text" inputMode="decimal" defaultValue="7" autoComplete="off" />
+				</div>
+				<div className="field">
+					<label>Count</label>
+					<input className="js-count" type="text" inputMode="numeric" defaultValue="2" autoComplete="off" />
 				</div>
 				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
 			</div>

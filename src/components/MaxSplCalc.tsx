@@ -12,7 +12,7 @@ const warning = MAX_SPL_SAFETY;
 		<legend>Sensitivity</legend>
 		<div className="field">
 			<label htmlFor="sens">Sensitivity (dB SPL)</label>
-			<input id="sens" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="sens" type="text" inputMode="decimal" defaultValue="95" autoComplete="off" />
 		</div>
 		<div className="radios">
 			<label><input type="radio" name="sens-ref" value="1w1m" defaultChecked /> 1 W / 1 m</label>
@@ -31,8 +31,8 @@ const warning = MAX_SPL_SAFETY;
 	<fieldset>
 		<legend>Mode</legend>
 		<div className="radios">
-			<label><input type="radio" name="mode" value="max-spl" defaultChecked /> Max SPL from power (continuous)</label>
-			<label><input type="radio" name="mode" value="watts-for-target" /> Watts for target + headroom (Crown)</label>
+			<label><input type="radio" name="mode" value="max-spl" /> Max SPL from power (continuous)</label>
+			<label><input type="radio" name="mode" value="watts-for-target" defaultChecked /> Watts for target + headroom (Crown)</label>
 		</div>
 		<div className="field" data-power-field>
 			<label htmlFor="power">Amplifier power (W, continuous)</label>
@@ -42,11 +42,11 @@ const warning = MAX_SPL_SAFETY;
 		<div data-watts-fields hidden>
 			<div className="field">
 				<label htmlFor="target">Target SPL (dB, continuous)</label>
-				<input id="target" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="target" type="text" inputMode="decimal" defaultValue="85" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="headroom">Headroom (dB)</label>
-				<input id="headroom" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="headroom" type="text" inputMode="decimal" defaultValue="3" autoComplete="off" />
 				<p className="hint">
 					You type this. Empty is an error. Crown’s calculator widget uses 3 dB as an example, not as a law.
 					Suggested live-sound chips below are from the Crown amplifier-power article (about 6 dB speech, 10–15 dB
@@ -68,7 +68,7 @@ const warning = MAX_SPL_SAFETY;
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="distance">Distance</label>
-				<input id="distance" type="text" inputMode="decimal" defaultValue="1" autoComplete="off" />
+				<input id="distance" type="text" inputMode="decimal" defaultValue="100" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="dist-unit">Unit</label>

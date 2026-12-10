@@ -17,11 +17,11 @@ const warning =
 		<div className="field-grid">
 			<div className="field">
 				<label htmlFor="x1">x1 (location)</label>
-				<input id="x1" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="x1" type="text" inputMode="decimal" defaultValue="0" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="w1">w1 (width)</label>
-				<input id="w1" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="w1" type="text" inputMode="decimal" defaultValue="1.65" autoComplete="off" />
 			</div>
 		</div>
 	</fieldset>
@@ -30,11 +30,11 @@ const warning =
 		<div className="field-grid">
 			<div className="field">
 				<label htmlFor="x2">x2 (location)</label>
-				<input id="x2" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="x2" type="text" inputMode="decimal" defaultValue="12.75" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="w2">w2 (width)</label>
-				<input id="w2" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="w2" type="text" inputMode="decimal" defaultValue="2.062" autoComplete="off" />
 			</div>
 		</div>
 	</fieldset>
@@ -43,7 +43,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="x">x (location)</label>
-				<input id="x" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="x" type="text" inputMode="decimal" defaultValue="6.375" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>

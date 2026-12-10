@@ -26,7 +26,7 @@ const chips = FS_PRESETS.filter((p) => p.id !== 'custom');
 		<legend>FS mapping (user-replaceable)</legend>
 		<div className="field">
 			<label htmlFor="fs-dbu">FS_dBu (0 dBFS analog)</label>
-			<input id="fs-dbu" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="fs-dbu" type="text" inputMode="decimal" defaultValue="24" autoComplete="off" />
 			<p className="hint">Required for dBFS. Presets below are published examples — confirm in the manual. No invented DiGiCo/Avid or AES-17 volt.</p>
 		</div>
 		<div className="chips" role="group" aria-label="Published FS presets, confirm in the manual">
@@ -45,7 +45,7 @@ const chips = FS_PRESETS.filter((p) => p.id !== 'custom');
 			<legend>Analog level</legend>
 			<div className="field">
 				<label htmlFor="dbu">Level (dBu)</label>
-				<input id="dbu" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="dbu" type="text" inputMode="decimal" defaultValue="4" autoComplete="off" />
 				<p className="hint">0 dBu = √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V. 0.775 V is that value rounded. +4 dBu ≈ {formatFixed(vrmsFromDbu(4), 3)} Vrms.</p>
 			</div>
 			<div className="field">

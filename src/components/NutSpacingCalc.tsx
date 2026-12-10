@@ -17,7 +17,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="e-to-e">E-to-E (outer centers)</label>
-				<input id="e-to-e" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="e-to-e" type="text" inputMode="decimal" defaultValue="1.406" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>
@@ -33,7 +33,7 @@ const warning =
 		<legend>Gauges</legend>
 		<div className="field">
 			<label htmlFor="gauges">String gauges (comma or rows, bass last or treble first — as you list them)</label>
-			<textarea id="gauges" autoComplete="off"></textarea>
+			<textarea id="gauges" defaultValue="0.010, 0.013, 0.017, 0.026, 0.036, 0.046" autoComplete="off"></textarea>
 			<p className="hint">
 				Example: 0.010, 0.013, 0.017, 0.026, 0.036, 0.046. Numbers are used as typed (0.010 not 10).
 			</p>

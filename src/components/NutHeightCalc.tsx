@@ -17,7 +17,7 @@ const warning =
 		<legend>Measurement method (required)</legend>
 		<div className="radios">
 			<label>
-				<input type="radio" name="method" value="open-1st" />
+				<input type="radio" name="method" value="open-1st" defaultChecked />
 				{MUSICNOMAD_OPEN_1ST.label}
 			</label>
 			<label>
@@ -32,7 +32,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="action">Height</label>
-				<input id="action" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="action" type="text" inputMode="decimal" defaultValue="0.018" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>

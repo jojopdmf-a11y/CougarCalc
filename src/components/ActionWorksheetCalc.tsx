@@ -2,6 +2,8 @@ import CalcShell from './CalcShell.tsx';
 import { FENDER_ACOUSTIC_14TH, FENDER_ELECTRIC_17TH, FENDER_SUPPORT_GUIDE_LABEL } from '../calcs/action-worksheet.ts';
 import { bindActionWorksheetForm } from '../islands/action-worksheet-ui.ts';
 
+const exampleGuide = FENDER_ELECTRIC_17TH[0];
+
 export default function ActionWorksheetCalc() {
 const warning =
 	'Named-fret heights are a worksheet. Fender 17th-fret electric numbers are a guide, not hard rules. No saddle-height formula is given.';
@@ -17,7 +19,7 @@ const warning =
 		<legend>Named fret</legend>
 		<div className="field">
 			<label htmlFor="fret">Fret number</label>
-			<input id="fret" type="text" inputMode="numeric" autoComplete="off" />
+			<input id="fret" type="text" inputMode="numeric" defaultValue={String(exampleGuide.fret)} autoComplete="off" />
 			<p className="hint">Required. Electric Fender guide numbers are at the 17th. Acoustic 6/64 · 5/64 is the 14th — do not mislabel it as electric 17th.</p>
 		</div>
 	</fieldset>
@@ -26,11 +28,11 @@ const warning =
 		<div className="field-grid">
 			<div className="field">
 				<label htmlFor="bass">Bass side</label>
-				<input id="bass" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="bass" type="text" inputMode="decimal" defaultValue={String(exampleGuide.bassIn)} autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="treble">Treble side</label>
-				<input id="treble" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="treble" type="text" inputMode="decimal" defaultValue={String(exampleGuide.trebleIn)} autoComplete="off" />
 			</div>
 		</div>
 		<div className="field">

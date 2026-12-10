@@ -21,7 +21,7 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="scale">S</label>
-				<input id="scale" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="scale" type="text" inputMode="decimal" defaultValue="25.5" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="scale-unit">Unit</label>
@@ -48,14 +48,20 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 						<div className="field">
 							<label>
 								Frequency (Hz)
-								<input data-freq type="text" inputMode="decimal" autoComplete="off" />
+								<input
+									data-freq
+									type="text"
+									inputMode="decimal"
+									autoComplete="off"
+									defaultValue={name === 'E4' ? '329.6' : name === 'G3' ? '196' : undefined}
+								/>
 							</label>
 						</div>
 					</div>
 					<div className="field">
 						<label>
 							Cited UW
-							<select data-uw-table>
+							<select data-uw-table defaultValue={name === 'E4' ? 'PL010' : name === 'G3' ? 'NW018' : ''}>
 								<option value="">Select an archived D’Addario Item# or enter UW</option>
 								<optgroup label="EXL110 Regular Light (archived Catalog Supplement)">
 									{exl110.map((row) => (

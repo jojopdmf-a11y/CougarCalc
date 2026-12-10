@@ -119,7 +119,8 @@ export function bindRepeatRows(
 	form: HTMLFormElement,
 	opts: { list: HTMLElement; addButton: HTMLButtonElement; minRows?: number },
 ): void {
-	const minRows = opts.minRows ?? 1;
+	const minRows = opts.minRows ?? 1
+	const initialRows = opts.list.querySelectorAll('[data-row]').length;
 
 	function clearRow(row: HTMLElement): void {
 		row.querySelectorAll('input, select, textarea').forEach((el) => {
@@ -171,7 +172,7 @@ export function bindRepeatRows(
 	form.addEventListener('reset', () => {
 		queueMicrotask(() => {
 			const rows = [...opts.list.querySelectorAll('[data-row]')];
-			rows.slice(minRows).forEach((row) => row.remove());
+			rows.slice(Math.max(initialRows, minRows)).forEach((row) => row.remove());
 		});
 	});
 }

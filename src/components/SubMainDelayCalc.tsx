@@ -11,11 +11,11 @@ const warning =
 		<legend>Two paths to the seat</legend>
 		<div className="field">
 			<label htmlFor="path-sub">Sub path</label>
-			<input id="path-sub" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="path-sub" type="text" inputMode="decimal" defaultValue="12" autoComplete="off" />
 		</div>
 		<div className="field">
 			<label htmlFor="path-main">Main path</label>
-			<input id="path-main" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="path-main" type="text" inputMode="decimal" defaultValue="10" autoComplete="off" />
 		</div>
 		<div className="field">
 			<label htmlFor="path-unit">Length unit</label>
@@ -47,7 +47,7 @@ const warning =
 		<summary>Optional geometric phase (fc)</summary>
 		<div className="field">
 			<label htmlFor="crossover-hz">Crossover frequency (Hz)</label>
-			<input id="crossover-hz" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="crossover-hz" type="text" inputMode="decimal" defaultValue="80" autoComplete="off" />
 			<p className="hint">φ(°) = 360 · fc · Δt, wrap ±180°. Geometric only. Empty skips phase. Not filter/FIR phase.</p>
 		</div>
 	</details>

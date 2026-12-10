@@ -32,11 +32,11 @@ const warning =
 		<div className="field-grid">
 			<div className="field">
 				<label htmlFor="radius">Radius r</label>
-				<input id="radius" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="radius" type="text" inputMode="decimal" defaultValue="7.25" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="width-s">Chord width l</label>
-				<input id="width-s" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="width-s" type="text" inputMode="decimal" defaultValue="2.2" autoComplete="off" />
 			</div>
 		</div>
 	</fieldset>

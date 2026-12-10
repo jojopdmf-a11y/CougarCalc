@@ -22,14 +22,14 @@ const warning =
 			<div className="repeat-row repeat-row-1" data-row>
 				<div className="field">
 					<label>Z (Ω)</label>
-					<input className="js-z" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-z" type="text" inputMode="decimal" defaultValue="8" autoComplete="off" />
 				</div>
 				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
 			</div>
 			<div className="repeat-row repeat-row-1" data-row>
 				<div className="field">
 					<label>Z (Ω)</label>
-					<input className="js-z" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-z" type="text" inputMode="decimal" defaultValue="8" autoComplete="off" />
 				</div>
 				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
 			</div>

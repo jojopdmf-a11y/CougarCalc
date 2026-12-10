@@ -18,7 +18,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="nut-to-12">Nut-to-12th</label>
-				<input id="nut-to-12" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="nut-to-12" type="text" inputMode="decimal" defaultValue="12.75" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>
@@ -32,11 +32,11 @@ const warning =
 	</fieldset>
 	<fieldset>
 		<legend>Compare to a cited published length</legend>
-		<input type="hidden" id="compare-id" defaultValue="" />
+		<input type="hidden" id="compare-id" defaultValue="metric-650" />
 		<div className="chips" role="group" aria-label="Published scales only">
 			{
 				PUBLISHED_SCALES.map((row) => (
-					<button type="button" className="chip" data-scale-chip data-id={row.id}>
+					<button type="button" className="chip" data-scale-chip data-id={row.id} aria-pressed={row.id === 'metric-650' ? 'true' : 'false'}>
 						{row.label}
 					</button>
 				))

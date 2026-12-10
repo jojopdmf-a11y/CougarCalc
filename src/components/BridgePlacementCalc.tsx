@@ -17,7 +17,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="scale">Scale S</label>
-				<input id="scale" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="scale" type="text" inputMode="decimal" defaultValue="25.5" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>
@@ -29,7 +29,7 @@ const warning =
 		</div>
 		<div className="field">
 			<label htmlFor="compensation">Compensation (0 is allowed)</label>
-			<input id="compensation" type="text" inputMode="decimal" defaultValue="0" autoComplete="off" />
+			<input id="compensation" type="text" inputMode="decimal" defaultValue="0.125" autoComplete="off" />
 			<p className="hint">
 				User-supplied offset along the string path. Empty is treated as 0. This tool does not invent a millimetre.
 			</p>
