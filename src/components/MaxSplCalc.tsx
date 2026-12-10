@@ -129,7 +129,7 @@ const warning = MAX_SPL_SAFETY;
 		<summary>Limiter / crest starting estimate</summary>
 		<p>
 			Urms = √(P · Z) at the nominal Z above. CF_dB = 20 log10(Upeak / Urms). 6 dB ⇒ Upeak = 2 Urms; 12 dB ⇒ Upeak =
-			4 Urms; custom CF allowed. dBu = 20 log10(U / 0.775). 0.775 V is √0.6 rounded; this drawer keeps 0.775.
+			4 Urms; custom CF allowed. dBu = 20 log10(U / √0.6). 0 dBu = √0.6 V, the same reference as gain staging.
 			Threshold_dBu = Upeak_dBu − G_amp (processor driving the
 			amp). Threshold_dBFS = Threshold_dBu − FS_dBu you enter.
 		</p>

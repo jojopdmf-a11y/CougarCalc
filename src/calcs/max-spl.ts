@@ -33,20 +33,18 @@
  *   Urms = sqrt(P * Z) (nominal Z, labeled)
  *   CF_dB = 20 * log10(Upeak / Urms)
  *   6 dB ⇒ Upeak = 2 Urms; 12 dB ⇒ Upeak = 4 Urms; custom CF allowed
- *   dBu = 20 * log10(U / 0.775) — 0.775 V is sqrt(0.6) rounded; this drawer keeps 0.775
+ *   dBu = 20 * log10(U / sqrt(0.6)) — 0 dBu = sqrt(0.6) V, the same reference as gain staging
  *   Threshold_dBu = U_dBu − G_amp
  *   Threshold_dBFS = Threshold_dBu − FS_dBu
  */
 
+import { VRMS_REF_DBU } from './gain-staging-dbu-dbfs.ts';
 import { lengthToMeters, type LengthUnit } from './units.ts';
 import { fail, type CalcFailure, type FieldError } from './types.ts';
 import { formatDb, formatDualLength, formatFixed } from './format.ts';
 
-/** Rounded form of sqrt(0.6). Limiter dBu stays on 0.775 V so gain staging's exact reference does not move it. */
-const LIMITER_DBU_V = 0.775;
-
 function limiterDbu(volts: number): number {
-	return 20 * Math.log10(volts / LIMITER_DBU_V);
+	return 20 * Math.log10(volts / VRMS_REF_DBU);
 }
 
 export const VOLTS_283 = 2.83;

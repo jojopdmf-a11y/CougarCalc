@@ -145,8 +145,8 @@ const related = relatedAudioPage('max-spl');
 			continuous is a labeled rule of thumb. AES2-2012 12 dB CF does not auto-emit 4× as “AES peak.”
 		</p>
 		<p>
-			Limiter drawer: Urms = √(P · Z) at nominal Z. CF_dB = 20 log10(Upeak / Urms). dBu = 20 log10(U / 0.775).
-			0.775 V is √0.6 rounded; this drawer keeps 0.775 so its dBu figures do not follow the gain-staging reference.
+			Limiter drawer: Urms = √(P · Z) at nominal Z. CF_dB = 20 log10(Upeak / Urms). dBu = 20 log10(U / √0.6).
+			0 dBu = √0.6 V, the same reference as gain staging.
 			Threshold_dBu = Upeak_dBu − G_amp. Threshold_dBFS = Threshold_dBu − FS_dBu.
 		</p>
 	</section>
