@@ -129,7 +129,7 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			Bookkeeping sum of the times you type. Not a measurement, not analog I/O, not a Dante certificate. Hop rows
-			are not interpolated. CougarCalc is a Phase 2 prototype.
+			are not interpolated.
 		</p>
 	</section>
 </ToolPageLayout>

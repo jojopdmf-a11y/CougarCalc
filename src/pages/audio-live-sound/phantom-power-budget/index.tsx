@@ -74,7 +74,7 @@ const lede = 'Sum of milliamps times count. If you leave the supply budget empty
 			<li>Read mA from the mic or active-DI sheet. Ribbon “do not apply phantom” is a different problem.</li>
 			<li>
 				Bruce Bartlett notes that high current on long, thin cable can sag the 48 V at the microphone. This
-				prototype does not compute that sag.
+				tool does not compute that sag.
 			</li>
 			<li>If the mixer spec is “48 V, max 10 mA per channel,” use that as the budget per input, not a desk-wide 500.</li>
 		</ul>
@@ -110,7 +110,7 @@ const lede = 'Sum of milliamps times count. If you leave the supply budget empty
 		<h2>Disclaimer</h2>
 		<p>
 			Milliamp sum only. Not a voltage-drop model, not a ribbon-mic safety check, not a mixer design. Empty budget
-			is empty. CougarCalc is a Phase 2 prototype.
+			is empty.
 		</p>
 	</section>
 </ToolPageLayout>

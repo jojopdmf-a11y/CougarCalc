@@ -109,7 +109,7 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			Measurement aid only. Not a filing procedure. Shop sources are not a Fender factory spec. One swipe can ruin a
-			slot. CougarCalc is a Phase 2 prototype.
+			slot.
 		</p>
 	</section>
 </ToolPageLayout>

@@ -140,7 +140,7 @@ const related = relatedAudioPage('speaker-delay');
 			towers. None of those numbers is a law. Haas adds to the already-chosen channel.
 		</p>
 		<h3>Does humidity matter?</h3>
-		<p>It changes c a little. This prototype ignores it.</p>
+		<p>It changes c a little. This tool ignores it.</p>
 		<h3>Why don’t samples match 29.1 × 48?</h3>
 		<p>
 			29.1 is display rounding. Samples are the unrounded product. The card also labels the nearest
@@ -181,8 +181,8 @@ const related = relatedAudioPage('speaker-delay');
 		<h2>Disclaimer</h2>
 		<p>
 			Alignment aid for one seat. Verify with measurement. Wrong delay causes echo, comb filtering, or
-			image pull. Humidity is ignored. Paths are straight-line acoustic centers. CougarCalc is a Phase
-			2 prototype, not a show-critical measurement system.
+			image pull. Humidity is ignored. Paths are straight-line acoustic centers. This is not a
+			show-critical measurement system.
 		</p>
 	</section>
 </ToolPageLayout>

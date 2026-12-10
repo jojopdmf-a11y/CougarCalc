@@ -42,7 +42,7 @@ const warning =
 				))
 			}
 		</div>
-		<p className="hint" data-compare-source>Chips are only the published rows in this prototype. No invented scales.</p>
+		<p className="hint" data-compare-source>Chips are only the published rows. No invented scales.</p>
 	</fieldset>
 </CalcShell>
 	)

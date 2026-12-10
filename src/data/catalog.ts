@@ -128,7 +128,7 @@ export const AUDIO_TOOLS: ToolEntry[] = [
 export const GUITAR_TOOLS: ToolEntry[] = [
 	{
 		slug: 'fret-position-calculator',
-		title: 'Fret position calculator',
+		title: 'Fret position',
 		summary: 'Nut-to-fret distances for any scale length in 12-TET.',
 		category: 'guitar-building',
 		built: true,

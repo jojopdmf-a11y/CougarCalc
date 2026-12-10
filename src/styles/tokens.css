@@ -52,8 +52,8 @@
   --tool: 40rem;
   --page: 64rem;
 
-  /* Type */
-  --sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  /* Type. Self-hosted IBM Plex (font-display: swap). Numerals stay IBM Plex Mono. */
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* Kickoff interim aliases */

@@ -40,7 +40,7 @@ const lede = 'Mottola n = 12 + e/100 and displacement d from 12th-fret cents err
 		<h2>Formula / method</h2>
 		<p className="formula">n = 12 + (e / 100)</p>
 		<p className="formula">d = ((S − (S / 2<sup>n/12</sup>)) − (S / 2)) × 2</p>
-		<p>e is cents error at the 12th fret, negative if flat. Mottola only. Elmendorp is not used in this prototype.</p>
+		<p>e is cents error at the 12th fret, negative if flat. Mottola only. Elmendorp is not used.</p>
 	</section>
 	<section className="prose">
 		<h2>Worked example</h2>
@@ -74,7 +74,7 @@ const lede = 'Mottola n = 12 + e/100 and displacement d from 12th-fret cents err
 		<h3>Why is e negative if the note is flat?</h3>
 		<p>Mottola’s n = 12 + e/100. A flat fretted note is a negative cents error and yields n &lt; 12.</p>
 		<h3>Why not Elmendorp?</h3>
-		<p>Elmendorp is not used in this prototype. The card runs Mottola’s n and d only.</p>
+		<p>Elmendorp is not used. The card runs Mottola’s n and d only.</p>
 		<h3>Does this replace intonation on the guitar?</h3>
 		<p>No. It is a displacement from one cents reading. Verify on the instrument.</p>
 	</section>
@@ -92,7 +92,7 @@ const lede = 'Mottola n = 12 + e/100 and displacement d from 12th-fret cents err
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Mottola n and d only. Elmendorp not used. Not a finished setup. CougarCalc is a Phase 2 prototype.
+			Mottola n and d only. Elmendorp not used. Not a finished setup.
 		</p>
 	</section>
 </ToolPageLayout>

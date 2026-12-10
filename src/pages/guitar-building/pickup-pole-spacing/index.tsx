@@ -85,7 +85,7 @@ const lede = 'Compare measured E-to-E at the pickup to Duncan 1.930 in / 2.070 i
 		<h3>What about the neck?</h3>
 		<p>Duncan treats the choice as a bridge-pickup question. This tool will not invent a second split for the neck.</p>
 		<h3>Where are DiMarzio numbers?</h3>
-		<p>Official DiMarzio pole-spacing figures were unavailable when this prototype was reviewed. They are not invented here.</p>
+		<p>Official DiMarzio pole-spacing figures were unavailable when this page was reviewed. They are not invented here.</p>
 	</section>
 	<RelatedTools tools={related} intro="Other live guitar-building tools in this category. All twelve audio / live sound tools are live." />
 	<section className="prose sources">
@@ -101,7 +101,7 @@ const lede = 'Compare measured E-to-E at the pickup to Duncan 1.930 in / 2.070 i
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Duncan figures only. Measure the guitar. DiMarzio numbers are not invented. CougarCalc is a Phase 2 prototype.
+			Duncan figures only. Measure the guitar. DiMarzio numbers are not invented.
 		</p>
 	</section>
 </ToolPageLayout>

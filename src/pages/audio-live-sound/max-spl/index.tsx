@@ -242,7 +242,7 @@ const related = relatedAudioPage('max-spl');
 			</li>
 			<li>
 				<a href="https://eaw.com/support/aes-power-handling/">EAW — AES power handling</a>
-				{' '}(Znom vs marketing watts; already cited on this page in the previous prototype)
+				{' '}(Znom vs marketing watts; cited above on this page)
 			</li>
 			<li>AES2-2012 — crest factor for loudspeaker power ratings (12 dB CF; not 4× peak watts as “AES peak”)</li>
 			<li>
@@ -266,7 +266,7 @@ const related = relatedAudioPage('max-spl');
 			Free-field estimate only. Not a room prediction, not a hearing-dose calculator, not MAPP, not ArrayCalc,
 			not a manufacturer max-SPL sticker, not a 2-hour AES lab, not a limiter preset. Wrong sensitivity reference
 			(2.83 V vs 1 W) offsets the answer on 4 Ω boxes. Trusting the limiter drawer over the manufacturer can
-			damage speakers. CougarCalc is a Phase 2 prototype.
+			damage speakers.
 		</p>
 	</section>
 </ToolPageLayout>

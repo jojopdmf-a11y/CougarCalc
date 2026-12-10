@@ -36,7 +36,7 @@ export function bindNoiseDoseForm(form: HTMLFormElement): void {
 				`OSHA dose ${formatFixed(result.osha.dosePct, 1)}% (90 dBA / 5 dB). Allowed at first band: ${formatFixed(result.osha.allowedHoursAtFirst, 2)} h.`,
 				result.niosh.twa === null ? 'NIOSH TWA not defined for zero dose.' : `NIOSH TWA ${formatDb(result.niosh.twa)} dBA.`,
 				result.osha.twa === null ? 'OSHA TWA not defined for zero dose.' : `OSHA TWA ${formatDb(result.osha.twa)} dBA.`,
-				'dBA only. Not a dosimeter. Not compliance. NIOSH 98-126 PDF was unavailable to this prototype.',
+				'dBA only. Not a dosimeter. Not compliance. The NIOSH 98-126 PDF is not quoted here.',
 			];
 
 			return {

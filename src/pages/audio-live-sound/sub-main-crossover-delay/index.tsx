@@ -132,7 +132,6 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			Geometric aid at one seat. Not SubAligner, not a crossover designer, not a polar. Verify with measurement.
-			CougarCalc is a Phase 2 prototype.
 		</p>
 	</section>
 </ToolPageLayout>

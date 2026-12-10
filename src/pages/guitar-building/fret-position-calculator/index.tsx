@@ -27,7 +27,7 @@ const related = [...GUITAR_TOOLS.filter((t) => t.slug !== 'fret-position-calcula
 const fretLede = 'Nut-to-fret distances for any scale length in 12-tone equal temperament. Datum is the nut face.';
 	return (
 <ToolPageLayout
-	title="Fret position calculator"
+	title="Fret position"
 	description="Nut-to-fret distances for any scale length in 12-TET. Verify d(12) = S/2 before you saw."
 	kicker="Guitar building"
 	lede={fretLede}
@@ -60,7 +60,7 @@ const fretLede = 'Nut-to-fret distances for any scale length in 12-tone equal te
 		<p>
 			1 in = 25.4 mm is a conversion, not a maker spec. 650 mm is not 25.5 in: 25.500 × 25.4 = 647.7
 			mm. Intermediates are float64 and are not rounded. Display uses three decimal inches or two
-			decimal millimetres. Fan, SVG, and DXF are not in this prototype. Zero-fret datum is visible and
+			decimal millimetres. Fan, SVG, and DXF are not included. Zero-fret datum is visible and
 			disabled.
 		</p>
 	</section>
@@ -88,7 +88,7 @@ const fretLede = 'Nut-to-fret distances for any scale length in 12-tone equal te
 			<li>Theoretical 12-TET locations on a straight, parallel-fret board.</li>
 			<li>No compensation, no string stretch, no relief, no nut-slot height.</li>
 			<li>Kerf is recorded if you type it; it does not shift d(n).</li>
-			<li>Zero-fret instruments need a datum shift this prototype does not do.</li>
+			<li>Zero-fret instruments need a datum shift this tool does not do.</li>
 			<li>Fan fretboards are not calculated here.</li>
 		</ul>
 	</section>
@@ -124,8 +124,7 @@ const fretLede = 'Nut-to-fret distances for any scale length in 12-tone equal te
 		</p>
 		<h3>Where is the zero-fret option?</h3>
 		<p>
-			Visible and disabled. Shifting the nut-face formula to a zero-fret datum is not in this
-			prototype.
+			Visible and disabled. Shifting the nut-face formula to a zero-fret datum is not included.
 		</p>
 	</section>
 
@@ -155,8 +154,7 @@ const fretLede = 'Nut-to-fret distances for any scale length in 12-tone equal te
 		<h2>Disclaimer</h2>
 		<p>
 			Theoretical 12-TET locations, not finished intonation. Verify the 12th fret equals half the
-			scale (S/2) before you saw. Sawing is irreversible. Printers are not CAM. CougarCalc is a Phase
-			2 prototype.
+			scale (S/2) before you saw. Sawing is irreversible. Printers are not CAM.
 		</p>
 	</section>
 </ToolPageLayout>

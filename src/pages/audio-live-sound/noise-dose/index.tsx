@@ -11,9 +11,9 @@ const example = computeNoiseDose({ bands: [{ levelDba: 85, hours: 8 }] });
 if (!example.ok) throw new Error('noise-dose example failed');
 const related = relatedAudioPage('noise-dose');
 const warning =
-	'Educational only. Not a dosimeter, not personal sampling, not OSHA or NIOSH compliance. dBA only. The NIOSH 98-126 PDF was unavailable to this prototype.';
+	'Educational only. Not a dosimeter, not personal sampling, not OSHA or NIOSH compliance. dBA only. The NIOSH 98-126 PDF is not quoted here.';
 const lede =
-	'Educational NIOSH and OSHA dose from dBA and time. Not a dosimeter. Not compliance. NIOSH 98-126 was not available to this prototype.';
+	'Educational NIOSH and OSHA dose from dBA and time. Not a dosimeter. Not compliance. The NIOSH 98-126 PDF is not quoted here.';
 	return (
 <ToolPageLayout
 	title="Noise dose (educational)"
@@ -46,8 +46,8 @@ const lede =
 			+ 90. dBA only — no dBC, no unweighted peak.
 		</p>
 		<p>
-			<strong>Label:</strong> the NIOSH 98-126 Criteria for a Recommended Standard PDF was unavailable to this
-			prototype. Formulas follow the publicly cited 85 dBA / 3 dB REL and OSHA’s 1910.95 text.
+			<strong>Label:</strong> the NIOSH 98-126 Criteria for a Recommended Standard PDF is not quoted here.
+			Formulas follow the publicly cited 85 dBA / 3 dB REL and OSHA’s 1910.95 text.
 		</p>
 	</section>
 	<section className="prose">
@@ -66,7 +66,7 @@ const lede =
 		<ul>
 			<li>Educational arithmetic from typed dBA and hours. Not a Type 2 dosimeter. Not compliance.</li>
 			<li>dBA only. No C-weighting, no LCpeak, no impulse.</li>
-			<li>NIOSH 98-126 PDF was unavailable to this prototype — labeled on the card and here.</li>
+			<li>The NIOSH 98-126 PDF is not quoted here — labeled on the card and on this page.</li>
 			<li>No threshold / criterion switching, no shift-length other than the 8-hour T in the formula.</li>
 		</ul>
 	</section>
@@ -89,8 +89,8 @@ const lede =
 		</p>
 		<h3>Why is NIOSH 98-126 called out as unavailable?</h3>
 		<p>
-			The prototype could not open that PDF while these pages were written. The 85/3 REL is the publicly cited
-			criterion; the missing PDF is labeled rather than quoted from memory.
+			That PDF is not quoted on this page. The 85/3 REL is the publicly cited criterion; the missing PDF is
+			labeled rather than quoted from memory.
 		</p>
 		<h3>Why dBA only?</h3>
 		<p>Both criteria are A-weighted. Entering dBC or “peak SPL” here would be a unit error.</p>
@@ -106,8 +106,8 @@ const lede =
 				>
 			</li>
 			<li>
-				NIOSH Recommended Exposure Limit 85 dBA / 3 dB exchange (public REL). NIOSH 98-126 PDF was unavailable to
-				this prototype.
+				NIOSH Recommended Exposure Limit 85 dBA / 3 dB exchange (public REL). The NIOSH 98-126 PDF is not quoted
+				here.
 			</li>
 			<li>Dose D% = 100 × Σ (C_i / T_i) with T = 8 / 2^((L−Lc)/q).</li>
 		</ul>
@@ -116,7 +116,7 @@ const lede =
 		<h2>Disclaimer</h2>
 		<p>
 			Educational only. Not a dosimeter, not personal sampling, not OSHA or NIOSH compliance, not medical advice.
-			dBA only. NIOSH 98-126 PDF was unavailable to this prototype. CougarCalc is a Phase 2 prototype.
+			dBA only. The NIOSH 98-126 PDF is not quoted here.
 		</p>
 	</section>
 </ToolPageLayout>

@@ -112,7 +112,7 @@ const lede =
 	<section className="disclaimer">
 		<h2>Disclaimer</h2>
 		<p>
-			Worksheet only. Guide, not hard rules. No saddle-height formula. CougarCalc is a Phase 2 prototype.
+			Worksheet only. Guide, not hard rules. No saddle-height formula.
 		</p>
 	</section>
 </ToolPageLayout>

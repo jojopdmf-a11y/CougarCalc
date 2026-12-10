@@ -81,7 +81,7 @@ const lede = 'Centers from half-gauges plus equal remaining gap between string e
 			common layout choice. It is not the only method.
 		</p>
 		<h3>What slot clearance should I add?</h3>
-		<p>None is specified here. There is no universal nut-slot clearance in this prototype.</p>
+		<p>None is specified here. There is no universal nut-slot clearance.</p>
 		<h3>Is E-to-E the nut width?</h3>
 		<p>No. It is the center-to-center distance of the two outer strings.</p>
 	</section>
@@ -102,7 +102,7 @@ const lede = 'Centers from half-gauges plus equal remaining gap between string e
 		<h2>Disclaimer</h2>
 		<p>
 			Equal-edge-gap layout only. Slot clearance is not specified. Filing a nut is irreversible shop work; this
-			page is not a procedure. CougarCalc is a Phase 2 prototype.
+			page is not a procedure.
 		</p>
 	</section>
 </ToolPageLayout>

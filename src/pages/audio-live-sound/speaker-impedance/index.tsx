@@ -109,7 +109,7 @@ const lede = 'Series, parallel, and bridged Z_ch = Z_load/2. Optional speakON vo
 		<h2>Disclaimer</h2>
 		<p>
 			Nominal-Z arithmetic at the speakON. Not a stability guarantee, not a mains calculation, not a 2×/4× power
-			sticker. CougarCalc is a Phase 2 prototype.
+			sticker.
 		</p>
 	</section>
 </ToolPageLayout>

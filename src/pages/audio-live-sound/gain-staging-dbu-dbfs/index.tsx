@@ -134,7 +134,7 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 			<li>BBC WHP202, Yamaha CL FAQ, PSW Pell peak-meter practice, Lumen mic-preamp helper: named as in the locked spec. URLs not in this checkout; not invented.</li>
 			<li>
 				<a href="https://www.sengpielaudio.com/calculator-speedsound.htm">Sengpielaudio</a>
-				{' '}(site already cited in this prototype; dBu/dBV identities match √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V and the {formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB offset)
+				{' '}(dBu/dBV identities match √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V and the {formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB offset)
 			</li>
 		</ul>
 	</section>
@@ -142,7 +142,7 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 		<h2>Disclaimer</h2>
 		<p>
 			Level arithmetic only. Wrong FS mapping clips converters or amplifiers. Presets are examples. Digital trim
-			cannot unclip analog HA. CougarCalc is a Phase 2 prototype.
+			cannot unclip analog HA.
 		</p>
 	</section>
 </ToolPageLayout>

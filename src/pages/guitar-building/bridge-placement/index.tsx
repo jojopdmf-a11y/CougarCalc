@@ -94,7 +94,6 @@ const lede = 'Break length ≈ S. Speaking length ≈ S + compensation along the
 		<h2>Disclaimer</h2>
 		<p>
 			First layout only. Speaking length is along the string path. Compensation millimetres are not invented.
-			CougarCalc is a Phase 2 prototype.
 		</p>
 	</section>
 </ToolPageLayout>
