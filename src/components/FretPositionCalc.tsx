@@ -1,4 +1,6 @@
 import { useCalcForm } from './useCalcForm.ts';
+import ExampleActions from './ExampleActions.tsx';
+import { shortSafetyNote } from './safetyNote.ts';
 import { FRET_IRREVERSIBLE } from '../site.ts';
 import { bindFretPositionForm } from '../islands/fret-position-ui.ts';
 
@@ -7,12 +9,13 @@ export default function FretPositionCalc() {
 	return (
 <form ref={formRef} id="fret-position-form" className="calc-stack" noValidate>
 	<div className="calc-panel">
+		<ExampleActions />
 		<fieldset>
 			<legend>Scale length</legend>
 			<div className="field-row">
 				<div className="field">
 					<label htmlFor="scale-length">S</label>
-					<input id="scale-length" name="scale" type="text" inputMode="decimal" autoComplete="off" />
+					<input id="scale-length" name="scale" type="text" inputMode="decimal" defaultValue="25.5" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label htmlFor="scale-unit">Unit</label>
@@ -98,7 +101,7 @@ export default function FretPositionCalc() {
 			<button className="btn-secondary" type="reset" data-reset>Reset</button>
 		</div>
 		<p className="copy-status" data-copy-status hidden></p>
-		<p className="safety safety-irreversible">{FRET_IRREVERSIBLE}</p>
+		<p className="safety safety-irreversible safety-note">{shortSafetyNote(FRET_IRREVERSIBLE)}</p>
 	</section>
 
 	<div className="table-wrap">

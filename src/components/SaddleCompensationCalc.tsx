@@ -17,7 +17,7 @@ const warning =
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="scale">Scale S</label>
-				<input id="scale" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="scale" type="text" inputMode="decimal" defaultValue="25.5" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="unit">Unit</label>
@@ -29,7 +29,7 @@ const warning =
 		</div>
 		<div className="field">
 			<label htmlFor="cents">12th-fret cents error e</label>
-			<input id="cents" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="cents" type="text" inputMode="decimal" defaultValue="5" autoComplete="off" />
 			<p className="hint">Negative if the fretted note is flat. Positive if sharp. Mottola n = 12 + e/100.</p>
 		</div>
 	</fieldset>

@@ -11,7 +11,7 @@ const warning =
 		<legend>RF frequency</legend>
 		<div className="field">
 			<label htmlFor="freq-mhz">Frequency (MHz)</label>
-			<input id="freq-mhz" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="freq-mhz" type="text" inputMode="decimal" defaultValue="500" autoComplete="off" />
 			<p className="hint">λ = c/f with c = 2.99792458×10⁸ m/s. The 300/f_MHz rule of thumb is shown beside it. Not 468/f.</p>
 		</div>
 	</fieldset>

@@ -14,7 +14,7 @@ const cited12 = COPPER_DCR_OHM_PER_KFT['12'];
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="length">Length (one-way)</label>
-				<input id="length" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="length" type="text" inputMode="decimal" defaultValue="50" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="length-unit">Unit</label>
@@ -28,7 +28,7 @@ const cited12 = COPPER_DCR_OHM_PER_KFT['12'];
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="dcr">DCR</label>
-				<input id="dcr" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="dcr" type="text" inputMode="decimal" defaultValue={String(cited12.dcr)} autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="dcr-unit">DCR unit</label>
@@ -46,6 +46,7 @@ const cited12 = COPPER_DCR_OHM_PER_KFT['12'];
 				data-awg-chip
 				data-awg={cited12.awg}
 				data-dcr={String(cited12.dcr)}
+				aria-pressed="true"
 			>
 				{cited12.awg} AWG · {cited12.dcr} Ω/kft
 			</button>
@@ -65,7 +66,7 @@ const cited12 = COPPER_DCR_OHM_PER_KFT['12'];
 		<legend>Load and amplifier</legend>
 		<div className="field">
 			<label htmlFor="load-z">Load Z (Ω)</label>
-			<input id="load-z" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="load-z" type="text" inputMode="decimal" defaultValue="8" autoComplete="off" />
 		</div>
 		<div className="field">
 			<label htmlFor="re">Re (Ω) — optional, for DF</label>

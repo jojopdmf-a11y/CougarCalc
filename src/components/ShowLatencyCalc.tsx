@@ -15,11 +15,11 @@ const warning =
 			<div className="repeat-row repeat-row-wide" data-row>
 				<div className="field">
 					<label>Label</label>
-					<input className="js-label" type="text" autoComplete="off" />
+					<input className="js-label" type="text" defaultValue="buffer" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>Entry</label>
-					<select defaultValue="ms" className="js-kind" data-default="ms">
+					<select defaultValue="samples" className="js-kind" data-default="ms">
 						<option value="ms">milliseconds</option>
 						<option value="samples">samples + fs</option>
 					</select>
@@ -30,7 +30,7 @@ const warning =
 				</div>
 				<div className="field">
 					<label>Samples</label>
-					<input className="js-samples" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-samples" type="text" inputMode="decimal" defaultValue="32" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>fs (Hz)</label>
@@ -60,7 +60,7 @@ const warning =
 		<legend>Air path (optional)</legend>
 		<div className="checks">
 			<label>
-				<input type="checkbox" id="air-path" />
+				<input type="checkbox" id="air-path" defaultChecked />
 				Show equivalent air path at 343.3 m/s (20 °C, Sengpiel)
 			</label>
 		</div>

@@ -16,11 +16,11 @@ const warning =
 			<div className="repeat-row" data-row>
 				<div className="field">
 					<label>Level (dBA)</label>
-					<input className="js-dba" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-dba" type="text" inputMode="decimal" defaultValue="85" autoComplete="off" />
 				</div>
 				<div className="field">
 					<label>Duration (hours)</label>
-					<input className="js-hours" type="text" inputMode="decimal" autoComplete="off" />
+					<input className="js-hours" type="text" inputMode="decimal" defaultValue="8" autoComplete="off" />
 				</div>
 				<button type="button" className="btn-secondary" data-remove-row>Remove</button>
 			</div>

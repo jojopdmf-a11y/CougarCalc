@@ -1,4 +1,6 @@
 import { Children, cloneElement, isValidElement, type ReactNode } from 'react'
+import ExampleActions from './ExampleActions.tsx'
+import { shortSafetyNote } from './safetyNote.ts'
 import { useCalcForm } from './useCalcForm.ts'
 
 type WarningKind = 'warn' | 'irreversible'
@@ -20,7 +22,8 @@ function slotName(child: ReactNode): string | undefined {
 
 /**
  * Shared calculator chrome. Section order around this shell lives in ToolPage.
- * Safety is repeated on the result card. Result type uses --result size, not a second hue.
+ * The result card keeps a short safety line. The full warning sits below the calculator.
+ * Result type uses --result size, not a second hue.
  */
 export default function CalcShell({
   formId,
@@ -50,6 +53,7 @@ export default function CalcShell({
   return (
     <form id={formId} ref={formRef} className="calc-stack" noValidate>
       <div className="calc-panel">
+        <ExampleActions />
         {main}
         <div className="errors" data-errors hidden role="alert">
           <p>Check these inputs</p>
@@ -74,7 +78,7 @@ export default function CalcShell({
           </button>
         </div>
         <p className="copy-status" data-copy-status hidden></p>
-        <p className={warningClass}>{warning}</p>
+        <p className={`${warningClass} safety-note`}>{shortSafetyNote(warning)}</p>
         {afterCard}
       </section>
       {below}

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { snapshotExample, wireExampleControls } from './exampleControls.ts'
 
 /**
  * Mount an Origin island binder once. Islands own the DOM after this;
- * formulas stay in src/calcs.
+ * formulas stay in src/calcs. Example values are the inputs' defaults.
  */
 export function useCalcForm(bind: (form: HTMLFormElement) => void) {
   const ref = useRef<HTMLFormElement>(null)
@@ -18,7 +19,9 @@ export function useCalcForm(bind: (form: HTMLFormElement) => void) {
         while (tpl.firstChild) tpl.content.appendChild(tpl.firstChild)
       }
     })
+    const example = snapshotExample(form)
     bind(form)
+    wireExampleControls(form, example)
   }, [bind])
 
   return ref

@@ -1,4 +1,6 @@
 import { useCalcForm } from './useCalcForm.ts';
+import ExampleActions from './ExampleActions.tsx';
+import { shortSafetyNote } from './safetyNote.ts';
 import { DELAY_SAFETY } from '../site.ts';
 import { bindSpeakerDelayForm } from '../islands/speaker-delay-ui.ts';
 
@@ -7,16 +9,17 @@ export default function SpeakerDelayCalc() {
 	return (
 <form ref={formRef} id="speaker-delay-form" className="calc-stack" noValidate>
 	<div className="calc-panel">
+		<ExampleActions />
 		<fieldset>
 			<legend>Two paths to the seat</legend>
 			<p className="hint">Acoustic path lengths to one seat. This is not cabinet spacing.</p>
 			<div className="field">
 				<label htmlFor="path-a">Path A</label>
-				<input id="path-a" name="pathA" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="path-a" name="pathA" type="text" inputMode="decimal" defaultValue="30" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="path-b">Path B</label>
-				<input id="path-b" name="pathB" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="path-b" name="pathB" type="text" inputMode="decimal" defaultValue="20" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="path-unit">Length unit</label>
@@ -115,7 +118,7 @@ export default function SpeakerDelayCalc() {
 			<button className="btn-secondary" type="reset" data-reset>Reset</button>
 		</div>
 		<p className="copy-status" data-copy-status hidden></p>
-		<p className="safety safety-warn">{DELAY_SAFETY}</p>
+		<p className="safety safety-warn safety-note">{shortSafetyNote(DELAY_SAFETY)}</p>
 	</section>
 </form>
 	)

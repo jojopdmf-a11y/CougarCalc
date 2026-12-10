@@ -20,7 +20,7 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 		<div className="field-row">
 			<div className="field">
 				<label htmlFor="scale">S</label>
-				<input id="scale" type="text" inputMode="decimal" autoComplete="off" />
+				<input id="scale" type="text" inputMode="decimal" defaultValue="25.5" autoComplete="off" />
 			</div>
 			<div className="field">
 				<label htmlFor="scale-unit">Unit</label>
@@ -35,7 +35,7 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 		<legend>Frequency</legend>
 		<div className="field">
 			<label htmlFor="freq">Pitch (Hz)</label>
-			<input id="freq" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="freq" type="text" inputMode="decimal" defaultValue="329.6" autoComplete="off" />
 			<p className="hint">12-TET E4 at A4 = 440 Hz is 329.627557 Hz.</p>
 		</div>
 		<div className="chips" role="group" aria-label="Pitch presets">
@@ -46,7 +46,7 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 		<legend>Unit weight</legend>
 		<div className="field">
 			<label htmlFor="uw-table">Cited UW</label>
-			<select id="uw-table">
+			<select id="uw-table" defaultValue="PL010">
 				<option value="">Select an archived D’Addario Item# or enter UW</option>
 				<optgroup label="EXL110 Regular Light (archived Catalog Supplement)">
 					{

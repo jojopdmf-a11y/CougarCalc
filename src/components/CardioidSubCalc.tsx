@@ -11,7 +11,7 @@ const warning =
 		<legend>Design frequency</legend>
 		<div className="field">
 			<label htmlFor="freq">Frequency (Hz)</label>
-			<input id="freq" type="text" inputMode="decimal" autoComplete="off" />
+			<input id="freq" type="text" inputMode="decimal" defaultValue="80" autoComplete="off" />
 			<p className="hint">Spacing is λ/4, not λ/2. Rear delay is the travel time of that spacing: 1000/(4f) ms at the same c.</p>
 		</div>
 	</fieldset>
