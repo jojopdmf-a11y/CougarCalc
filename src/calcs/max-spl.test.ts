@@ -42,7 +42,54 @@ describe('Crown page example: 100 m, 85 dB target, 95 dB 1 W/1 m, 3 dB HR', () =
 		if (!result.ok) return;
 		expect(result.dBW).toBeCloseTo(33, 12);
 		expect(result.wattsForTarget).toBeCloseTo(1995.262314968879, 10);
+		expect(result.wattsPerBox).toBeCloseTo(1995.262314968879, 10);
 		expect(result.nTermDb).toBeCloseTo(0, 12);
+	});
+
+	it('N = 4 keeps the Crown total and splits per box = total / N', () => {
+		const result = computeMaxSpl({
+			sensitivityDb: 95,
+			sensitivityRef: '1w1m',
+			impedanceOhm: 8,
+			powerW: 1,
+			distance: 100,
+			distanceUnit: 'm',
+			radiation: 'point',
+			count: 4,
+			summing: 'incoherent',
+			mode: 'watts-for-target',
+			targetSpl: 85,
+			headroomDb: 3,
+			indoorNote: false,
+		});
+		expect(result.ok).toBe(true);
+		if (!result.ok) return;
+		const total = 10 ** ((85 - 95 + 20 * Math.log10(100) + 3) / 10);
+		expect(result.dBW).toBeCloseTo(33, 12);
+		expect(result.dBW).toBeCloseTo(85 - 95 + 20 * Math.log10(100) + 3, 12);
+		expect(result.wattsForTarget).toBeCloseTo(total, 10);
+		expect(result.wattsForTarget).toBeCloseTo(1995.262314968879, 10);
+		expect(result.wattsPerBox).toBeCloseTo(total / 4, 12);
+		expect(result.wattsForTarget?.toFixed(1)).toBe('1995.3');
+		expect(result.wattsPerBox?.toFixed(1)).toBe('498.8');
+		const single = computeMaxSpl({
+			sensitivityDb: 95,
+			sensitivityRef: '1w1m',
+			impedanceOhm: 8,
+			powerW: 1,
+			distance: 100,
+			distanceUnit: 'm',
+			radiation: 'point',
+			count: 1,
+			summing: 'incoherent',
+			mode: 'watts-for-target',
+			targetSpl: 85,
+			headroomDb: 3,
+			indoorNote: false,
+		});
+		expect(single.ok).toBe(true);
+		if (!single.ok) return;
+		expect(result.listenerSpl).toBeCloseTo(single.listenerSpl, 10);
 	});
 });
 

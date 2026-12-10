@@ -2,7 +2,7 @@
  * Show latency: series sum of stage times.
  * t_total = Σ t_i
  * t_ms = 1000 × N / fs
- * optional air path = c × t at 343 m/s @ 20 °C (Sengpiel 331.3+0.6×20)
+ * optional air path = c × t at 343.3 m/s @ 20 °C (Sengpiel 331.3+0.6×20)
  * Dante hops are discrete Audinate-table suggestions, not an interpolated law.
  */
 

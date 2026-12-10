@@ -229,16 +229,17 @@ export function bindMaxSplForm(form: HTMLFormElement): void {
 				copy += ' ' + formatLimiterCopy(lim);
 			}
 
-			if (result.wattsForTarget !== null && result.dBW !== null && result.headroomDb !== null) {
+			if (result.wattsForTarget !== null && result.wattsPerBox !== null && result.dBW !== null && result.headroomDb !== null) {
 				return {
 					ok: true,
 					rendered: {
 						value: formatFixed(result.wattsForTarget, 1),
 						unit: 'W',
-						decision: 'Amplifier watts for the continuous target, plus the headroom you entered (Crown). Not a peak rating.',
+						decision: `Total amplifier watts (all ${countRaw.value} ${countRaw.value === 1 ? 'box' : 'boxes'})`,
 						extras: [
-							`dBW ${formatDb(result.dBW)} with headroom ${formatDb(result.headroomDb)} dB (you typed this; 3 dB is not a default).`,
-							`Continuous listener SPL at that power ${formatDb(result.listenerSpl)} dB.`,
+							`Per box ${formatFixed(result.wattsPerBox, 1)} W (total / N).`,
+							`dBW ${formatDb(result.dBW)} = Lreq − Lsens + distance law + headroom ${formatDb(result.headroomDb)} dB. No N term in the total. 3 dB is not a default.`,
+							`Continuous listener SPL at the per-box watts ${formatDb(result.listenerSpl)} dB.`,
 							...extras,
 						],
 						copy,

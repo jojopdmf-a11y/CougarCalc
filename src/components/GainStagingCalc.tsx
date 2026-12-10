@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
-import { FS_PRESETS } from '../calcs/gain-staging-dbu-dbfs.ts';
+import { FS_PRESETS, VRMS_REF_DBU, vrmsFromDbu } from '../calcs/gain-staging-dbu-dbfs.ts';
+import { formatFixed } from '../calcs/format.ts';
 import { GAIN_STAGING_SAFETY } from '../site.ts';
 import { bindGainStagingForm } from '../islands/gain-staging-dbu-dbfs-ui.ts';
 
@@ -45,7 +46,7 @@ const chips = FS_PRESETS.filter((p) => p.id !== 'custom');
 			<div className="field">
 				<label htmlFor="dbu">Level (dBu)</label>
 				<input id="dbu" type="text" inputMode="decimal" autoComplete="off" />
-				<p className="hint">0 dBu = 0.775 Vrms. +4 dBu ≈ 1.228 Vrms.</p>
+				<p className="hint">0 dBu = √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V. 0.775 V is that value rounded. +4 dBu ≈ {formatFixed(vrmsFromDbu(4), 3)} Vrms.</p>
 			</div>
 			<div className="field">
 				<label htmlFor="vrms">Vrms</label>

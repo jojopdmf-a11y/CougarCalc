@@ -3,8 +3,10 @@ import {
 	DADDARIO_LIVE_PDF_REFUSAL,
 	DADDARIO_WAYBACK_SOURCE,
 	computeStringTension,
+	formatTensionCardCopy,
 	isLiveDaddarioPdfUrl,
 	lookupDaddarioItem,
+	LBF_TO_NEWTON,
 	tensionLbfFromUw,
 	tensionSi,
 	muFromUw,
@@ -46,6 +48,10 @@ describe('string-tension Example 1: archived PL010, 25.500 in, e′ 329.6 Hz', (
 		expect(result.tensionLbf).toBeCloseTo(16.2, 1);
 		const si = tensionSi(muFromUw(uw), 25.5 * 0.0254, E4_CHART);
 		expect(result.tensionSiN).toBeCloseTo(si, 8);
+		expect(result.tensionSiN).toBeCloseTo(72.11, 2);
+		expect(result.tensionN).toBeCloseTo(result.tensionLbf * LBF_TO_NEWTON, 12);
+		expect(formatTensionCardCopy(result)).toContain('72.11');
+		expect(formatTensionCardCopy(result)).toContain('16.2');
 		expect(UNIT_WEIGHT_TABLE.every((r) => r.source === DADDARIO_WAYBACK_SOURCE)).toBe(true);
 		expect(UNIT_WEIGHT_TABLE.some((r) => /ghs/i.test(r.id))).toBe(false);
 	});

@@ -7,7 +7,7 @@ import {
 	DADDARIO_WAYBACK_SOURCE,
 	DADDARIO_WAYBACK_URL,
 	computeStringTension,
-	formatTensionCopy,
+	formatTensionCardCopy,
 	lookupDaddarioItem,
 	tensionLbfFromUw,
 } from '../../../calcs/string-tension.ts';
@@ -53,10 +53,14 @@ const lede = 'Tension from unit weight, scale, and frequency. Fail closed if UW 
 	<section className="prose">
 		<h2>Formula / method</h2>
 		<p className="formula">T = (UW × (2 L F)²) / 386.4 &nbsp; (lbf, lb/in, in, Hz)</p>
-		<p>That is the inch-pound chart form. 386.4 is the 2g conversion those tables use.</p>
+		<p>
+			That is the inch-pound chart form. 386.4 is 1 g expressed in in/s². Standard g is 386.09 in/s². D’Addario
+			uses 386.4. It is not 2g, and it is not a safety factor.
+		</p>
 		<p className="formula">T = 4 μ L² f² &nbsp; (N, kg/m, m, Hz)</p>
 		<p>
-			μ is converted from UW. The card shows both. Unit weight must come from a cited archived D’Addario Item# or a
+			The newton on the card and in the worked example is this SI result, not pounds times 4.448. μ is converted
+			from UW. Unit weight must come from a cited archived D’Addario Item# or a
 			value you type. Missing or unknown Item# fails closed — mass is not guessed. GHS cells are not mixed in. The
 			live daddario.com PDF is not used. String Tension Pro is not scraped.
 		</p>
@@ -67,10 +71,10 @@ const lede = 'Tension from unit weight, scale, and frequency. Fail closed if UW 
 			<p>
 				Archived Item# PL010, UW = {uw.uwLbPerIn} lb/in, S = 25.500 in, e′ = {E4_CHART} Hz.
 				T = (UW × (2LF)²)/386.4 = <strong>{formatLbf(example.tensionLbf)} lbf</strong>
-				({formatFixed(example.tensionN, 2)} N). Check vs {formatLbf(tensionLbfFromUw(uw.uwLbPerIn, 25.5, E4_CHART))} lbf
-				from the same expression (spot-check 16.2 lbf).
+				({formatFixed(example.tensionSiN, 2)} N from T = 4 μ L² f²). Check vs {formatLbf(tensionLbfFromUw(uw.uwLbPerIn, 25.5, E4_CHART))} lbf
+				from the same lbf expression (spot-check 16.2 lbf). The card’s newton and the SI check are both {formatFixed(example.tensionSiN, 2)} N.
 			</p>
-			<p className="mono">{formatTensionCopy(example)}</p>
+			<p className="mono">{formatTensionCardCopy(example)}</p>
 		</div>
 	</section>
 	<section className="prose">
@@ -97,7 +101,10 @@ const lede = 'Tension from unit weight, scale, and frequency. Fail closed if UW 
 		<h3>Why not the live D’Addario PDF?</h3>
 		<p>The live storefront chart was unavailable to research. This page uses the Wayback 20200126233815 Catalog Supplement only.</p>
 		<h3>What is 386.4?</h3>
-		<p>The inch-pound conversion those published tension charts use (2g with g ≈ 386.4 in/s²). It is not a safety factor.</p>
+		<p>
+			1 g expressed in in/s². Standard g is 386.09 in/s². D’Addario’s charts use 386.4. It is not 2g, and it is
+			not a safety factor. The newton on the card is T = 4 μ L² f², not lbf × 4.448.
+		</p>
 		<h3>Is there a max-safe tension?</h3>
 		<p>No. This prototype does not give a neck, rod, or tuner limit.</p>
 	</section>
