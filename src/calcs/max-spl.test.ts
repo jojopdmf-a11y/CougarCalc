@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { formatDb } from './format.ts';
+import { VRMS_REF_DBU } from './gain-staging-dbu-dbfs.ts';
 import {
 	AES2_2012_CREST_DB,
 	computeAesRatings,
@@ -246,7 +248,10 @@ describe('AES / program / peak conventions', () => {
 });
 
 describe('Limiter / crest drawer', () => {
-	it('6 dB ⇒ Upeak = 2 Urms; 12 dB ⇒ Upeak = 4 Urms; dBu uses 0.775 V', () => {
+	it('6 dB ⇒ Upeak = 2 Urms; 12 dB ⇒ Upeak = 4 Urms; dBu uses sqrt(0.6) V', () => {
+		expect(VRMS_REF_DBU).toBe(Math.sqrt(0.6));
+		expect(VRMS_REF_DBU).not.toBe(0.775);
+
 		const six = computeLimiterThreshold({
 			powerW: 100,
 			impedanceOhm: 8,
@@ -258,10 +263,16 @@ describe('Limiter / crest drawer', () => {
 		if (!six.ok) return;
 		expect(six.urms).toBeCloseTo(Math.sqrt(800), 12);
 		expect(six.upeak).toBeCloseTo(2 * six.urms, 12);
-		expect(six.urmsDbu).toBeCloseTo(20 * Math.log10(six.urms / 0.775), 12);
-		expect(six.upeakDbu).toBeCloseTo(20 * Math.log10(six.upeak / 0.775), 12);
+		expect(six.urmsDbu).toBeCloseTo(20 * Math.log10(six.urms / VRMS_REF_DBU), 12);
+		expect(six.upeakDbu).toBeCloseTo(20 * Math.log10(six.upeak / VRMS_REF_DBU), 12);
+		expect(six.urmsDbu).not.toBeCloseTo(20 * Math.log10(six.urms / 0.775), 3);
+		expect(six.upeakDbu).not.toBeCloseTo(20 * Math.log10(six.upeak / 0.775), 3);
 		expect(six.thresholdDbu).toBeCloseTo(six.upeakDbu - 32, 12);
 		expect(six.thresholdDbfs).toBeCloseTo(six.thresholdDbu - 20, 12);
+		expect(formatDb(six.urmsDbu)).toBe('31.2');
+		expect(formatDb(six.upeakDbu)).toBe('37.3');
+		expect(formatDb(six.thresholdDbu)).toBe('5.3');
+		expect(formatDb(six.thresholdDbfs)).toBe('-14.7');
 
 		const twelve = computeLimiterThreshold({
 			powerW: 100,
@@ -274,6 +285,14 @@ describe('Limiter / crest drawer', () => {
 		if (!twelve.ok) return;
 		expect(twelve.upeak).toBeCloseTo(4 * twelve.urms, 12);
 		expect(twelve.upeak / twelve.urms).not.toBeCloseTo(2, 6);
+		expect(twelve.urmsDbu).toBeCloseTo(20 * Math.log10(twelve.urms / VRMS_REF_DBU), 12);
+		expect(twelve.upeakDbu).toBeCloseTo(20 * Math.log10(twelve.upeak / VRMS_REF_DBU), 12);
+		expect(twelve.thresholdDbu).toBeCloseTo(twelve.upeakDbu - 32, 12);
+		expect(twelve.thresholdDbfs).toBeCloseTo(twelve.thresholdDbu - 20, 12);
+		expect(formatDb(twelve.urmsDbu)).toBe('31.2');
+		expect(formatDb(twelve.upeakDbu)).toBe('43.3');
+		expect(formatDb(twelve.thresholdDbu)).toBe('11.3');
+		expect(formatDb(twelve.thresholdDbfs)).toBe('-8.7');
 	});
 });
 
