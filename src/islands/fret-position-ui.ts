@@ -7,6 +7,7 @@ import {
 	type ScaleUnit,
 } from '../calcs/fret-position.ts';
 import { parseFiniteNumber, parseInteger, parseOptionalFiniteNumber } from '../calcs/parse.ts';
+import { renderFretPositionVisual } from '../visuals/fret-position-visual.ts';
 
 function scaleUnit(value: string): ScaleUnit {
 	return value === 'mm' ? 'mm' : 'in';
@@ -50,6 +51,7 @@ export function bindFretPositionForm(form: HTMLFormElement): void {
 		lastTsv = '';
 		fretboard.replaceChildren();
 		printScale.textContent = '';
+		renderFretPositionVisual(form, null);
 	}
 
 	function render(): void {
@@ -192,6 +194,7 @@ export function bindFretPositionForm(form: HTMLFormElement): void {
 
 		lastCopy = formatFretCopy(result);
 		lastTsv = formatFretTableTsv(result);
+		renderFretPositionVisual(form, result);
 	}
 
 	form.addEventListener('input', render);

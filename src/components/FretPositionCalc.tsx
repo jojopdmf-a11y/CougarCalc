@@ -3,6 +3,7 @@ import ExampleActions from './ExampleActions.tsx';
 import { shortSafetyNote } from './safetyNote.ts';
 import { FRET_IRREVERSIBLE } from '../site.ts';
 import { bindFretPositionForm } from '../islands/fret-position-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function FretPositionCalc() {
 	const formRef = useCalcForm(bindFretPositionForm)
@@ -103,6 +104,8 @@ export default function FretPositionCalc() {
 		<p className="copy-status" data-copy-status hidden></p>
 		<p className="safety safety-irreversible safety-note">{shortSafetyNote(FRET_IRREVERSIBLE)}</p>
 	</section>
+
+	<ToolVisual emptyMessage="Enter a scale length to see the fretboard." />
 
 	<div className="table-wrap">
 		<table>
