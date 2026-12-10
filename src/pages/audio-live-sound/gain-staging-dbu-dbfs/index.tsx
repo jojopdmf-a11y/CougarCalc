@@ -4,7 +4,9 @@ import RelatedTools from '../../../components/RelatedTools.tsx';
 import { AUDIO_CATEGORY, AUDIO_RELATED_INTRO, relatedAudioPage } from '../../../data/catalog.ts';
 import { GAIN_STAGING_LEDE, GAIN_STAGING_SAFETY, GAIN_STAGING_TITLE, LAST_REVIEWED_LABEL } from '../../../site.ts';
 import {
+	DBU_MINUS_DBV,
 	PLUS4_VS_MINUS10_DB,
+	VRMS_REF_DBU,
 	analogToDbfs,
 	computeGainStaging,
 	dBuFromDBv,
@@ -46,17 +48,21 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 	</section>
 	<section className="prose">
 		<h2>Formula / method</h2>
-		<p className="formula">Vrms = 0.775 × 10<sup>dBu/20</sup></p>
-		<p className="formula">dBu = 20 log<sub>10</sub>(Vrms / 0.775)</p>
+		<p className="formula">0 dBu = √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V</p>
+		<p className="formula">Vrms = √0.6 × 10<sup>dBu/20</sup></p>
+		<p className="formula">dBu = 20 log<sub>10</sub>(Vrms / √0.6)</p>
 		<p className="formula">dBV = 20 log<sub>10</sub>(Vrms / 1)</p>
-		<p>dBu = dBV + 20 log10(1/0.775) ≈ dBV + 2.218.</p>
+		<p>
+			dBu = dBV + 20 log10(1/√0.6) ≈ dBV + {formatFixed(DBU_MINUS_DBV, 3)} ({formatFixed(DBU_MINUS_DBV, 4)}).
+		</p>
 		<p className="formula">dBFS = analog_dBu − FS_dBu</p>
 		<p className="formula">headroom = FS_dBu − analog_dBu</p>
 		<p>
 			+4 dBu vs −10 dBV = <strong>{formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB</strong> (Biamp / Sengpiel). Not 14 dB.
-			+4 dBu ≈ 1.228 Vrms. −10 dBV = 0.316 Vrms ≡ −7.78 dBu.
+			+4 dBu ≈ {formatFixed(vrmsFromDbu(4), 3)} Vrms. −10 dBV = 0.316 Vrms ≡ {formatFixed(dBuFromDBv(-10), 2)} dBu.
+			0.775 V is √0.6 rounded, not the reference this page uses.
 		</p>
-		<p>Mic: 1 Pa = 94 dB SPL. L_dBV = sens_dBV/Pa + (SPL − 94). mic_dBu = L_dBV + 20 log10(1/0.775).</p>
+		<p>Mic: 1 Pa = 94 dB SPL. L_dBV = sens_dBV/Pa + (SPL − 94). mic_dBu = L_dBV + 20 log10(1/√0.6).</p>
 		<p className="formula">gain_dB = target_dBFS + FS_dBu − mic_dBu + pad_dB</p>
 		<p>Ordinary differential bal→unbal: −6 dB (Rane Note 124). Transformer / cross-coupled: 0 dB gain.</p>
 		<p>Without HA compensation: delta_trim = −delta_HA. Yamaha-style compensation: network_level_change = 0.</p>
@@ -66,7 +72,7 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 		<div className="example-box">
 			<p>
 				+4 dBu into FS = +24 dBu: dBFS = {analogToDbfs(4, 24)} = <strong>{formatDb(plus4.dBfs ?? 0)} dBFS</strong>,
-				headroom 20 dB. Vrms = 0.775 × 10<sup>4/20</sup> = {formatFixed(vrmsFromDbu(4), 4)} V.
+				headroom 20 dB. Vrms = √0.6 × 10<sup>4/20</sup> = {formatFixed(vrmsFromDbu(4), 4)} V.
 			</p>
 			<p>Same +4 dBu into RME Lo Gain FS = +19: <strong>{formatDb(rme.dBfs ?? 0)} dBFS</strong>.</p>
 			<p>
@@ -97,7 +103,11 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 	<section className="prose">
 		<h2>FAQs</h2>
 		<h3>Why isn’t +4 vs −10 equal to 14 dB or 12 dB?</h3>
-		<p>−10 dBV is 0.316 Vrms ≡ −7.78 dBu. +4 − (−7.78) = 11.78 dB.</p>
+		<p>
+			−10 dBV is 0.316 Vrms ≡ {formatFixed(dBuFromDBv(-10), 2)} dBu, because 0 dBu = √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V
+			and dBu = dBV + {formatFixed(DBU_MINUS_DBV, 3)} ({formatFixed(DBU_MINUS_DBV, 4)}). The gap is {formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB.
+			0.775 V is √0.6 rounded.
+		</p>
 		<h3>Is the EBU chip the same as Pell −18 dBFS?</h3>
 		<p>No. EBU-style 0 dBu ↔ −18 dBFS is an FS mapping (FS = +18 dBu). Pell −18 is a meter-practice target you can edit.</p>
 		<h3>Can I leave FS empty?</h3>
@@ -113,14 +123,18 @@ const related = relatedAudioPage('gain-staging-dbu-dbfs');
 		<h2>Sources</h2>
 		<p>Last reviewed {LAST_REVIEWED_LABEL}.</p>
 		<ul>
-			<li>0 dBu = 0.775 Vrms. dBu = dBV + 20 log10(1/0.775). +4 vs −10 = 11.78 dB (Biamp / Sengpiel).</li>
+			<li>
+				0 dBu = √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V. 0.775 V is that value rounded, not the reference.
+				dBu = dBV + {formatFixed(DBU_MINUS_DBV, 3)} ({formatFixed(DBU_MINUS_DBV, 4)}). −10 dBV = {formatFixed(dBuFromDBv(-10), 2)} dBu.
+				+4 vs −10 = {formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB (Biamp / Sengpiel).
+			</li>
 			<li>RME published analog FS examples used as labeled chips: Lo Gain +19 dBu; +4 dBu switch +13 dBu; −10 dBV path +2 dBV. Confirm in the manual. No extra URL invented here.</li>
 			<li>Biamp Tesira / Yamaha note: 0 dBFS = +24 dBu as a labeled class example. Confirm in the manual.</li>
 			<li>Rane Note 124 — ordinary differential bal→unbal −6 dB; transformer / cross-coupled 0 dB gain with a headroom caveat. (URL not in this checkout; not invented.)</li>
 			<li>BBC WHP202, Yamaha CL FAQ, PSW Pell peak-meter practice, Lumen mic-preamp helper: named as in the locked spec. URLs not in this checkout; not invented.</li>
 			<li>
 				<a href="https://www.sengpielaudio.com/calculator-speedsound.htm">Sengpielaudio</a>
-				{' '}(site already cited in this prototype; dBu/dBV identities match the locked 0.775 V and 11.78 dB offset)
+				{' '}(site already cited in this prototype; dBu/dBV identities match √0.6 V ≈ {formatFixed(VRMS_REF_DBU, 4)} V and the {formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB offset)
 			</li>
 		</ul>
 	</section>

@@ -19,7 +19,8 @@
  * Watts for target (Crown calculators, opened):
  *   dBW = Lreq − Lsens + 20 * log10(D2 / Dref) + HR   with Dref = 1 m (point)
  *   Line uses 10 * log10(D2 / Dref) to match the A01 distance law.
- *   W = 10**(dBW / 10)
+ *   W_total = 10**(dBW / 10) — total amplifier watts for all N boxes. No N term.
+ *   Per box = W_total / N
  *   Headroom is user-entered. No 3 dB default.
  *
  * AES / program / peak (conventions, not a lab):
@@ -32,7 +33,7 @@
  *   Urms = sqrt(P * Z) (nominal Z, labeled)
  *   CF_dB = 20 * log10(Upeak / Urms)
  *   6 dB ⇒ Upeak = 2 Urms; 12 dB ⇒ Upeak = 4 Urms; custom CF allowed
- *   dBu = 20 * log10(U / 0.775)
+ *   dBu = 20 * log10(U / 0.775) — 0.775 V is sqrt(0.6) rounded; this drawer keeps 0.775
  *   Threshold_dBu = U_dBu − G_amp
  *   Threshold_dBFS = Threshold_dBu − FS_dBu
  */
@@ -40,7 +41,13 @@
 import { lengthToMeters, type LengthUnit } from './units.ts';
 import { fail, type CalcFailure, type FieldError } from './types.ts';
 import { formatDb, formatDualLength, formatFixed } from './format.ts';
-import { dBuFromVrms } from './gain-staging.ts';
+
+/** Rounded form of sqrt(0.6). Limiter dBu stays on 0.775 V so gain staging's exact reference does not move it. */
+const LIMITER_DBU_V = 0.775;
+
+function limiterDbu(volts: number): number {
+	return 20 * Math.log10(volts / LIMITER_DBU_V);
+}
 
 export const VOLTS_283 = 2.83;
 export const DREF_M = 1;
@@ -91,7 +98,10 @@ export type MaxSplSuccess = {
 	listenerSpl: number;
 	indoorNoteDb: number | null;
 	indoorNoteSpl: number | null;
+	/** Total amplifier watts for all N boxes. Crown formula with no N term. */
 	wattsForTarget: number | null;
+	/** wattsForTarget / N. */
+	wattsPerBox: number | null;
 	dBW: number | null;
 	headroomDb: number | null;
 	coherentWarning: boolean;
@@ -240,15 +250,17 @@ export function computeMaxSpl(input: MaxSplInput): MaxSplResult {
 
 	let powerW = input.mode === 'watts-for-target' ? 1 : input.powerW;
 	let wattsForTarget: number | null = null;
+	let wattsPerBox: number | null = null;
 	let dBW: number | null = null;
 	let headroomDb: number | null = null;
 
 	if (input.mode === 'watts-for-target' && input.targetSpl !== undefined && input.headroomDb !== undefined) {
 		headroomDb = input.headroomDb;
 		const distanceLaw = input.radiation === 'line' ? 10 * Math.log10(distance_m / DREF_M) : 20 * Math.log10(distance_m / DREF_M);
-		dBW = input.targetSpl - sens1W1m + distanceLaw - nTerm + input.headroomDb;
+		dBW = input.targetSpl - sens1W1m + distanceLaw + input.headroomDb;
 		wattsForTarget = wattsFromDbw(dBW);
-		powerW = wattsForTarget;
+		wattsPerBox = wattsForTarget / input.count;
+		powerW = wattsPerBox;
 	}
 
 	const splAt1m = splAt1mFromSensAndPower(sens1W1m, powerW);
@@ -269,6 +281,7 @@ export function computeMaxSpl(input: MaxSplInput): MaxSplResult {
 		indoorNoteDb,
 		indoorNoteSpl,
 		wattsForTarget,
+		wattsPerBox,
 		dBW,
 		headroomDb,
 		coherentWarning: input.summing === 'coherent',
@@ -339,8 +352,8 @@ export function computeLimiterThreshold(input: LimiterInput): LimiterResult {
 			: input.crestFactorDb === AES2_2012_CREST_DB
 				? 4 * urms
 				: urms * 10 ** (input.crestFactorDb / 20);
-	const urmsDbu = dBuFromVrms(urms);
-	const upeakDbu = dBuFromVrms(upeak);
+	const urmsDbu = limiterDbu(urms);
+	const upeakDbu = limiterDbu(upeak);
 	const thresholdDbu = upeakDbu - input.ampGainDb;
 	const thresholdDbfs = thresholdDbu - input.fsDbu;
 
@@ -366,8 +379,8 @@ export function formatMaxSplCopy(result: MaxSplSuccess): string {
 		result.indoorNoteSpl !== null
 			? ` Crown-article indoor note +${INDOOR_NOTE_DB} dB (labeled, not a default): ${formatDb(result.indoorNoteSpl)} dB.`
 			: '';
-	if (result.wattsForTarget !== null && result.dBW !== null && result.headroomDb !== null) {
-		return `Watts for target ${formatFixed(result.wattsForTarget, 1)} W (dBW ${formatDb(result.dBW)}, headroom ${formatDb(result.headroomDb)} dB you entered). Continuous listener SPL at that power ${formatDb(result.listenerSpl)} dB at ${dist}. Peak is not this number.${coherent}${indoor} ${result.landmineNote} Free-field on-axis. Not a hearing-dose calculator. Not a MAPP or ArrayCalc prediction. Verify with measurement.`;
+	if (result.wattsForTarget !== null && result.wattsPerBox !== null && result.dBW !== null && result.headroomDb !== null) {
+		return `Total amplifier watts (all N boxes) ${formatFixed(result.wattsForTarget, 1)} W (dBW ${formatDb(result.dBW)}, headroom ${formatDb(result.headroomDb)} dB you entered; no N term). Per box ${formatFixed(result.wattsPerBox, 1)} W (total / N). Continuous listener SPL at the per-box watts ${formatDb(result.listenerSpl)} dB at ${dist}. Peak is not this number.${coherent}${indoor} ${result.landmineNote} Free-field on-axis. Not a hearing-dose calculator. Not a MAPP or ArrayCalc prediction. Verify with measurement.`;
 	}
 	return `Continuous listener SPL ${formatDb(result.listenerSpl)} dB at ${dist} (free-field, on-axis). SPL at 1 m ${formatDb(result.splAt1m)} dB from sensitivity + 10 log10(P); N-term ${formatDb(result.nTermDb)} dB and distance ${formatDb(result.distanceTermDb)} dB are added after. Peak is not this number.${coherent}${indoor} ${result.landmineNote} Not a hearing-dose calculator. Not a MAPP or ArrayCalc prediction. Verify with measurement.`;
 }

@@ -3,19 +3,22 @@
  *
  * Locked formulas — do not invent DiGiCo/Avid FS numbers or a global AES-17 volt.
  *
- * Vrms = 0.775 × 10^(dBu/20)
- * dBu  = 20 log10(Vrms / 0.775)
+ * 0 dBu = sqrt(0.6) V ≈ 0.7746 V. 0.775 V is that value rounded, not the reference.
+ * Vrms = sqrt(0.6) × 10^(dBu/20)
+ * dBu  = 20 log10(Vrms / sqrt(0.6))
  * dBV  = 20 log10(Vrms / 1)
- * dBu  = dBV + 20 log10(1/0.775)   (≈ dBV + 2.218)
+ * dBu  = dBV + 20 log10(1/sqrt(0.6)) ≈ dBV + 2.218 (2.2185)
  * dBFS_of_analog = analog_dBu − FS_dBu
  * headroom_to_FS = FS_dBu − analog_dBu
  * +4 dBu vs −10 dBV = 11.78 dB (Biamp / Sengpiel). Not 14 dB.
+ * −10 dBV = −7.78 dBu.
  */
 
 import { fail, type CalcFailure, type FieldError } from './types.ts';
 import { formatDb, formatFixed } from './format.ts';
 
-export const VRMS_REF_DBU = 0.775;
+/** 0 dBu in volts. Exact sqrt(0.6) ≈ 0.7746 V. 0.775 V is the rounded form, not this reference. */
+export const VRMS_REF_DBU = Math.sqrt(0.6);
 export const PLUS4_DBU = 4;
 export const MINUS10_DBV = -10;
 export const SPL_AT_1_PA = 94;

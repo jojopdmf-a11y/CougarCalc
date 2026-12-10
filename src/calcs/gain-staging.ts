@@ -1,6 +1,7 @@
 /**
  * Compatibility re-export. Implementation lives in gain-staging-dbu-dbfs.ts.
- * max-spl imports dBuFromVrms from this path — do not change that import.
+ * Max SPL's limiter does not import dBuFromVrms. It keeps 0.775 V, the rounded
+ * form of sqrt(0.6), so this reference does not move limiter dBu.
  */
 export {
 	VRMS_REF_DBU,

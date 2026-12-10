@@ -2,6 +2,8 @@
  * String tension.
  * SI: T = 4 μ L² f²  (N, kg/m, m, Hz)
  * Inch-pound chart form: T = (UW × (2 L F)²) / 386.4 lbf
+ * 386.4 is 1 g in in/s² (standard g = 386.09 in/s²). D’Addario uses 386.4. It is not 2g.
+ * The newton result is the SI formula, not lbf × 4.448.
  * D’Addario UW is Item# only, from the archived Catalog Supplement.
  * GHS cells are not in this table. User-cited UW is a separate path.
  * Fail closed if Item# is missing, UW is empty, or the live storefront PDF is offered.
@@ -13,6 +15,7 @@ import { fail, type CalcFailure, type FieldError } from './types.ts';
 import { formatFixed, formatLbf } from './format.ts';
 
 export const DADDARIO_G = 386.4;
+/** lbf → N. Not used for the newton result. The card uses T = 4 μ L² f². */
 export const LBF_TO_NEWTON = 4.4482216152605;
 
 export const DADDARIO_WAYBACK_SOURCE =
@@ -144,9 +147,10 @@ export function computeStringTension(input: TensionInput): TensionResult {
 
 	const scale_in = scaleToInches(input.scale, input.scaleUnit);
 	const tensionLbf = tensionLbfFromUw(resolved.uw, scale_in, input.frequencyHz);
-	const tensionN = tensionLbf * LBF_TO_NEWTON;
 	const lengthM = scale_in * 0.0254;
 	const tensionSiN = tensionSi(muFromUw(resolved.uw), lengthM, input.frequencyHz);
+	// String-set still sums tensionN (lbf × 4.448). The string-tension card shows tensionSiN.
+	const tensionN = tensionLbf * LBF_TO_NEWTON;
 	return {
 		ok: true,
 		uwLbPerIn: resolved.uw,
@@ -159,6 +163,12 @@ export function computeStringTension(input: TensionInput): TensionResult {
 		tensionN,
 		tensionSiN,
 	};
+}
+
+/** Copy line for the string-tension card. Newtons are the SI result, not lbf × 4.448. */
+export function formatTensionCardCopy(result: TensionSuccess): string {
+	const item = result.item ? ` Item# ${result.item}.` : '';
+	return `${formatLbf(result.tensionLbf)} lbf (${formatFixed(result.tensionSiN, 2)} N from 4 μ L² f²). T = (UW × (2LF)²)/386.4. UW ${result.uwLbPerIn} lb/in (${result.uwSource}).${item} No max-safe tension is given.`;
 }
 
 export function formatTensionCopy(result: TensionSuccess): string {

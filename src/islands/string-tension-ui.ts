@@ -2,7 +2,7 @@ import { bindCalcForm } from './bind-calc.ts';
 import {
 	DADDARIO_WAYBACK_SOURCE,
 	computeStringTension,
-	formatTensionCopy,
+	formatTensionCardCopy,
 	lookupDaddarioItem,
 	type ScaleUnit,
 } from '../calcs/string-tension.ts';
@@ -69,21 +69,22 @@ export function bindStringTensionForm(form: HTMLFormElement): void {
 				tableId,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			const newton = formatFixed(result.tensionSiN, 2);
 			return {
 				ok: true,
 				rendered: {
 					value: formatLbf(result.tensionLbf),
 					unit: 'lbf',
-					decision: `${formatFixed(result.tensionN, 2)} N. No max-safe tension.`,
+					decision: `${newton} N. No max-safe tension.`,
 					extras: [
 						`T = (UW × (2 L F)²) / 386.4`,
-						`SI check ${formatFixed(result.tensionSiN, 2)} N (4 μ L² f²)`,
+						`SI check ${newton} N (4 μ L² f²)`,
 						`UW ${result.uwLbPerIn} lb/in`,
 						result.item ? `Item# ${result.item}` : 'User-cited UW',
 						result.uwSource,
 						`Scale ${formatFixed(result.scale_in, 3)} in, f = ${formatFixed(result.frequencyHz, 6)} Hz`,
 					],
-					copy: formatTensionCopy(result),
+					copy: formatTensionCardCopy(result),
 				},
 			};
 		},

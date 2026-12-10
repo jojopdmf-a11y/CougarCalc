@@ -1,8 +1,11 @@
 import { bindCalcForm } from './bind-calc.ts';
 import {
+	DBU_MINUS_DBV,
 	FS_PRESETS,
 	PLUS4_VS_MINUS10_DB,
+	VRMS_REF_DBU,
 	computeGainStaging,
+	dBuFromDBv,
 	formatGainCopy,
 	type BalUnbalKind,
 	type FsPresetId,
@@ -137,6 +140,8 @@ export function bindGainStagingForm(form: HTMLFormElement): void {
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
 
 			const extras = [
+				`0 dBu = √0.6 V ≈ ${formatFixed(VRMS_REF_DBU, 4)} V. 0.775 V is that value rounded.`,
+				`dBu = dBV + ${formatFixed(DBU_MINUS_DBV, 3)} (${formatFixed(DBU_MINUS_DBV, 4)}). −10 dBV = ${formatFixed(dBuFromDBv(-10), 2)} dBu.`,
 				`+4 dBu vs −10 dBV is ${formatFixed(PLUS4_VS_MINUS10_DB, 2)} dB (not 14 dB).`,
 				'Sine crest ≈ 3 dB (peak ≈ RMS + 3). Program peaks often 12–20 dB above nominal — a note, not a law.',
 			];
@@ -181,7 +186,7 @@ export function bindGainStagingForm(form: HTMLFormElement): void {
 			} else if (m === 'v-to-dbu' && result.dBu !== null) {
 				value = formatDb(result.dBu);
 				unit = 'dBu';
-				decision = 'dBu from Vrms (0.775 V reference)';
+				decision = `dBu from Vrms (√0.6 V ≈ ${formatFixed(VRMS_REF_DBU, 4)} V reference)`;
 			} else if (m === 'mic-pre' && result.preampGainDb !== null) {
 				value = formatDb(result.preampGainDb);
 				unit = 'dB';
@@ -199,7 +204,7 @@ export function bindGainStagingForm(form: HTMLFormElement): void {
 			} else if (result.vrms !== null) {
 				value = formatFixed(result.vrms, 4);
 				unit = 'Vrms';
-				decision = 'Vrms from dBu (0.775 V reference)';
+				decision = `Vrms from dBu (√0.6 V ≈ ${formatFixed(VRMS_REF_DBU, 4)} V reference)`;
 			}
 
 			return {

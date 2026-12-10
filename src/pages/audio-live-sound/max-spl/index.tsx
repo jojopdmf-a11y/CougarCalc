@@ -31,7 +31,25 @@ const crown = computeMaxSpl({
 	headroomDb: 3,
 	indoorNote: false,
 });
-if (!crown.ok) throw new Error('Crown watts example failed');
+if (!crown.ok || crown.wattsPerBox === null) throw new Error('Crown watts example failed');
+const crownN4 = computeMaxSpl({
+	sensitivityDb: 95,
+	sensitivityRef: '1w1m',
+	impedanceOhm: 8,
+	powerW: 1,
+	distance: 100,
+	distanceUnit: 'm',
+	radiation: 'point',
+	count: 4,
+	summing: 'incoherent',
+	mode: 'watts-for-target',
+	targetSpl: 85,
+	headroomDb: 3,
+	indoorNote: false,
+});
+if (!crownN4.ok || crownN4.wattsForTarget === null || crownN4.wattsPerBox === null) {
+	throw new Error('Crown N = 4 watts example failed');
+}
 
 const spl1m = splAt1mFromSensAndPower(98, 800);
 const near = computeMaxSpl({
@@ -84,7 +102,8 @@ const related = relatedAudioPage('max-spl');
 		<h2>What the result means</h2>
 		<p>
 			The large number is either estimated <strong>continuous</strong> SPL at the throw you typed, or the
-			continuous amplifier watts Crown’s inverse needs for a target plus the headroom you typed. Peak is a
+			total amplifier watts for all N boxes (Crown’s inverse plus the headroom you typed, with no N term).
+			Per box is that total divided by N. Peak is a
 			separate, labeled convention in the AES drawer. This is free-field and on-axis. It is not a room, not a
 			hearing dose, and not a MAPP or ArrayCalc prediction.
 		</p>
@@ -110,6 +129,13 @@ const related = relatedAudioPage('max-spl');
 		<p className="formula">dBW = Lreq − Lsens + 20 log<sub>10</sub>(D2 / Dref) + HR</p>
 		<p className="formula">W = 10<sup>(dBW / 10)</sup></p>
 		<p>
+			That W is the total amplifier watts for all N boxes. The total does not subtract 10 log10(N).
+			Per box = total / N. Summing (coherent or incoherent) is not folded into those two watt figures.
+			Listener SPL still adds the N term you picked, using the per-box watts. On the Crown example with N = 4
+			the total is {formatFixed(crownN4.wattsForTarget, 1)} W and per box is {formatFixed(crownN4.wattsPerBox, 1)} W.
+			N = 1 is the published example and stays {formatFixed(crownWatts, 1)} W for both figures.
+		</p>
+		<p>
 			Ideal line uses 10 log10(D2 / Dref) so the inverse matches the distance law. Headroom is whatever you
 			enter. Suggested chips are 6 / 10 / 15 / 20 dB from the Crown live-sound article. The widget’s 3 dB
 			example is not a default.
@@ -120,6 +146,7 @@ const related = relatedAudioPage('max-spl');
 		</p>
 		<p>
 			Limiter drawer: Urms = √(P · Z) at nominal Z. CF_dB = 20 log10(Upeak / Urms). dBu = 20 log10(U / 0.775).
+			0.775 V is √0.6 rounded; this drawer keeps 0.775 so its dBu figures do not follow the gain-staging reference.
 			Threshold_dBu = Upeak_dBu − G_amp. Threshold_dBFS = Threshold_dBu − FS_dBu.
 		</p>
 	</section>

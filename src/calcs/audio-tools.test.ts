@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeGainStaging, PLUS4_VS_MINUS10_DB, vrmsFromDbu, dBuFromVrms } from './gain-staging.ts';
+import { computeGainStaging, PLUS4_VS_MINUS10_DB, VRMS_REF_DBU, vrmsFromDbu, dBuFromVrms } from './gain-staging.ts';
 import { computeWirelessSpacing, RF_C_MPS, BELDEN_9913_ALPHA_DB_PER_100M_700MHZ } from './wireless-antenna.ts';
 import {
 	AWG_UNCITED_REFUSAL,
@@ -15,13 +15,15 @@ import { computeNoiseDose, allowedHours, NIOSH_LC, NIOSH_Q, OSHA_LC, OSHA_Q } fr
 import { computeSubMainDelay, speedOfSoundSubMain, wrapPhaseDeg } from './sub-main-delay.ts';
 
 describe('gain-staging Example 1: +4 dBu and −10 dBV', () => {
-	it('Vrms = 0.775 × 10^(dBu/20) and +4 vs −10 = 11.78 dB', () => {
-		expect(vrmsFromDbu(4)).toBeCloseTo(0.775 * 10 ** (4 / 20), 12);
+	it('Vrms = sqrt(0.6) × 10^(dBu/20) and +4 vs −10 = 11.78 dB', () => {
+		expect(VRMS_REF_DBU).toBeCloseTo(Math.sqrt(0.6), 12);
+		expect(vrmsFromDbu(4)).toBeCloseTo(VRMS_REF_DBU * 10 ** (4 / 20), 12);
 		expect(dBuFromVrms(vrmsFromDbu(4))).toBeCloseTo(4, 12);
-		expect(PLUS4_VS_MINUS10_DB).toBeCloseTo(11.78, 1);
+		expect(PLUS4_VS_MINUS10_DB).toBeCloseTo(11.78, 2);
 		const minus10V = 10 ** (-10 / 20);
-		const minus10Dbu = 20 * Math.log10(minus10V / 0.775);
+		const minus10Dbu = 20 * Math.log10(minus10V / VRMS_REF_DBU);
 		expect(4 - minus10Dbu).toBeCloseTo(PLUS4_VS_MINUS10_DB, 12);
+		expect(4 - minus10Dbu).toBeCloseTo(11.78, 2);
 		const result = computeGainStaging({ mode: 'dbu-to-v', dBu: 4, applyRanePad: false, fsDbu: 19 });
 		expect(result.ok).toBe(true);
 		if (!result.ok) return;

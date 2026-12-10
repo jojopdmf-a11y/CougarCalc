@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	DBU_MINUS_DBV,
 	PLUS4_VS_MINUS10_DB,
+	VRMS_REF_DBU,
 	RANE_BAL_TO_UNBAL_DB,
 	analogToDbfs,
 	computeGainStaging,
@@ -18,23 +19,28 @@ import {
 
 describe('C01 / C02 voltages and +4 vs −10', () => {
 	it('+4 dBu → Vrms ≈ 1.228', () => {
-		expect(vrmsFromDbu(4)).toBeCloseTo(0.775 * 10 ** (4 / 20), 12);
+		expect(vrmsFromDbu(4)).toBeCloseTo(Math.sqrt(0.6) * 10 ** (4 / 20), 12);
 		expect(vrmsFromDbu(4)).toBeCloseTo(1.228, 3);
 	});
 
-	it('0 dBu → 0.775 Vrms', () => {
-		expect(vrmsFromDbu(0)).toBe(0.775);
-		expect(dBuFromVrms(0.775)).toBeCloseTo(0, 12);
+	it('0 dBu = sqrt(0.6) V ≈ 0.7746 V', () => {
+		expect(VRMS_REF_DBU).toBeCloseTo(Math.sqrt(0.6), 12);
+		expect(VRMS_REF_DBU).toBeCloseTo(0.7746, 4);
+		expect(VRMS_REF_DBU).not.toBe(0.775);
+		expect(vrmsFromDbu(0)).toBe(VRMS_REF_DBU);
+		expect(dBuFromVrms(VRMS_REF_DBU)).toBeCloseTo(0, 12);
 	});
 
-	it('−10 dBV → 0.3162 Vrms; ≡ −7.78 dBu; +4 vs −10 = 11.78 dB', () => {
+	it('−10 dBV → 0.3162 Vrms; ≡ −7.78 dBu; dBu = dBV + 2.218 (2.2185); gap 11.78 dB', () => {
 		const v = vrmsFromDBv(-10);
 		expect(v).toBeCloseTo(10 ** (-10 / 20), 12);
 		expect(v).toBeCloseTo(0.3162, 4);
 		const minus10Dbu = dBuFromDBv(-10);
-		expect(minus10Dbu).toBeCloseTo(-7.78, 1);
+		expect(minus10Dbu).toBeCloseTo(-7.78, 2);
+		expect(DBU_MINUS_DBV).toBeCloseTo(2.218, 3);
+		expect(DBU_MINUS_DBV).toBeCloseTo(2.2185, 4);
 		expect(PLUS4_VS_MINUS10_DB).toBeCloseTo(4 - minus10Dbu, 12);
-		expect(PLUS4_VS_MINUS10_DB).toBeCloseTo(11.78, 1);
+		expect(PLUS4_VS_MINUS10_DB).toBeCloseTo(11.78, 2);
 		expect(PLUS4_VS_MINUS10_DB).not.toBe(14);
 	});
 });
