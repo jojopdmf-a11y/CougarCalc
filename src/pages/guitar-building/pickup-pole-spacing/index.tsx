@@ -93,7 +93,7 @@ const lede = 'Compare measured E-to-E at the pickup to Duncan 1.930 in / 2.070 i
 		<p>Last reviewed {LAST_REVIEWED_LABEL}. Research ID ES-PICK-SPACING — see <code>docs/guitar-formulas.md</code>.</p>
 		<ul>
 			<li>
-				<a href="https://www.seymourduncan.com/blog/the-tone-garage/humbucker-vs-trembucker-whats-the-difference">Seymour Duncan — Humbucker vs Trembucker (1.930 in / 2.070 in; bridge E-to-E &gt; 2 in)</a>
+				<a href="https://www.seymourduncan.com/blog/tips-and-tricks/string-spacing-explained-humbuckers-vs-trembuckers">Seymour Duncan — Humbucker vs Trembucker (1.930 in / 2.070 in; bridge E-to-E &gt; 2 in)</a>
 			</li>
 			<li>DiMarzio official pole spacing: unavailable at last review; not invented</li>
 		</ul>

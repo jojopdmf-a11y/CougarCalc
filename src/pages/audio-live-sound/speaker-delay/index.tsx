@@ -170,8 +170,8 @@ const related = relatedAudioPage('speaker-delay');
 				>
 			</li>
 			<li>
-				<a href="https://www.prosoundweb.com/the-speed-of-sound-in-air-a-simple-formula/"
-					>ProSoundWeb — van Veen, speed of sound in air</a
+				<a href="https://www.prosoundweb.com/sonic-atmosphere-moving-at-the-speed-of-sound/"
+					>ProSoundWeb — van Veen, moving at the speed of sound</a
 				>
 			</li>
 		</ul>
