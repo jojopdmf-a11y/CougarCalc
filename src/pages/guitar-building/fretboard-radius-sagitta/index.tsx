@@ -97,7 +97,7 @@ const lede = 'Sagitta from radius, radius from sagitta, or conical Hartstein/Mot
 		<ul>
 			<li>Circle sagitta identities s = r − √(r² − (l/2)²) and r = (s² + (l/2)²)/(2s)</li>
 			<li>
-				<a href="https://www.liutaiomottola.com/formulae/compound.htm">Mottola — compound / conical radius (Hartstein Rx)</a>
+				<a href="https://www.liutaiomottola.com/myth/conical.htm">Mottola — The Strings of a Stringed Musical Instrument Describe a Conical Section (Hartstein Rx)</a>
 			</li>
 			<li>Warmoth published pairs: not re-fetched; not invented</li>
 		</ul>

@@ -84,7 +84,7 @@ const lede = 'Mottola n = 12 + e/100 and displacement d from 12th-fret cents err
 		<p>Last reviewed {LAST_REVIEWED_LABEL}. Research ID FG-03 — see <code>docs/guitar-formulas.md</code>.</p>
 		<ul>
 			<li>
-				<a href="https://www.liutaiomottola.com/formulae/intcomp.htm">Mottola — intonation compensation (n = 12 + e/100 and displacement d)</a>
+				<a href="https://www.liutaiomottola.com/formulae/saddle.htm">Mottola — Adjusting Bridge Saddle for Proper Intonation (n = 12 + e/100 and displacement d)</a>
 			</li>
 			<li>Elmendorp: not used</li>
 		</ul>

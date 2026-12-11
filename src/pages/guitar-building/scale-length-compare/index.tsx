@@ -88,7 +88,7 @@ const lede = 'Double the nut-to-12th distance. Compare only to cited published l
 				<a href="https://www.liutaiomottola.com/formulae/fret.htm">Mottola — fret formulae (d(12) = S/2)</a>
 			</li>
 			<li>
-				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-building-and-guitar-repair/scale-length-explained/">StewMac — 25.5 in as a Fender-style scale (not a maker spec from this site)</a>
+				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-and-instrument-fretting-and-fretwork/scale-length-explained/">StewMac — 25.5 in as a Fender-style scale (not a maker spec from this site)</a>
 			</li>
 			<li>1 in = 25.4 mm. 25.500 × 25.4 = 647.7 mm ≠ 650 mm</li>
 		</ul>

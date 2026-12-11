@@ -22,7 +22,7 @@ export const DADDARIO_WAYBACK_SOURCE =
 	'D’Addario Catalog Supplement / String Tension Specifications — Wayback 20200126233815';
 
 export const DADDARIO_WAYBACK_URL =
-	'http://web.archive.org/web/20200126233815id_/https://www.daddario.com/globalassets/pdfs/accessories/tension_chart_13934.pdf';
+	'https://web.archive.org/web/20200126233815id_/https://www.daddario.com/globalassets/pdfs/accessories/tension_chart_13934.pdf';
 
 export const DADDARIO_LIVE_PDF_REFUSAL =
 	'The live daddario.com tension PDF is unavailable and is not used. This tool fails closed on the live storefront chart. Use the archived Catalog Supplement Item# table or a cited UW.';

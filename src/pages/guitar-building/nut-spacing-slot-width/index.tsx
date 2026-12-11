@@ -91,7 +91,7 @@ const lede = 'Centers from half-gauges plus equal remaining gap between string e
 		<p>Last reviewed {LAST_REVIEWED_LABEL}. Research ID LX-NUT-SP — see <code>docs/guitar-formulas.md</code>.</p>
 		<ul>
 			<li>
-				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-and-instrument-setup-and-repair/nut-slotting-101/">StewMac — Nut slotting 101 (slot to the string; no universal clearance copied here)</a>
+				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-nut-and-saddle-setup-and-repair/making-a-nut-step-by-step/">StewMac — Making a Nut, Step-by-Step (slot to the string; no universal clearance copied here)</a>
 			</li>
 			<li>
 				<a href="https://www.liutaiomottola.com/formulae/fret.htm">Mottola — layout formulae (geometry, not a filing recipe)</a>
