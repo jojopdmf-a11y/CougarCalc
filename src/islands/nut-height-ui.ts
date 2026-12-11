@@ -7,6 +7,7 @@ import {
 } from '../calcs/nut-height.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderNutHeightVisual } from '../visuals/nut-height-visual.ts';
 
 function formatLen(value: number, unit: NutHeightUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -24,6 +25,7 @@ export function bindNutHeightForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Choose a method and enter the measured height',
 		isEmpty: () => action.value.trim() === '' && radioValue(form, 'method') === null,
+		onEmpty: () => renderNutHeightVisual(form, null),
 		evaluate: () => {
 			const method = radioValue(form, 'method') as NutMethod | null;
 			const actionRaw = parseFiniteNumber(action.value);
@@ -53,6 +55,7 @@ export function bindNutHeightForm(form: HTMLFormElement): void {
 			if (result.nutSlotVsFret !== null) {
 				extras.push(`Measured height + crown = ${formatInches(result.nutSlotVsFret)} in (comparison only).`);
 			}
+			renderNutHeightVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

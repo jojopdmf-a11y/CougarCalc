@@ -2,6 +2,7 @@ import { bindCalcForm, bindRepeatRows } from './bind-calc.ts';
 import { computePhantomBudget, formatPhantomCopy } from '../calcs/phantom-budget.ts';
 import { parseFiniteNumber, parseInteger, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed } from '../calcs/format.ts';
+import { renderPhantomBudgetVisual } from '../visuals/phantom-budget-visual.ts';
 
 export function bindPhantomBudgetForm(form: HTMLFormElement): void {
 	const list = form.querySelector<HTMLElement>('[data-row-list]')!;
@@ -15,6 +16,7 @@ export function bindPhantomBudgetForm(form: HTMLFormElement): void {
 		isEmpty: () =>
 			[...list.querySelectorAll<HTMLInputElement>('.js-ma')].every((el) => el.value.trim() === '') &&
 			budget.value.trim() === '',
+		onEmpty: () => renderPhantomBudgetVisual(form, null),
 		evaluate: () => {
 			const errors: string[] = [];
 			const rows: { label: string; mA: number; count: number }[] = [];
@@ -51,6 +53,8 @@ export function bindPhantomBudgetForm(form: HTMLFormElement): void {
 				result.overBudget ? 'Draw exceeds the typed budget.' : 'Within the typed budget, or no budget typed.',
 				'High draw plus long thin cable can sag 48 V (Bartlett). This tool does not model that drop.',
 			];
+
+			renderPhantomBudgetVisual(form, result, { rows });
 
 			return {
 				ok: true,

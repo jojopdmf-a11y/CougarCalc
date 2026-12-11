@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { MUSICNOMAD_OPEN_1ST, STEWMAC_TS331_PRESS_3RD } from '../calcs/nut-height.ts';
 import { bindNutHeightForm } from '../islands/nut-height-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function NutHeightCalc() {
 const warning =
@@ -55,6 +56,7 @@ const warning =
 			</p>
 		</div>
 	</details>
+	<ToolVisual slot="visual" emptyMessage="Enter a measured height to see the nut and first fret." />
 </CalcShell>
 	)
 }
