@@ -16,9 +16,16 @@ function formatLen(value: number, unit: NutHeightUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value)
 }
 
+function crownPath(cx: number, boardY: number, halfW: number, height: number): string {
+	const left = cx - halfW
+	const right = cx + halfW
+	const top = boardY - height
+	return `M ${left} ${boardY} C ${left} ${top} ${right} ${top} ${right} ${boardY} Z`
+}
+
 export function nutHeightSvg(result: NutHeightSuccess): SVGSVGElement {
 	const W = 640
-	const H = 268
+	const H = 292
 	const unit = result.unit
 	const heightText = formatLen(result.firstFretAction, unit)
 	const slotBit =
@@ -42,7 +49,7 @@ export function nutHeightSvg(result: NutHeightSuccess): SVGSVGElement {
 			x: 16,
 			y: 52,
 			width: 608,
-			height: 200,
+			height: 226,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -62,116 +69,168 @@ export function nutHeightSvg(result: NutHeightSuccess): SVGSVGElement {
 		),
 	)
 
-	const nutX = 96
-	const nutW = 28
-	const nutTop = 108
-	const nutH = 72
-	const boardY = 156
-	const boardH = 28
-	const fretX = 248
-	const fretW = 8
-	const fretCrown = 12
-	const gap = clamp(result.firstFretIn * 900, fretCrown + 16, 40)
-	const stringY = boardY - gap
-	const fretTop = boardY - fretCrown
+	const boardX = 56
+	const boardY = 176
+	const boardW = 528
+	const boardH = 36
+	const nutX = 88
+	const nutW = 48
+	const nutTop = 90
+	const fretX = 292
+	const fretHalf = 16
+	const fretH = 36
+	const crownTop = boardY - fretH
+	const gap = clamp(result.firstFretIn * 1400, 28, 48)
+	const stringY = crownTop - gap
+	const slotX = nutX + nutW * 0.45
+	const bracketX = fretX + fretHalf + 28
 
 	svg.append(
 		svgEl('rect', {
-			x: nutX,
+			x: boardX,
 			y: boardY,
-			width: 500,
+			width: boardW,
 			height: boardH,
-			rx: 3,
-			fill: 'var(--surface)',
-			stroke: 'var(--border)',
-			'stroke-width': 1.25,
+			fill: 'var(--bg)',
 			'data-visual-board': '',
 		}),
-		svgEl('rect', {
-			x: nutX - 6,
-			y: nutTop,
-			width: nutW,
-			height: nutH,
-			rx: 2,
+		svgEl('line', {
+			x1: boardX,
+			y1: boardY,
+			x2: boardX + boardW,
+			y2: boardY,
+			stroke: 'var(--text-muted)',
+			'stroke-width': 2,
+			'data-visual-board-edge': '',
+		}),
+	)
+
+	const nutPath = [
+		`M ${nutX} ${boardY}`,
+		`L ${nutX} ${nutTop}`,
+		`L ${slotX - 8} ${nutTop}`,
+		`L ${slotX - 4} ${stringY}`,
+		`L ${slotX + 6} ${stringY}`,
+		`L ${slotX + 10} ${nutTop}`,
+		`L ${nutX + nutW} ${nutTop}`,
+		`L ${nutX + nutW} ${boardY}`,
+		'Z',
+	].join(' ')
+
+	svg.append(
+		svgEl('path', {
+			d: nutPath,
 			fill: 'var(--surface)',
 			stroke: 'var(--accent)',
-			'stroke-width': 1.6,
+			'stroke-width': 1.7,
 			'data-visual-nut': '',
+			'data-nut-left': nutX,
+			'data-nut-right': nutX + nutW,
+			y: nutTop,
+			height: boardY - nutTop,
 		}),
-		svgEl('rect', {
-			x: fretX - fretW / 2,
-			y: fretTop,
-			width: fretW,
-			height: 12,
-			rx: 1,
-			fill: 'var(--surface)',
+		svgEl('path', {
+			d: crownPath(fretX, boardY, fretHalf, fretH),
+			fill: 'var(--on)',
 			stroke: 'var(--on)',
-			'stroke-width': 1.6,
+			'stroke-width': 1.2,
 			'data-visual-fret': '',
+			'data-crown-base': boardY,
+			'data-crown-top': crownTop,
+			'data-fret-right': fretX + fretHalf,
+			y: crownTop,
+			height: fretH,
 		}),
 		svgEl('line', {
-			x1: nutX + nutW - 8,
+			x1: slotX,
 			y1: stringY,
-			x2: 560,
+			x2: 572,
 			y2: stringY,
 			stroke: 'var(--accent)',
-			'stroke-width': 2.2,
+			'stroke-width': 3,
 			'stroke-linecap': 'round',
 			'data-visual-string': '',
 		}),
+	)
+
+	const midY = (stringY + crownTop) / 2
+	svg.append(
 		svgEl('line', {
-			x1: fretX + 18,
+			x1: bracketX,
 			y1: stringY,
-			x2: fretX + 18,
-			y2: fretTop,
+			x2: bracketX,
+			y2: crownTop,
 			stroke: 'var(--on)',
-			'stroke-width': 1.3,
+			'stroke-width': 1.7,
 			'data-visual-clearance-tick': '',
 		}),
+		svgEl('polygon', {
+			points: `${bracketX},${stringY} ${bracketX - 5},${stringY + 8} ${bracketX + 5},${stringY + 8}`,
+			fill: 'var(--on)',
+		}),
+		svgEl('polygon', {
+			points: `${bracketX},${crownTop} ${bracketX - 5},${crownTop - 8} ${bracketX + 5},${crownTop - 8}`,
+			fill: 'var(--on)',
+		}),
+		svgEl('line', {
+			x1: bracketX - 8,
+			y1: stringY,
+			x2: bracketX + 8,
+			y2: stringY,
+			stroke: 'var(--on)',
+			'stroke-width': 1.7,
+		}),
+		svgEl('line', {
+			x1: bracketX - 8,
+			y1: crownTop,
+			x2: bracketX + 8,
+			y2: crownTop,
+			stroke: 'var(--on)',
+			'stroke-width': 1.7,
+		}),
+		svgEl(
+			'text',
+			{
+				x: bracketX + 24,
+				y: midY + 5,
+				fill: 'var(--result)',
+				'font-family': 'var(--mono)',
+				'font-size': 16,
+				'font-weight': 500,
+				'data-visual-clearance': '',
+			},
+			`${heightText} ${unit}`,
+		),
 	)
 
 	svg.append(
 		svgEl(
 			'text',
 			{
-				x: nutX - 14,
-				y: nutTop + 22,
+				x: nutX - 18,
+				y: nutTop + 28,
 				fill: 'var(--accent)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
 				'font-weight': 600,
 				'text-anchor': 'end',
+				'data-visual-nut-label': '',
 			},
 			'Nut',
 		),
 		svgEl(
 			'text',
 			{
-				x: fretX + 20,
-				y: 94,
+				x: fretX,
+				y: boardY + boardH + 26,
 				fill: 'var(--on)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
 				'font-weight': 600,
+				'text-anchor': 'middle',
+				'data-visual-fret-label': '',
 			},
 			'1st fret',
-		),
-	)
-
-	const clearanceY = boardY + boardH + 28
-	svg.append(
-		svgEl(
-			'text',
-			{
-				x: fretX + 18,
-				y: clearanceY,
-				fill: 'var(--result)',
-				'font-family': 'var(--mono)',
-				'font-size': 14,
-				'text-anchor': 'middle',
-				'data-visual-clearance': '',
-			},
-			`${heightText} ${unit}`,
 		),
 	)
 
@@ -181,7 +240,7 @@ export function nutHeightSvg(result: NutHeightSuccess): SVGSVGElement {
 				'text',
 				{
 					x: W / 2,
-					y: 236,
+					y: 260,
 					fill: 'var(--text-muted)',
 					'font-family': 'var(--mono)',
 					'font-size': 12,

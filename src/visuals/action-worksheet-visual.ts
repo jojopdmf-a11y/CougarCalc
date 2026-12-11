@@ -16,9 +16,55 @@ function formatLen(value: number, unit: ActionUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value)
 }
 
+function crownPath(cx: number, boardY: number, halfW: number, height: number): string {
+	const left = cx - halfW
+	const right = cx + halfW
+	const top = boardY - height
+	return `M ${left} ${boardY} C ${left} ${top} ${right} ${top} ${right} ${boardY} Z`
+}
+
+function dimArrow(x: number, yTop: number, yBot: number, stroke: string, attr: string): SVGGElement {
+	const g = svgEl('g', { [attr]: '' })
+	g.append(
+		svgEl('line', {
+			x1: x,
+			y1: yTop,
+			x2: x,
+			y2: yBot,
+			stroke,
+			'stroke-width': 1.5,
+		}),
+		svgEl('polygon', {
+			points: `${x},${yTop} ${x - 4},${yTop + 7} ${x + 4},${yTop + 7}`,
+			fill: stroke,
+		}),
+		svgEl('polygon', {
+			points: `${x},${yBot} ${x - 4},${yBot - 7} ${x + 4},${yBot - 7}`,
+			fill: stroke,
+		}),
+		svgEl('line', {
+			x1: x - 6,
+			y1: yTop,
+			x2: x + 6,
+			y2: yTop,
+			stroke,
+			'stroke-width': 1.5,
+		}),
+		svgEl('line', {
+			x1: x - 6,
+			y1: yBot,
+			x2: x + 6,
+			y2: yBot,
+			stroke,
+			'stroke-width': 1.5,
+		}),
+	)
+	return g
+}
+
 export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 	const W = 640
-	const H = 280
+	const H = 292
 	const unit = result.unit
 	const bassText = formatLen(result.bass, unit)
 	const trebleText = formatLen(result.treble, unit)
@@ -42,7 +88,7 @@ export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 			x: 16,
 			y: 52,
 			width: 608,
-			height: 214,
+			height: 226,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -76,25 +122,29 @@ export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 		),
 	)
 
-	const boardX = 48
-	const boardY = 148
-	const boardW = 544
-	const boardH = 28
+	const boardX = 40
+	const boardY = 168
+	const boardW = 560
+	const boardH = 36
 	const fretCount = 8
 	const namedIndex = 4
-	const fretXs = Array.from({ length: fretCount }, (_, i) => boardX + 36 + (i * (boardW - 72)) / (fretCount - 1))
+	const fretXs = Array.from({ length: fretCount }, (_, i) => boardX + 40 + (i * (boardW - 80)) / (fretCount - 1))
 	const namedX = fretXs[namedIndex] ?? boardX + boardW / 2
+	const namedHalf = 9
+	const namedH = 22
+	const otherHalf = 5.5
+	const otherH = 14
+	const namedTop = boardY - namedH
 
 	const maxAction = Math.max(result.bass, result.treble, 1e-6)
-	const namedCrown = 14
-	let bassH = clamp((result.bass / maxAction) * 40, namedCrown + 16, 48)
-	let trebleH = clamp((result.treble / maxAction) * 40, namedCrown + 8, 44)
-	if (Math.abs(bassH - trebleH) < 10) {
-		if (result.bass >= result.treble) bassH = trebleH + 10
-		else trebleH = bassH + 10
+	let bassGap = clamp((result.bass / maxAction) * 40, 18, 44)
+	let trebleGap = clamp((result.treble / maxAction) * 40, 12, 40)
+	if (Math.abs(bassGap - trebleGap) < 10) {
+		if (result.bass >= result.treble) bassGap = trebleGap + 12
+		else trebleGap = bassGap + 12
 	}
-	const bassY = boardY - bassH
-	const trebleY = boardY - trebleH
+	const bassY = namedTop - bassGap
+	const trebleY = namedTop - trebleGap
 
 	svg.append(
 		svgEl('rect', {
@@ -102,26 +152,36 @@ export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 			y: boardY,
 			width: boardW,
 			height: boardH,
-			rx: 3,
-			fill: 'var(--surface)',
-			stroke: 'var(--border)',
-			'stroke-width': 1.25,
+			fill: 'var(--bg)',
 			'data-visual-board': '',
+		}),
+		svgEl('line', {
+			x1: boardX,
+			y1: boardY,
+			x2: boardX + boardW,
+			y2: boardY,
+			stroke: 'var(--text-muted)',
+			'stroke-width': 2,
+			'stroke-linecap': 'butt',
+			'data-visual-board-edge': '',
 		}),
 	)
 
 	fretXs.forEach((x, i) => {
 		const named = i === namedIndex
+		const half = named ? namedHalf : otherHalf
+		const height = named ? namedH : otherH
 		svg.append(
-			svgEl('rect', {
-				x: x - (named ? 4 : 2.5),
-				y: boardY - (named ? 14 : 8),
-				width: named ? 8 : 5,
-				height: named ? 14 : 8,
-				rx: 1,
-				fill: 'var(--surface)',
+			svgEl('path', {
+				d: crownPath(x, boardY, half, height),
+				fill: named ? 'var(--on)' : 'var(--accent)',
 				stroke: named ? 'var(--on)' : 'var(--accent)',
-				'stroke-width': named ? 1.6 : 1.2,
+				'stroke-width': named ? 1.2 : 1,
+				'data-visual-fret-crown': '',
+				'data-crown-base': boardY,
+				'data-crown-top': boardY - height,
+				y: boardY - height,
+				height,
 				...(named ? { 'data-visual-named-fret': '' } : {}),
 			}),
 		)
@@ -134,7 +194,7 @@ export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 			x2: boardX + boardW - 8,
 			y2: bassY,
 			stroke: 'var(--on)',
-			'stroke-width': 2.2,
+			'stroke-width': 2.4,
 			'stroke-linecap': 'round',
 			'data-visual-bass-string': '',
 		}),
@@ -144,30 +204,12 @@ export function actionWorksheetSvg(result: ActionSuccess): SVGSVGElement {
 			x2: boardX + boardW - 8,
 			y2: trebleY,
 			stroke: 'var(--accent)',
-			'stroke-width': 1.8,
+			'stroke-width': 2,
 			'stroke-linecap': 'round',
 			'data-visual-treble-string': '',
 		}),
-		svgEl('line', {
-			x1: namedX,
-			y1: bassY,
-			x2: namedX,
-			y2: boardY,
-			stroke: 'var(--on)',
-			'stroke-width': 1.2,
-			'stroke-dasharray': '3 3',
-			'data-visual-bass-tick': '',
-		}),
-		svgEl('line', {
-			x1: namedX + 10,
-			y1: trebleY,
-			x2: namedX + 10,
-			y2: boardY,
-			stroke: 'var(--accent)',
-			'stroke-width': 1.2,
-			'stroke-dasharray': '3 3',
-			'data-visual-treble-tick': '',
-		}),
+		dimArrow(namedX - 16, bassY, namedTop, 'var(--on)', 'data-visual-bass-tick'),
+		dimArrow(namedX + 16, trebleY, namedTop, 'var(--accent)', 'data-visual-treble-tick'),
 	)
 
 	svg.append(

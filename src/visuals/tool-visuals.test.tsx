@@ -931,19 +931,57 @@ describe('live tool visuals', () => {
 		)
 	})
 
-	it('nut clearance sits below the board and off the fret', () => {
+	it('action fret crowns sit on the fingerboard with strings above the measured crown', () => {
+		const guide = FENDER_ELECTRIC_17TH[0]
+		const result = computeActionWorksheet({
+			fretNumber: guide.fret,
+			bass: guide.bassIn,
+			treble: guide.trebleIn,
+			unit: 'in',
+		})
+		if (!result.ok) throw new Error('action example failed')
+		const svg = actionWorksheetSvg(result)
+		const boardY = Number(svg.querySelector('[data-visual-board]')?.getAttribute('y'))
+		const crowns = [...svg.querySelectorAll('[data-visual-fret-crown]')]
+		expect(crowns.length).toBeGreaterThan(3)
+		for (const crown of crowns) {
+			expect(Number(crown.getAttribute('data-crown-base'))).toBe(boardY)
+			expect(Number(crown.getAttribute('data-crown-top'))).toBeLessThan(boardY)
+		}
+		const named = svg.querySelector('[data-visual-named-fret]')
+		expect(named?.getAttribute('fill')).toBe('var(--on)')
+		const namedTop = Number(named?.getAttribute('data-crown-top'))
+		const bassStringY = Number(svg.querySelector('[data-visual-bass-string]')?.getAttribute('y1'))
+		const trebleStringY = Number(svg.querySelector('[data-visual-treble-string]')?.getAttribute('y1'))
+		expect(bassStringY).toBeLessThan(namedTop - 12)
+		expect(trebleStringY).toBeLessThan(namedTop - 8)
+		expect(bassStringY).toBeLessThan(trebleStringY)
+		expect(namedTop - bassStringY).toBeGreaterThan(namedTop - trebleStringY)
+	})
+
+	it('nut clearance sits to the right of the first-fret gap', () => {
 		const result = computeNutHeight({ method: 'open-1st', firstFretAction: 0.018, unit: 'in' })
 		if (!result.ok) throw new Error('nut-height example failed')
 		const svg = nutHeightSvg(result)
-		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-board]')
-		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-fret]')
-		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-nut]')
-		const tickY2 = Number(svg.querySelector('[data-visual-clearance-tick]')?.getAttribute('y2'))
-		const clearanceY = Number(svg.querySelector('[data-visual-clearance]')?.getAttribute('y'))
-		expect(clearanceY).toBeGreaterThan(tickY2 + 12)
-		expect(svg.querySelector('[data-visual-clearance]')?.textContent).toBe(
-			`${formatInches(result.firstFretAction)} ${result.unit}`,
-		)
+		const board = svg.querySelector('[data-visual-board]')
+		const fret = svg.querySelector('[data-visual-fret]')
+		const nut = svg.querySelector('[data-visual-nut]')
+		const tick = svg.querySelector('[data-visual-clearance-tick]')
+		const clearance = svg.querySelector('[data-visual-clearance]')
+		const nutLabel = svg.querySelector('[data-visual-nut-label]')
+		const stringY = Number(svg.querySelector('[data-visual-string]')?.getAttribute('y1'))
+		const crownTop = Number(fret?.getAttribute('data-crown-top'))
+		const boardY = Number(board?.getAttribute('y'))
+		expect(Number(fret?.getAttribute('data-crown-base'))).toBe(boardY)
+		expect(Number(fret?.getAttribute('height'))).toBeGreaterThanOrEqual(28)
+		expect(stringY).toBeLessThan(crownTop - 20)
+		expect(Number(tick?.getAttribute('x1'))).toBeGreaterThan(Number(fret?.getAttribute('data-fret-right')))
+		expect(Number(clearance?.getAttribute('x'))).toBeGreaterThan(Number(tick?.getAttribute('x1')) + 12)
+		expect(Number(clearance?.getAttribute('y'))).toBeGreaterThan(stringY)
+		expect(Number(clearance?.getAttribute('y'))).toBeLessThan(crownTop + 12)
+		expect(Number(nutLabel?.getAttribute('x'))).toBeLessThan(Number(nut?.getAttribute('data-nut-left')) - 12)
+		expectLabelsBelowIcons(svg, '[data-visual-fret-label]', '[data-visual-board]')
+		expect(clearance?.textContent).toBe(`${formatInches(result.firstFretAction)} ${result.unit}`)
 	})
 
 	it('saddle Scale caption sits clear of the dashed scale line', () => {
