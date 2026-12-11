@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindSubMainDelayForm } from '../islands/sub-main-crossover-delay-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SubMainDelayCalc() {
 const warning =
@@ -58,7 +59,8 @@ const warning =
 			<input id="filter-delay" type="text" inputMode="decimal" autoComplete="off" />
 			<p className="hint">A number you type. Not modeled from a crossover trace, FIR, or SubAligner.</p>
 		</div>
-	</details>
+		</details>
+	<ToolVisual slot="visual" emptyMessage="Enter both path lengths to see the delay diagram." />
 </CalcShell>
 	)
 }

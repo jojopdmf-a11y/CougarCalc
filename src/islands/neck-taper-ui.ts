@@ -2,6 +2,7 @@ import { bindCalcForm } from './bind-calc.ts';
 import { computeNeckTaper, formatNeckTaperCopy, type TaperUnit } from '../calcs/neck-taper.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed, formatInches, formatMm } from '../calcs/format.ts';
+import { renderNeckTaperVisual } from '../visuals/neck-taper-visual.ts';
 
 function formatLen(value: number, unit: TaperUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -17,6 +18,7 @@ export function bindNeckTaperForm(form: HTMLFormElement): void {
 
 	bindCalcForm(form, {
 		emptyMessage: 'Enter two stations and a query location',
+		onEmpty: () => renderNeckTaperVisual(form, null),
 		isEmpty: () =>
 			x1.value.trim() === '' &&
 			w1.value.trim() === '' &&
@@ -48,6 +50,13 @@ export function bindNeckTaperForm(form: HTMLFormElement): void {
 				unit: unit.value as TaperUnit,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			renderNeckTaperVisual(form, result, {
+				x1: nums.x1,
+				w1: nums.w1,
+				x2: nums.x2,
+				w2: nums.w2,
+				x: nums.x,
+			});
 			return {
 				ok: true,
 				rendered: {

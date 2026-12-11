@@ -21,6 +21,8 @@ export function bindCalcForm(
 		emptyMessage: string;
 		isEmpty: () => boolean;
 		evaluate: () => EvalResult;
+		/** Paint or clear the ToolVisual slot. Math stays in evaluate(). */
+		onEmpty?: () => void;
 	},
 ): void {
 	const errorsEl = form.querySelector<HTMLElement>('[data-errors]')!;
@@ -39,6 +41,7 @@ export function bindCalcForm(
 		extrasEl.replaceChildren();
 		copyBtn.disabled = true;
 		lastCopy = '';
+		opts.onEmpty?.();
 	}
 
 	function render(): void {

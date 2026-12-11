@@ -8,6 +8,7 @@ import {
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatDb, formatFixed, formatOhms } from '../calcs/format.ts';
 import type { LengthUnit } from '../calcs/units.ts';
+import { renderSpeakerCableLossVisual } from '../visuals/speaker-cable-loss-visual.ts';
 
 export function bindSpeakerCableLossForm(form: HTMLFormElement): void {
 	const length = form.querySelector<HTMLInputElement>('#length')!;
@@ -34,6 +35,7 @@ export function bindSpeakerCableLossForm(form: HTMLFormElement): void {
 			li.textContent = message;
 			errorList.append(li);
 		}
+		renderSpeakerCableLossVisual(form, null);
 	}
 
 	form.querySelectorAll<HTMLButtonElement>('[data-awg-chip]').forEach((chip) => {
@@ -65,6 +67,7 @@ export function bindSpeakerCableLossForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter cable length and a DCR',
 		isEmpty: () => length.value.trim() === '' && dcr.value.trim() === '' && loadZ.value.trim() === '',
+		onEmpty: () => renderSpeakerCableLossVisual(form, null),
 		evaluate: () => {
 			const refused = [...form.querySelectorAll<HTMLButtonElement>('[data-awg-refuse]')].find(
 				(chip) => chip.getAttribute('aria-pressed') === 'true',
@@ -114,6 +117,7 @@ export function bindSpeakerCableLossForm(form: HTMLFormElement): void {
 				extras.push(`Damping factor ${formatFixed(result.dampingFactor, 1)} = Re / (Zamp + Rcable)`);
 			}
 
+			renderSpeakerCableLossVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

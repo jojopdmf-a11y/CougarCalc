@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindNeckTaperForm } from '../islands/neck-taper-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function NeckTaperCalc() {
 const warning =
@@ -57,6 +58,7 @@ const warning =
 			w(x) = w1 + (w2 − w1) × (x − x1) / (x2 − x1). Fender 1st/12th spec tables list neck depth, not this width.
 		</p>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter two stations to see the neck taper." />
 </CalcShell>
 	)
 }

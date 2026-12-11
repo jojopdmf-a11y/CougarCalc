@@ -3,6 +3,7 @@ import { computeCardioidSub, formatCardioidCopy } from '../calcs/cardioid-sub.ts
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatDualLength, formatMs, formatSpeed } from '../calcs/format.ts';
 import type { TemperatureUnit } from '../calcs/units.ts';
+import { renderCardioidSubVisual } from '../visuals/cardioid-sub-visual.ts';
 
 export function bindCardioidSubForm(form: HTMLFormElement): void {
 	const freq = form.querySelector<HTMLInputElement>('#freq')!;
@@ -23,6 +24,7 @@ export function bindCardioidSubForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter a frequency',
 		isEmpty: () => freq.value.trim() === '',
+		onEmpty: () => renderCardioidSubVisual(form, null),
 		evaluate: () => {
 			const freqRaw = parseFiniteNumber(freq.value);
 			const tempRaw = parseFiniteNumber(temperature.value);
@@ -39,6 +41,7 @@ export function bindCardioidSubForm(form: HTMLFormElement): void {
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
 
+			renderCardioidSubVisual(form, result);
 			return {
 				ok: true,
 				rendered: {
