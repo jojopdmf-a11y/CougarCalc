@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { FENDER_ACOUSTIC_14TH, FENDER_ELECTRIC_17TH, FENDER_SUPPORT_GUIDE_LABEL } from '../calcs/action-worksheet.ts';
 import { bindActionWorksheetForm } from '../islands/action-worksheet-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 const exampleGuide = FENDER_ELECTRIC_17TH[0];
 
@@ -72,6 +73,7 @@ const warning =
 			</button>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter action heights to see the side view." />
 </CalcShell>
 	)
 }

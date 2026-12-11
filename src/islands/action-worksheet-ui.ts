@@ -6,6 +6,7 @@ import {
 } from '../calcs/action-worksheet.ts';
 import { parseFiniteNumber, parseInteger } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderActionWorksheetVisual } from '../visuals/action-worksheet-visual.ts';
 
 function formatLen(value: number, unit: ActionUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -20,6 +21,7 @@ export function bindActionWorksheetForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter bass and treble heights at a named fret',
 		isEmpty: () => bass.value.trim() === '' && treble.value.trim() === '' && fret.value.trim() === '',
+		onEmpty: () => renderActionWorksheetVisual(form, null),
 		evaluate: () => {
 			const fretRaw = parseInteger(fret.value);
 			const bassRaw = parseFiniteNumber(bass.value);
@@ -49,6 +51,7 @@ export function bindActionWorksheetForm(form: HTMLFormElement): void {
 				}
 			}
 			if (result.mislabelNote) extras.unshift(result.mislabelNote);
+			renderActionWorksheetVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

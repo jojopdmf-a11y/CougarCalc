@@ -8,10 +8,14 @@ import { computeCardioidSub } from '../calcs/cardioid-sub.ts'
 import { formatDb, formatFixed, formatInches, formatLbf, formatMeters, formatMs, formatOhms } from '../calcs/format.ts'
 import { computeFretPositions, formatScaleDisplay } from '../calcs/fret-position.ts'
 import { computeFretboardRadius } from '../calcs/fretboard-radius.ts'
+import { computeActionWorksheet, FENDER_ELECTRIC_17TH } from '../calcs/action-worksheet.ts'
 import { computeGainStaging } from '../calcs/gain-staging-dbu-dbfs.ts'
 import { computeMaxSpl } from '../calcs/max-spl.ts'
 import { computeNeckTaper } from '../calcs/neck-taper.ts'
+import { computeNoiseDose } from '../calcs/noise-dose.ts'
+import { computeNutHeight } from '../calcs/nut-height.ts'
 import { computeNutSpacing } from '../calcs/nut-spacing.ts'
+import { computePhantomBudget } from '../calcs/phantom-budget.ts'
 import { DUNCAN_TREMBUCKER_IN, computePickupPoles } from '../calcs/pickup-poles.ts'
 import { computeSaddleCompensation } from '../calcs/saddle-compensation.ts'
 import { computeScaleCompare } from '../calcs/scale-compare.ts'
@@ -27,6 +31,8 @@ import { computeWirelessSpacing } from '../calcs/wireless-antenna.ts'
 import SeventyPage from '../pages/audio-live-sound/70v-tap/index.tsx'
 import GainPage from '../pages/audio-live-sound/gain-staging-dbu-dbfs/index.tsx'
 import MaxSplPage from '../pages/audio-live-sound/max-spl/index.tsx'
+import NoiseDosePage from '../pages/audio-live-sound/noise-dose/index.tsx'
+import PhantomPage from '../pages/audio-live-sound/phantom-power-budget/index.tsx'
 import LatencyPage from '../pages/audio-live-sound/show-latency/index.tsx'
 import DelayPage from '../pages/audio-live-sound/speaker-delay/index.tsx'
 import CablePage from '../pages/audio-live-sound/speaker-cable-loss/index.tsx'
@@ -34,8 +40,10 @@ import CardioidPage from '../pages/audio-live-sound/cardioid-sub-array/index.tsx
 import ImpedancePage from '../pages/audio-live-sound/speaker-impedance/index.tsx'
 import SubPage from '../pages/audio-live-sound/sub-main-crossover-delay/index.tsx'
 import WirelessPage from '../pages/audio-live-sound/wireless-antenna-spacing/index.tsx'
+import ActionPage from '../pages/guitar-building/action-worksheet/index.tsx'
 import BridgePage from '../pages/guitar-building/bridge-placement/index.tsx'
 import FretPage from '../pages/guitar-building/fret-position-calculator/index.tsx'
+import NutHeightPage from '../pages/guitar-building/nut-height-first-fret/index.tsx'
 import RadiusPage from '../pages/guitar-building/fretboard-radius-sagitta/index.tsx'
 import NeckPage from '../pages/guitar-building/neck-taper-width/index.tsx'
 import NutSpacingPage from '../pages/guitar-building/nut-spacing-slot-width/index.tsx'
@@ -44,6 +52,7 @@ import SaddlePage from '../pages/guitar-building/saddle-compensation/index.tsx'
 import ScalePage from '../pages/guitar-building/scale-length-compare/index.tsx'
 import StringSetPage from '../pages/guitar-building/string-set-tension/index.tsx'
 import StringTensionPage from '../pages/guitar-building/string-tension-calculator/index.tsx'
+import { actionWorksheetSvg } from './action-worksheet-visual.ts'
 import { bridgePlacementSvg } from './bridge-placement-visual.ts'
 import { cardioidSubSvg } from './cardioid-sub-visual.ts'
 import { fretPositionSvg } from './fret-position-visual.ts'
@@ -51,7 +60,10 @@ import { fretboardRadiusSvg } from './fretboard-radius-visual.ts'
 import { gainStagingSvg } from './gain-staging-visual.ts'
 import { maxSplSvg } from './max-spl-visual.ts'
 import { neckTaperSvg } from './neck-taper-visual.ts'
+import { noiseDoseSvg } from './noise-dose-visual.ts'
+import { nutHeightSvg } from './nut-height-visual.ts'
 import { nutSpacingSvg } from './nut-spacing-visual.ts'
+import { phantomBudgetSvg } from './phantom-budget-visual.ts'
 import { pickupPolesSvg } from './pickup-poles-visual.ts'
 import { saddleCompensationSvg } from './saddle-compensation-visual.ts'
 import { scaleCompareSvg } from './scale-compare-visual.ts'
@@ -357,6 +369,50 @@ describe('live tool visuals', () => {
 		expectVisualMatchesCard(el, formatted, `${formatted} in`)
 	})
 
+	it('noise dose draws the worked example and matches the result card', () => {
+		const el = mount(<NoiseDosePage />)
+		const result = computeNoiseDose({ bands: [{ levelDba: 85, hours: 8 }] })
+		if (!result.ok) throw new Error('noise example failed')
+		const formatted = formatFixed(result.niosh.dosePct, 1)
+		expectVisualMatchesCard(el, formatted, `${formatted} % NIOSH`)
+	})
+
+	it('phantom power budget draws the worked example and matches the result card', () => {
+		const el = mount(<PhantomPage />)
+		const result = computePhantomBudget({
+			rows: [
+				{ label: 'condenser', mA: 4, count: 3 },
+				{ label: 'DI', mA: 7, count: 2 },
+			],
+			budgetMa: null,
+		})
+		if (!result.ok) throw new Error('phantom example failed')
+		const formatted = formatFixed(result.totalMa, 1)
+		expectVisualMatchesCard(el, formatted, `${formatted} mA`)
+	})
+
+	it('action worksheet draws the worked example and matches the result card', () => {
+		const el = mount(<ActionPage />)
+		const guide = FENDER_ELECTRIC_17TH[0]
+		const result = computeActionWorksheet({
+			fretNumber: guide.fret,
+			bass: guide.bassIn,
+			treble: guide.trebleIn,
+			unit: 'in',
+		})
+		if (!result.ok) throw new Error('action example failed')
+		const formatted = `${formatInches(result.bass)} / ${formatInches(result.treble)}`
+		expectVisualMatchesCard(el, formatted, `${formatted} ${result.unit}`)
+	})
+
+	it('nut height draws the worked example and matches the result card', () => {
+		const el = mount(<NutHeightPage />)
+		const result = computeNutHeight({ method: 'open-1st', firstFretAction: 0.018, unit: 'in' })
+		if (!result.ok) throw new Error('nut-height example failed')
+		const formatted = formatInches(result.firstFretAction)
+		expectVisualMatchesCard(el, formatted, `${formatted} ${result.unit}`)
+	})
+
 	it('Start blank shows a placeholder and does not crash either visual', () => {
 		for (const Page of [
 			FretPage,
@@ -379,6 +435,10 @@ describe('live tool visuals', () => {
 			StringTensionPage,
 			StringSetPage,
 			SaddlePage,
+			NoiseDosePage,
+			PhantomPage,
+			ActionPage,
+			NutHeightPage,
 		]) {
 			const el = mount(<Page />)
 			const blank = el.querySelector<HTMLButtonElement>('[data-start-blank]')
@@ -606,6 +666,68 @@ describe('live tool visuals', () => {
 		expect(saddleSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
 			`${formatInches(saddle.displacement)} in`,
 		)
+
+		const noise = computeNoiseDose({ bands: [{ levelDba: 85, hours: 8 }] })
+		if (!noise.ok) throw new Error('noise example failed')
+		const noiseSvg = noiseDoseSvg(noise)
+		expect(noiseSvg.outerHTML).not.toMatch(/NaN/)
+		expect(noiseSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatFixed(noise.niosh.dosePct, 1)} % NIOSH`,
+		)
+
+		const phantom = computePhantomBudget({
+			rows: [
+				{ label: 'condenser', mA: 4, count: 3 },
+				{ label: 'DI', mA: 7, count: 2 },
+			],
+			budgetMa: null,
+		})
+		if (!phantom.ok) throw new Error('phantom example failed')
+		const phantomSvg = phantomBudgetSvg(phantom, {
+			rows: [
+				{ label: 'condenser', mA: 4, count: 3 },
+				{ label: 'DI', mA: 7, count: 2 },
+			],
+		})
+		expect(phantomSvg.outerHTML).not.toMatch(/NaN/)
+		expect(phantomSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatFixed(phantom.totalMa, 1)} mA`,
+		)
+
+		const actionGuide = FENDER_ELECTRIC_17TH[0]
+		const action = computeActionWorksheet({
+			fretNumber: actionGuide.fret,
+			bass: actionGuide.bassIn,
+			treble: actionGuide.trebleIn,
+			unit: 'in',
+		})
+		if (!action.ok) throw new Error('action example failed')
+		const actionSvg = actionWorksheetSvg(action)
+		expect(actionSvg.outerHTML).not.toMatch(/NaN/)
+		expect(actionSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatInches(action.bass)} / ${formatInches(action.treble)} ${action.unit}`,
+		)
+
+		const nutH = computeNutHeight({ method: 'open-1st', firstFretAction: 0.018, unit: 'in' })
+		if (!nutH.ok) throw new Error('nut-height example failed')
+		const nutHSvg = nutHeightSvg(nutH)
+		expect(nutHSvg.outerHTML).not.toMatch(/NaN/)
+		expect(nutHSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatInches(nutH.firstFretAction)} ${nutH.unit}`,
+		)
+
+		const nutCrown = computeNutHeight({
+			method: 'open-1st',
+			firstFretAction: 0.018,
+			unit: 'in',
+			fretCrownIn: 0.04,
+		})
+		if (!nutCrown.ok || nutCrown.nutSlotVsFret === null) throw new Error('nut-height crown failed')
+		const nutCrownSvg = nutHeightSvg(nutCrown)
+		expect(nutCrownSvg.outerHTML).not.toMatch(/NaN/)
+		expect(nutCrownSvg.querySelector('[data-visual-slot]')?.textContent).toBe(
+			`Measured height + crown = ${formatInches(nutCrown.nutSlotVsFret)} in`,
+		)
 	})
 
 	it('speaker impedance load labels sit below the cabinets in every mode', () => {
@@ -715,6 +837,113 @@ describe('live tool visuals', () => {
 		if (!result.ok) throw new Error('saddle example failed')
 		const svg = saddleCompensationSvg(result)
 		expectLabelsBelowIcons(svg, '[data-visual-offset]', '[data-visual-saddle]')
+	})
+
+	it('noise dose percentages sit below the gauges and 100% sits to the right', () => {
+		const result = computeNoiseDose({ bands: [{ levelDba: 85, hours: 8 }] })
+		if (!result.ok) throw new Error('noise example failed')
+		const svg = noiseDoseSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-niosh]', '[data-visual-niosh-bar]')
+		expectLabelsBelowIcons(svg, '[data-visual-osha]', '[data-visual-osha-bar]')
+		const nioshBar = svg.querySelector('[data-visual-niosh-bar]')
+		const oshaBar = svg.querySelector('[data-visual-osha-bar]')
+		const nioshLimit = svg.querySelector('[data-visual-niosh-limit]')
+		const oshaLimit = svg.querySelector('[data-visual-osha-limit]')
+		const nioshCaption = svg.querySelector('[data-visual-niosh-caption]')
+		const oshaCaption = svg.querySelector('[data-visual-osha-caption]')
+		expect(nioshBar).toBeTruthy()
+		expect(oshaBar).toBeTruthy()
+		const nioshRight = Number(nioshBar?.getAttribute('x')) + Number(nioshBar?.getAttribute('width'))
+		const oshaRight = Number(oshaBar?.getAttribute('x')) + Number(oshaBar?.getAttribute('width'))
+		expect(Number(nioshLimit?.getAttribute('x'))).toBeGreaterThan(nioshRight)
+		expect(Number(oshaLimit?.getAttribute('x'))).toBeGreaterThan(oshaRight)
+		expect(Number(nioshCaption?.getAttribute('y'))).toBeLessThan(Number(nioshBar?.getAttribute('y')) - 12)
+		expect(Number(oshaCaption?.getAttribute('y'))).toBeLessThan(Number(oshaBar?.getAttribute('y')) - 12)
+		const nioshY = Number(svg.querySelector('[data-visual-niosh]')?.getAttribute('y'))
+		const oshaY = Number(svg.querySelector('[data-visual-osha]')?.getAttribute('y'))
+		expect(oshaY - nioshY).toBeGreaterThanOrEqual(20)
+		expect(svg.querySelector('[data-visual-niosh]')?.textContent).toBe(`${formatFixed(result.niosh.dosePct, 1)}%`)
+		expect(svg.querySelector('[data-visual-osha]')?.textContent).toBe(`${formatFixed(result.osha.dosePct, 1)}%`)
+	})
+
+	it('phantom device milliamps sit below the bars', () => {
+		const rows = [
+			{ label: 'condenser', mA: 4, count: 3 },
+			{ label: 'DI', mA: 7, count: 2 },
+			{ label: 'lav', mA: 2, count: 4 },
+		]
+		const result = computePhantomBudget({ rows, budgetMa: 50 })
+		if (!result.ok) throw new Error('phantom bars failed')
+		const svg = phantomBudgetSvg(result, { rows })
+		expectLabelsBelowIcons(svg, '[data-visual-device]', '[data-visual-bar]')
+		expect([...svg.querySelectorAll('[data-visual-device]')].map((el) => el.textContent)).toEqual(
+			rows.map((row) => `${formatFixed(row.mA * row.count, 1)} mA`),
+		)
+		const bar = svg.querySelector('[data-visual-bar]')
+		const remaining = svg.querySelector('[data-visual-remaining]')
+		expect(svg.querySelector('[data-visual-budget-tick]')).toBeTruthy()
+		expect(Number(remaining?.getAttribute('y'))).toBeGreaterThan(
+			Number(bar?.getAttribute('y')) + Number(bar?.getAttribute('height')) + 12,
+		)
+		expect(remaining?.textContent).toBe(
+			`Budget ${formatFixed(result.budgetMa ?? 0, 1)} mA, remaining ${formatFixed(result.remainingMa ?? 0, 1)} mA.`,
+		)
+	})
+
+	it('phantom empty budget does not invent a 500 mA limit', () => {
+		const rows = [
+			{ label: 'condenser', mA: 4, count: 3 },
+			{ label: 'DI', mA: 7, count: 2 },
+		]
+		const result = computePhantomBudget({ rows, budgetMa: null })
+		if (!result.ok) throw new Error('phantom empty budget failed')
+		const svg = phantomBudgetSvg(result, { rows })
+		expect(svg.querySelector('[data-visual-budget-tick]')).toBeNull()
+		expect(svg.querySelector('[data-visual-remaining]')?.textContent).toBe(
+			'Supply budget left empty (not assumed 500 mA).',
+		)
+		expect(svg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatFixed(result.totalMa, 1)} mA`)
+	})
+
+	it('action bass and treble sit below the board with room between them', () => {
+		const guide = FENDER_ELECTRIC_17TH[0]
+		const result = computeActionWorksheet({
+			fretNumber: guide.fret,
+			bass: guide.bassIn,
+			treble: guide.trebleIn,
+			unit: 'in',
+		})
+		if (!result.ok) throw new Error('action example failed')
+		const svg = actionWorksheetSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-bass]', '[data-visual-board]')
+		expectLabelsBelowIcons(svg, '[data-visual-treble]', '[data-visual-board]')
+		const bassY = Number(svg.querySelector('[data-visual-bass]')?.getAttribute('y'))
+		const trebleY = Number(svg.querySelector('[data-visual-treble]')?.getAttribute('y'))
+		expect(trebleY - bassY).toBeGreaterThanOrEqual(20)
+		const named = svg.querySelector('[data-visual-named-fret]')
+		const fretCaption = svg.querySelector('[data-visual-fret]')
+		expect(Number(fretCaption?.getAttribute('y'))).toBeLessThan(Number(named?.getAttribute('y')) - 12)
+		expect(svg.querySelector('[data-visual-bass]')?.textContent).toBe(
+			`Bass ${formatInches(result.bass)} ${result.unit}`,
+		)
+		expect(svg.querySelector('[data-visual-treble]')?.textContent).toBe(
+			`Treble ${formatInches(result.treble)} ${result.unit}`,
+		)
+	})
+
+	it('nut clearance sits below the board and off the fret', () => {
+		const result = computeNutHeight({ method: 'open-1st', firstFretAction: 0.018, unit: 'in' })
+		if (!result.ok) throw new Error('nut-height example failed')
+		const svg = nutHeightSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-board]')
+		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-fret]')
+		expectLabelsBelowIcons(svg, '[data-visual-clearance]', '[data-visual-nut]')
+		const tickY2 = Number(svg.querySelector('[data-visual-clearance-tick]')?.getAttribute('y2'))
+		const clearanceY = Number(svg.querySelector('[data-visual-clearance]')?.getAttribute('y'))
+		expect(clearanceY).toBeGreaterThan(tickY2 + 12)
+		expect(svg.querySelector('[data-visual-clearance]')?.textContent).toBe(
+			`${formatInches(result.firstFretAction)} ${result.unit}`,
+		)
 	})
 
 	it('saddle Scale caption sits clear of the dashed scale line', () => {

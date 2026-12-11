@@ -2,6 +2,7 @@ import { bindCalcForm, bindRepeatRows } from './bind-calc.ts';
 import { computeNoiseDose, formatNoiseDoseCopy } from '../calcs/noise-dose.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatDb, formatFixed } from '../calcs/format.ts';
+import { renderNoiseDoseVisual } from '../visuals/noise-dose-visual.ts';
 
 export function bindNoiseDoseForm(form: HTMLFormElement): void {
 	const list = form.querySelector<HTMLElement>('[data-row-list]')!;
@@ -12,6 +13,7 @@ export function bindNoiseDoseForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter a dBA band',
 		isEmpty: () => [...list.querySelectorAll<HTMLInputElement>('.js-dba')].every((el) => el.value.trim() === ''),
+		onEmpty: () => renderNoiseDoseVisual(form, null),
 		evaluate: () => {
 			const errors: string[] = [];
 			const bands: { levelDba: number; hours: number }[] = [];
@@ -38,6 +40,8 @@ export function bindNoiseDoseForm(form: HTMLFormElement): void {
 				result.osha.twa === null ? 'OSHA TWA not defined for zero dose.' : `OSHA TWA ${formatDb(result.osha.twa)} dBA.`,
 				'dBA only. Not a dosimeter. Not compliance. The NIOSH 98-126 PDF is not quoted here.',
 			];
+
+			renderNoiseDoseVisual(form, result);
 
 			return {
 				ok: true,

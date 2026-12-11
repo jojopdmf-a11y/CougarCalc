@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindNoiseDoseForm } from '../islands/noise-dose-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function NoiseDoseCalc() {
 const warning =
@@ -29,6 +30,7 @@ const warning =
 			<button type="button" className="btn-secondary" data-add-row>Add band</button>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter a dBA band to see the dose gauge." />
 </CalcShell>
 	)
 }

@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindPhantomBudgetForm } from '../islands/phantom-power-budget-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function PhantomBudgetCalc() {
 const warning =
@@ -54,6 +55,7 @@ const warning =
 			<p className="hint">Leave empty to skip remaining-mA. This field is never pre-filled with 500.</p>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter milliamps to see the current budget." />
 </CalcShell>
 	)
 }
