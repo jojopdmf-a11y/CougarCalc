@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindSaddleCompensationForm } from '../islands/saddle-compensation-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SaddleCompensationCalc() {
 const warning =
@@ -33,6 +34,7 @@ const warning =
 			<p className="hint">Negative if the fretted note is flat. Positive if sharp. Mottola n = 12 + e/100.</p>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter scale and cents error to see the saddle offset." />
 </CalcShell>
 	)
 }

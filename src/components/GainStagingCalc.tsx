@@ -3,6 +3,7 @@ import { FS_PRESETS, VRMS_REF_DBU, vrmsFromDbu } from '../calcs/gain-staging-dbu
 import { formatFixed } from '../calcs/format.ts';
 import { GAIN_STAGING_SAFETY } from '../site.ts';
 import { bindGainStagingForm } from '../islands/gain-staging-dbu-dbfs-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function GainStagingCalc() {
 const warning = GAIN_STAGING_SAFETY;
@@ -122,6 +123,7 @@ const chips = FS_PRESETS.filter((p) => p.id !== 'custom');
 			</div>
 		</fieldset>
 	</div>
+	<ToolVisual slot="visual" emptyMessage="Enter a level to see the dBu / dBFS ladder." />
 </CalcShell>
 	)
 }

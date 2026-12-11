@@ -6,6 +6,7 @@ import {
 } from '../calcs/saddle-compensation.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed, formatInches, formatMm } from '../calcs/format.ts';
+import { renderSaddleCompensationVisual } from '../visuals/saddle-compensation-visual.ts';
 
 function formatLen(value: number, unit: SaddleUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -19,6 +20,7 @@ export function bindSaddleCompensationForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter scale and 12th-fret cents error',
 		isEmpty: () => scale.value.trim() === '' && cents.value.trim() === '',
+		onEmpty: () => renderSaddleCompensationVisual(form, null),
 		evaluate: () => {
 			const scaleRaw = parseFiniteNumber(scale.value);
 			const centsRaw = parseFiniteNumber(cents.value);
@@ -33,6 +35,7 @@ export function bindSaddleCompensationForm(form: HTMLFormElement): void {
 				unit: unit.value as SaddleUnit,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			renderSaddleCompensationVisual(form, result);
 			const dir =
 				result.direction === 'away-from-nut'
 					? 'Move saddle away from the nut (fretted note was sharp).'

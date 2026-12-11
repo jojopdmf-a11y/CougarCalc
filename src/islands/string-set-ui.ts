@@ -3,6 +3,7 @@ import { computeStringSet, formatStringSetCopy, type SetStringInput } from '../c
 import { type ScaleUnit } from '../calcs/string-tension.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed, formatLbf } from '../calcs/format.ts';
+import { renderStringSetVisual } from '../visuals/string-set-visual.ts';
 
 function syncRowUw(row: HTMLElement): void {
 	const table = row.querySelector<HTMLSelectElement>('[data-uw-table]')!;
@@ -115,6 +116,7 @@ export function bindStringSetForm(form: HTMLFormElement): void {
 			if (empty) clearTable();
 			return empty;
 		},
+		onEmpty: () => renderStringSetVisual(form, null),
 		evaluate: () => {
 			const scaleRaw = parseFiniteNumber(scale.value);
 			if (!scaleRaw.ok) {
@@ -131,6 +133,7 @@ export function bindStringSetForm(form: HTMLFormElement): void {
 				clearTable();
 				return { ok: false, errors: result.errors.map((e) => e.message) };
 			}
+			renderStringSetVisual(form, result);
 			tableWrap.hidden = false;
 			tableBody.replaceChildren(
 				...result.strings.map((s) => {

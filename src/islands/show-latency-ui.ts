@@ -7,6 +7,7 @@ import {
 } from '../calcs/show-latency.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatDualLength, formatMs } from '../calcs/format.ts';
+import { renderShowLatencyVisual } from '../visuals/show-latency-visual.ts';
 
 export function bindShowLatencyForm(form: HTMLFormElement): void {
 	const list = form.querySelector<HTMLElement>('[data-row-list]')!;
@@ -21,6 +22,7 @@ export function bindShowLatencyForm(form: HTMLFormElement): void {
 		isEmpty: () =>
 			dante.value === '' &&
 			[...list.querySelectorAll<HTMLInputElement>('.js-ms, .js-samples')].every((el) => el.value.trim() === ''),
+		onEmpty: () => renderShowLatencyVisual(form, null),
 		evaluate: () => {
 			const errors: string[] = [];
 			const stages: LatencyStage[] = [];
@@ -65,6 +67,8 @@ export function bindShowLatencyForm(form: HTMLFormElement): void {
 					? 'Air path not requested.'
 					: `Equivalent air path ${formatDualLength(result.airPath_m)} at 343.3 m/s (20 °C).`,
 			];
+
+			renderShowLatencyVisual(form, result, { labels: stages.map((s) => s.label) });
 
 			return {
 				ok: true,

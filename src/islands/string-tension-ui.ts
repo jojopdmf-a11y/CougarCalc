@@ -8,6 +8,7 @@ import {
 } from '../calcs/string-tension.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed, formatLbf } from '../calcs/format.ts';
+import { renderStringTensionVisual } from '../visuals/string-tension-visual.ts';
 
 export const E4_HZ = 329.627557;
 
@@ -39,6 +40,7 @@ export function bindStringTensionForm(form: HTMLFormElement): void {
 			freq.value.trim() === '' &&
 			table.value === '' &&
 			uw.value.trim() === '',
+		onEmpty: () => renderStringTensionVisual(form, null),
 		evaluate: () => {
 			const scaleRaw = parseFiniteNumber(scale.value);
 			const freqRaw = parseFiniteNumber(freq.value);
@@ -69,6 +71,7 @@ export function bindStringTensionForm(form: HTMLFormElement): void {
 				tableId,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			renderStringTensionVisual(form, result);
 			const newton = formatFixed(result.tensionSiN, 2);
 			return {
 				ok: true,

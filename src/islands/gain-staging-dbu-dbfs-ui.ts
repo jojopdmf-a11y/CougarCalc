@@ -13,6 +13,7 @@ import {
 } from '../calcs/gain-staging-dbu-dbfs.ts';
 import { parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatDb, formatFixed } from '../calcs/format.ts';
+import { renderGainStagingVisual } from '../visuals/gain-staging-visual.ts';
 
 function radioValue(form: HTMLFormElement, name: string): string | null {
 	return form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? null;
@@ -79,6 +80,7 @@ export function bindGainStagingForm(form: HTMLFormElement): void {
 			if (m === 'ha-trim') return deltaHa.value.trim() === '';
 			return false;
 		},
+		onEmpty: () => renderGainStagingVisual(form, null),
 		evaluate: () => {
 			syncMode();
 			const m = mode();
@@ -175,6 +177,8 @@ export function bindGainStagingForm(form: HTMLFormElement): void {
 					);
 				}
 			}
+
+			renderGainStagingVisual(form, result, { mode: m });
 
 			let value = '—';
 			let unit = '';
