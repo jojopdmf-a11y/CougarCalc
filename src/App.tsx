@@ -11,6 +11,7 @@ import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
 import { MethodologyPage } from './pages/MethodologyPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PodcastEditingPage } from './pages/PodcastEditingPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { AUDIO_TOOL_PAGES } from './audioToolPages.ts'
 import { GUITAR_TOOL_PAGES } from './guitarToolPages.ts'
@@ -87,6 +88,7 @@ export default function App() {
               }
             />
             <Route path="/guitar-building/:slug" element={<GuitarToolRoute />} />
+            <Route path="/podcast-editing" element={<PodcastEditingPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/methodology" element={<MethodologyPage />} />

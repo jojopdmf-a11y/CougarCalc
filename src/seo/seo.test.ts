@@ -69,6 +69,7 @@ const REQUIRED_PATHS = [
 	'/guitar-building/nut-height-first-fret/',
 	'/guitar-building/fretboard-radius-sagitta/',
 	'/guitar-building/neck-taper-width/',
+	'/podcast-editing/',
 	'/about/',
 	'/methodology/',
 	'/privacy/',

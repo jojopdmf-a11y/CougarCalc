@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 
 const links = [
   { to: '/apps/', label: 'Apps' },
+  { to: '/podcast-editing/', label: 'Podcast Editing' },
   { to: '/tools/', label: 'Free Tools' },
   { to: '/guitar-building/', label: 'Guitar' },
   { to: '/audio-live-sound/', label: 'Audio' },

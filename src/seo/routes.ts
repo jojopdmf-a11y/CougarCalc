@@ -179,6 +179,12 @@ export const LIVE_ROUTES: RouteMeta[] = [
 	...AUDIO_TOOLS.filter((t) => t.built).map((t) => toolMeta(t.href, t.slug, t.title)),
 	...GUITAR_TOOLS.filter((t) => t.built).map((t) => toolMeta(t.href, t.slug, t.title)),
 	{
+		path: '/podcast-editing/',
+		title: withSiteName('Podcast editing'),
+		description:
+			'Hands-on podcast editing and strip-and-remix audio rescue, powered by PodParlor. Per-episode pricing by raw recording length, including a free 2-minute rescue sample check.',
+	},
+	{
 		path: '/about/',
 		title: withSiteName('About'),
 		description:

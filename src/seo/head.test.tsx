@@ -45,6 +45,7 @@ describe('client-side head stays on the route catalog', () => {
     const home = LIVE_ROUTES.find((route) => route.path === '/')!
     const delay = LIVE_ROUTES.find((route) => route.path.endsWith('/speaker-delay/'))!
     const about = LIVE_ROUTES.find((route) => route.path === '/about/')!
+    const editing = LIVE_ROUTES.find((route) => route.path === '/podcast-editing/')!
 
     renderAt('/')
     await settle()
@@ -74,6 +75,19 @@ describe('client-side head stays on the route catalog', () => {
     expect(document.title).not.toBe(FALLBACK_TITLE)
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(about.description)
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(canonicalUrl('/about/'))
+
+    root?.unmount()
+    document.body.innerHTML = ''
+    renderAt('/podcast-editing')
+    await settle()
+    expect(window.location.pathname).toBe('/podcast-editing/')
+    expect(document.title).toBe(editing.title)
+    expect(document.title).not.toBe(FALLBACK_TITLE)
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(editing.description)
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      canonicalUrl('/podcast-editing/'),
+    )
+    expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toContain('/og-image.png')
   })
 
   it('marks unknown paths as noindex 404s', async () => {
