@@ -514,8 +514,15 @@ button:disabled,
   scroll-margin-top: 1rem;
 }
 
-.service-audience {
+.service-built-for {
   margin: 16px 0 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.service-audience {
+  margin: 8px 0 0;
   padding-left: 1.2rem;
   max-width: 62ch;
   color: var(--text-muted);
@@ -525,8 +532,17 @@ button:disabled,
   margin-top: 6px;
 }
 
+.service-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin: 22px 0 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
 .service-jump {
-  align-self: center;
   color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
@@ -534,12 +550,6 @@ button:disabled,
 
 .service-jump:hover {
   color: var(--text);
-}
-
-.service-email {
-  margin: 12px 0 0;
-  color: var(--text-muted);
-  font-size: 14px;
 }
 
 .service-section {

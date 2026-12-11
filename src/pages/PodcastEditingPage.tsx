@@ -23,30 +23,23 @@ export function PodcastEditingPage() {
     <div className="podparlor service-page">
       <p className="kicker">Live service · Powered by PodParlor</p>
       <h1>Podcast editing and audio rescue</h1>
-      <p className="lede">
-        Hands-on podcast editing and audio rescue, powered by PodParlor. Built for two groups:
-      </p>
+      <p className="lede">Hands-on podcast processing, powered by PodParlor.</p>
+      <p className="service-built-for">Built for:</p>
       <ul className="service-audience">
         <li>
-          Podcasters who record their own episodes and don’t want to (or don’t know how to) edit.
+          Podcasters who record their own episodes and are looking for editing, mastering, and
+          distribution preparation.
         </li>
         <li>
-          People who already recorded an episode and need it fixed (“strip and remix”) in a way they
-          don’t have the tools to do themselves.
+          Podcasters who have a completed episode and need it fixed due to inconsistent levels or
+          unwanted noise.
         </li>
       </ul>
-      <p className="cta-row">
-        <a className="btn btn-primary" href={EDITING_INQUIRY_MAIL}>
-          Email about editing
-        </a>
+      <p className="service-contact">
+        Reach out at <a href={EDITING_INQUIRY_MAIL}>{CONTACT_EMAIL}</a>
         <a className="service-jump" href="#pricing">
           See pricing
         </a>
-      </p>
-      <p className="service-email">
-        Or copy{' '}
-        <a href={EDITING_INQUIRY_MAIL}>{CONTACT_EMAIL}</a>
-        {' '}if you do not have a default mail client.
       </p>
 
       <section id="pricing" className="service-section" aria-labelledby="pricing-heading">
@@ -54,7 +47,7 @@ export function PodcastEditingPage() {
         <p className="price-basis">
           Priced on total raw recording length, not finished length.
         </p>
-        <p className="lede">Per-episode pricing only. No monthly bundle.</p>
+        <p className="lede">Per-episode pricing.</p>
         <div className="service-lanes">
           <article className="service-lane" aria-labelledby="full-service-heading">
             <p className="lane-kicker">Lane 1 · 48-hour / 2-business-day turnaround</p>
