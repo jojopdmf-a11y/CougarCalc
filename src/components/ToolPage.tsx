@@ -1,13 +1,15 @@
 import { Children, useEffect, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
+import { applyDocumentHead } from '../seo/applyHead.ts'
+import { routeByPath } from '../seo/routes.ts'
+import { SITE_NAME } from '../site.ts'
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.tsx'
 
 export function useCanonicalSlash(): string | null {
   const { pathname, search, hash } = useLocation()
   if (pathname !== '/' && !pathname.endsWith('/')) return `${pathname}/${search}${hash}`
   return null
 }
-import Breadcrumbs, { type Crumb } from './Breadcrumbs.tsx'
-import { SITE_NAME } from '../site.ts'
 
 type WarningKind = 'warn' | 'irreversible'
 
@@ -40,21 +42,17 @@ export default function ToolPage({
   children,
 }: ToolPageProps) {
   const slash = useCanonicalSlash()
+  const { pathname } = useLocation()
   const pageTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`
+  const catalog = routeByPath(pathname)
 
   useEffect(() => {
-    const prevTitle = document.title
-    document.title = pageTitle
-    const meta = document.querySelector('meta[name="description"]')
-    const prevDesc = meta?.getAttribute('content') ?? ''
-    if (meta) meta.setAttribute('content', description)
+    applyDocumentHead(catalog ?? { path: pathname, title: pageTitle, description })
     if (fretPrint) document.body.classList.add('is-fret-page')
     return () => {
-      document.title = prevTitle
-      if (meta) meta.setAttribute('content', prevDesc)
       document.body.classList.remove('is-fret-page')
     }
-  }, [pageTitle, description, fretPrint])
+  }, [catalog, pageTitle, description, fretPrint, pathname])
 
   if (slash) return <Navigate to={slash} replace />
 

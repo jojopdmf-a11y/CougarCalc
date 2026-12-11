@@ -17,7 +17,7 @@ export function PodParlorRoomPage({ room }: { room: Room }) {
       </p>
       <p className="cta-row">
         <JoinListLink />
-        <Link className="btn btn-ghost" to="/apps">
+        <Link className="btn btn-ghost" to="/apps/">
           All rooms
         </Link>
       </p>

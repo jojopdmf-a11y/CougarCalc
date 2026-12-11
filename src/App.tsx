@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
+import { RouteHead } from './components/RouteHead'
 import { ScrollToHash } from './components/ScrollToHash'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
@@ -55,15 +56,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToHash />
+      <RouteHead />
       <div className="wrap">
         <SiteHeader />
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/apps" element={<AppsIndexPage />} />
-            <Route path="/apps/podcast-stripper" element={<Navigate to="/apps/the-strip" replace />} />
-            <Route path="/apps/fixer-mixer" element={<Navigate to="/apps/the-decks" replace />} />
-            <Route path="/apps/lil-leveler" element={<Navigate to="/apps/the-roof" replace />} />
+            <Route path="/apps/podcast-stripper" element={<Navigate to="/apps/the-strip/" replace />} />
+            <Route path="/apps/fixer-mixer" element={<Navigate to="/apps/the-decks/" replace />} />
+            <Route path="/apps/lil-leveler" element={<Navigate to="/apps/the-roof/" replace />} />
             <Route path="/apps/:slug" element={<PodParlorRoomRoute />} />
             <Route path="/tools" element={<ToolsIndexPage />} />
             <Route path="/audio-live-sound" element={<AudioHubPage />} />
@@ -88,8 +90,8 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/methodology" element={<MethodologyPage />} />
-            <Route path="/buy" element={<Navigate to="/apps" replace />} />
-            <Route path="/buy/success" element={<Navigate to="/apps" replace />} />
+            <Route path="/buy" element={<Navigate to="/apps/" replace />} />
+            <Route path="/buy/success" element={<Navigate to="/apps/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

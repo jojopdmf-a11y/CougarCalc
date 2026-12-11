@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
+import { applyDocumentHead } from '../seo/applyHead.ts'
+import { routeByPath } from '../seo/routes.ts'
 import { SITE_NAME } from '../site.ts'
 import { useCanonicalSlash } from './ToolPage.tsx'
 
@@ -12,19 +14,13 @@ type SitePageProps = {
 
 export function SitePage({ title, description, kicker, children }: SitePageProps) {
   const slash = useCanonicalSlash()
+  const { pathname } = useLocation()
   const pageTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`
+  const catalog = routeByPath(pathname)
 
   useEffect(() => {
-    const prevTitle = document.title
-    document.title = pageTitle
-    const meta = document.querySelector('meta[name="description"]')
-    const prevDesc = meta?.getAttribute('content') ?? ''
-    if (meta) meta.setAttribute('content', description)
-    return () => {
-      document.title = prevTitle
-      if (meta) meta.setAttribute('content', prevDesc)
-    }
-  }, [pageTitle, description])
+    applyDocumentHead(catalog ?? { path: pathname, title: pageTitle, description })
+  }, [catalog, pageTitle, description, pathname])
 
   if (slash) return <Navigate to={slash} replace />
 

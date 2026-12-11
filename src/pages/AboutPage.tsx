@@ -19,9 +19,9 @@ export function AboutPage() {
           macOS 14+ apps for Apple Silicon that run locally on your Mac; those apps are coming soon.
         </p>
         <p>
-          <Link to="/tools">Free tools</Link>
+          <Link to="/tools/">Free tools</Link>
           {' · '}
-          <Link to="/apps">PodParlor</Link>
+          <Link to="/apps/">PodParlor</Link>
           {' · '}
           <Link to="/methodology/">How the tools are built</Link>
         </p>

@@ -19,5 +19,14 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "src/seo/vite-plugin.ts",
+    "src/seo/prerender.ts",
+    "src/seo/html.ts",
+    "src/seo/routes.ts",
+    "src/data/catalog.ts",
+    "src/site.ts",
+    "src/podparlor.ts"
+  ]
 }
