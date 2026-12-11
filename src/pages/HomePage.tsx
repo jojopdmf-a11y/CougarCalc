@@ -24,6 +24,15 @@ export function HomePage() {
           Browse free tools
         </Link>
       </p>
+      <Link className="home-service-card" to="/podcast-editing/">
+        <p className="soon">Live service</p>
+        <h2>Podcast editing &amp; audio rescue</h2>
+        <p>
+          Hands-on episode edits and strip-and-remix rescue, powered by PodParlor. Per-episode
+          pricing for people who need a show finished now.
+        </p>
+        <p className="home-service-more">See editing and rescue</p>
+      </Link>
       <PreviewFigure shot={loungeShot} />
       <h2>The rooms</h2>
       <div className="room-grid">

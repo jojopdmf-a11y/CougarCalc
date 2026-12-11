@@ -5,6 +5,7 @@ const links = [
   { to: '/audio-live-sound/', label: 'Audio' },
   { to: '/guitar-building/', label: 'Guitar' },
   { to: '/apps/', label: 'PodParlor' },
+  { to: '/podcast-editing/', label: 'Podcast Editing' },
   { to: '/about/', label: 'About' },
   { to: '/methodology/', label: 'Methodology' },
   { to: '/privacy/', label: 'Privacy' },
