@@ -36,13 +36,13 @@ function whip(x: number, baseY: number, tipY: number, name: string): SVGGElement
 		svgEl(
 			'text',
 			{
-				x,
-				y: baseY + 24,
+				x: x + (name === 'A' ? -18 : 18),
+				y: (baseY + tipY) / 2,
 				fill: 'var(--accent)',
 				'font-family': 'var(--sans)',
 				'font-size': 13,
 				'font-weight': 600,
-				'text-anchor': 'middle',
+				'text-anchor': name === 'A' ? 'end' : 'start',
 			},
 			name,
 		),
@@ -52,7 +52,7 @@ function whip(x: number, baseY: number, tipY: number, name: string): SVGGElement
 
 export function wirelessAntennaSvg(result: WirelessSuccess): SVGSVGElement {
 	const W = 640
-	const H = 268
+	const H = 280
 	const spacingText = formatMeters(result.quarterWave_m)
 	const lambdaText = formatMeters(result.lambda_m)
 	const approxText = formatMeters(result.lambdaApprox_m)
@@ -75,7 +75,7 @@ export function wirelessAntennaSvg(result: WirelessSuccess): SVGSVGElement {
 			x: 16,
 			y: 52,
 			width: 608,
-			height: 200,
+			height: 214,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -97,8 +97,8 @@ export function wirelessAntennaSvg(result: WirelessSuccess): SVGSVGElement {
 
 	const left = 168
 	const right = 472
-	const baseY = 214
-	const tipY = 92
+	const baseY = 196
+	const tipY = 88
 	svg.append(
 		svgEl('line', {
 			x1: 48,
@@ -159,7 +159,7 @@ export function wirelessAntennaSvg(result: WirelessSuccess): SVGSVGElement {
 			'text',
 			{
 				x: W / 2,
-				y: 186,
+				y: 238,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--mono)',
 				'font-size': 12,
@@ -172,7 +172,7 @@ export function wirelessAntennaSvg(result: WirelessSuccess): SVGSVGElement {
 			'text',
 			{
 				x: W / 2,
-				y: 204,
+				y: 256,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--sans)',
 				'font-size': 11,

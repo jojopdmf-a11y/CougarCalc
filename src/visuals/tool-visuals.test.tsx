@@ -74,6 +74,27 @@ function typeInto(el: HTMLDivElement, selector: string, value: string) {
 	input.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
+function expectLabelsBelowIcons(svg: SVGSVGElement, labelSelector: string, iconSelector: string) {
+	const icons = [...svg.querySelectorAll(iconSelector)]
+	const labels = [...svg.querySelectorAll(labelSelector)]
+	expect(icons.length).toBeGreaterThan(0)
+	expect(labels.length).toBeGreaterThan(0)
+	const iconBottom = Math.max(
+		...icons.map((el) => Number(el.getAttribute('y')) + Number(el.getAttribute('height') ?? 0)),
+	)
+	expect(Number.isFinite(iconBottom)).toBe(true)
+	for (const label of labels) {
+		const y = Number(label.getAttribute('y'))
+		expect(y).toBeGreaterThan(iconBottom)
+	}
+	if (labels.length > 1) {
+		const xs = labels.map((el) => Number(el.getAttribute('x'))).sort((a, b) => a - b)
+		for (let i = 1; i < xs.length; i++) {
+			expect(xs[i] - xs[i - 1]).toBeGreaterThan(48)
+		}
+	}
+}
+
 function expectVisualMatchesCard(el: HTMLDivElement, formatted: string, primary: string, cardSelector = '[data-result-value]') {
 	const card = el.querySelector(cardSelector)?.textContent ?? ''
 	const visual = el.querySelector('[data-tool-visual]')
@@ -389,6 +410,7 @@ describe('live tool visuals', () => {
 		const impedanceSvg = speakerImpedanceSvg(impedance, { impedances: [8, 8] })
 		expect(impedanceSvg.outerHTML).not.toMatch(/NaN/)
 		expect(impedanceSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatOhms(impedance.zLoad)} Ω`)
+		expectLabelsBelowIcons(impedanceSvg, '[data-visual-load]', '[data-visual-cabinet]')
 
 		const wireless = computeWirelessSpacing({ frequencyHz: 500e6, applyCoax: false })
 		if (!wireless.ok) throw new Error('wireless example failed')
@@ -420,5 +442,39 @@ describe('live tool visuals', () => {
 		const pickupSvg = pickupPolesSvg(pickup)
 		expect(pickupSvg.outerHTML).not.toMatch(/NaN/)
 		expect(pickupSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(pickup.eToE_in)} in`)
+	})
+
+	it('speaker impedance load labels sit below the cabinets in every mode', () => {
+		const cases: Array<{ mode: 'parallel' | 'series' | 'bridged'; impedances: number[] }> = [
+			{ mode: 'parallel', impedances: [8, 8] },
+			{ mode: 'series', impedances: [8, 8] },
+			{ mode: 'bridged', impedances: [8] },
+			{ mode: 'parallel', impedances: [8, 8, 8, 4, 16, 8] },
+			{ mode: 'series', impedances: [8, 8, 8, 4, 16, 8] },
+		]
+		for (const input of cases) {
+			const result = computeSpeakerImpedance(input)
+			if (!result.ok) throw new Error(`${input.mode} example failed`)
+			const svg = speakerImpedanceSvg(result, { impedances: input.impedances })
+			expect(svg.outerHTML).not.toMatch(/NaN/)
+			expectLabelsBelowIcons(svg, '[data-visual-load]', '[data-visual-cabinet]')
+			const loads = [...svg.querySelectorAll('[data-visual-load]')]
+			expect(loads.map((el) => el.textContent)).toEqual(input.impedances.map((z) => `${formatOhms(z)} Ω`))
+			expect(svg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatOhms(result.zLoad)} Ω`)
+		}
+	})
+
+	it('70 V tap wattage sits below the speaker icons', () => {
+		const result = compute70vTap({
+			fireAlarm: false,
+			voltage: VOLTAGE_70V,
+			taps: [
+				{ watts: 10, count: 1 },
+				{ watts: 5, count: 3 },
+			],
+		})
+		if (!result.ok || result.refused) throw new Error('70v multi-tap failed')
+		const svg = seventyVoltSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-tap]', '[data-visual-speaker]')
 	})
 })

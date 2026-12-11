@@ -18,6 +18,7 @@ function speakerIcon(x: number, y: number, accent: boolean): SVGGElement {
 			fill: 'var(--surface)',
 			stroke: accent ? 'var(--on)' : 'var(--accent)',
 			'stroke-width': 1.5,
+			'data-visual-speaker': '',
 		}),
 		svgEl('circle', {
 			cx: x,
@@ -40,7 +41,7 @@ function speakerIcon(x: number, y: number, accent: boolean): SVGGElement {
 
 export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 	const W = 640
-	const H = 268
+	const H = 280
 	const wattsText = formatFixed(result.totalWatts, 1)
 	const voltageText = formatFixed(result.voltage, 1)
 	const tapBits = result.rows
@@ -65,7 +66,7 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 			x: 16,
 			y: 52,
 			width: 608,
-			height: 200,
+			height: 214,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -86,11 +87,11 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 	)
 
 	const ampX = 78
-	const ampY = 148
+	const ampY = 136
 	svg.append(
 		svgEl('rect', {
 			x: ampX - 38,
-			y: ampY - 34,
+			y: ampY - 28,
 			width: 76,
 			height: 56,
 			rx: 4,
@@ -127,7 +128,7 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 
 	const busX1 = ampX + 38
 	const busX2 = 604
-	const busY = 118
+	const busY = ampY
 	svg.append(
 		svgEl('line', {
 			x1: busX1,
@@ -163,13 +164,13 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 				x1: cx,
 				y1: busY,
 				x2: cx,
-				y2: 156,
+				y2: 164,
 				stroke: accent ? 'var(--on)' : 'var(--accent)',
 				'stroke-width': 1.5,
 			}),
 			svgEl('rect', {
 				x: cx - 14,
-				y: 148,
+				y: 156,
 				width: 28,
 				height: 16,
 				rx: 2,
@@ -181,7 +182,7 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 				'text',
 				{
 					x: cx,
-					y: 160,
+					y: 168,
 					fill: accent ? 'var(--on)' : 'var(--accent)',
 					'font-family': 'var(--sans)',
 					'font-size': 9,
@@ -194,7 +195,7 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 
 		const startX = cx - ((icons - 1) * 38) / 2
 		for (let k = 0; k < icons; k++) {
-			svg.append(speakerIcon(startX + k * 38, 196, accent))
+			svg.append(speakerIcon(startX + k * 38, 198, accent))
 		}
 
 		const tapWatts = formatFixed(row.watts, 1)
@@ -204,7 +205,7 @@ export function seventyVoltSvg(result: SeventyVoltSuccess): SVGSVGElement {
 				'text',
 				{
 					x: cx,
-					y: 232,
+					y: 244,
 					fill: 'var(--result)',
 					'font-family': 'var(--mono)',
 					'font-size': 12,

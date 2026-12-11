@@ -7,7 +7,7 @@ const POLES = 6
 
 export function pickupPolesSvg(result: PickupSuccess): SVGSVGElement {
 	const W = 640
-	const H = 248
+	const H = 256
 	const spanText = formatInches(result.eToE_in)
 	const rec =
 		result.suggestion === 'trembucker'
@@ -34,7 +34,7 @@ export function pickupPolesSvg(result: PickupSuccess): SVGSVGElement {
 			x: 16,
 			y: 16,
 			width: 608,
-			height: 216,
+			height: 224,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -150,7 +150,7 @@ export function pickupPolesSvg(result: PickupSuccess): SVGSVGElement {
 			'text',
 			{
 				x: W / 2,
-				y: H - 14,
+				y: H - 16,
 				fill: 'var(--result)',
 				'font-family': 'var(--mono)',
 				'font-size': 18,

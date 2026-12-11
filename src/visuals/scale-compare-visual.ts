@@ -157,7 +157,7 @@ export function scaleCompareSvg(result: ScaleCompareSuccess): SVGSVGElement {
 			'text',
 			{
 				x: padL,
-				y: 22,
+				y: 18,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--sans)',
 				'font-size': 11,
@@ -168,7 +168,7 @@ export function scaleCompareSvg(result: ScaleCompareSuccess): SVGSVGElement {
 			'text',
 			{
 				x: padL + fullW,
-				y: 22,
+				y: 18,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--sans)',
 				'font-size': 11,
@@ -179,8 +179,8 @@ export function scaleCompareSvg(result: ScaleCompareSuccess): SVGSVGElement {
 	)
 
 	board(svg, {
-		y: 44,
-		h: 64,
+		y: 54,
+		h: 58,
 		x: padL,
 		w: aW,
 		scale: a,
@@ -190,10 +190,10 @@ export function scaleCompareSvg(result: ScaleCompareSuccess): SVGSVGElement {
 	})
 
 	if (published != null && publishedText) {
-		const shortLabel = compareName.length > 42 ? `${compareName.slice(0, 40)}…` : compareName
+		const shortLabel = compareName.length > 36 ? `${compareName.slice(0, 34)}…` : compareName
 		board(svg, {
-			y: 140,
-			h: 64,
+			y: 148,
+			h: 58,
 			x: padL,
 			w: bW,
 			scale: b,

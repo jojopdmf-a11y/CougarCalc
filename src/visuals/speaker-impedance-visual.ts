@@ -4,48 +4,61 @@ import { svgEl, svgTitleDesc } from './svg.ts'
 import { showToolVisualEmpty, showToolVisualSvg } from './tool-visual.ts'
 
 const MAX_LOADS = 6
+const ICON_W = 48
+const ICON_H = 40
 
 export type ImpedanceVisualLayout = {
 	impedances: number[]
 }
 
-function cabinetBox(x: number, y: number, zText: string, accent: boolean): SVGGElement {
+function cabinetIcon(x: number, y: number, accent: boolean): SVGGElement {
 	const g = svgEl('g', {})
 	g.append(
 		svgEl('rect', {
-			x: x - 36,
-			y: y - 22,
-			width: 72,
-			height: 44,
+			x: x - ICON_W / 2,
+			y: y - ICON_H / 2,
+			width: ICON_W,
+			height: ICON_H,
 			rx: 4,
 			fill: 'var(--surface)',
 			stroke: accent ? 'var(--on)' : 'var(--accent)',
 			'stroke-width': 1.6,
+			'data-visual-cabinet': '',
 		}),
 		svgEl('circle', {
-			cx: x - 14,
-			cy: y,
-			r: 8,
+			cx: x,
+			cy: y - 1,
+			r: 10,
 			fill: 'var(--surface-2)',
 			stroke: accent ? 'var(--on)' : 'var(--accent)',
-			'stroke-width': 1.1,
+			'stroke-width': 1.2,
 		}),
-		svgEl(
-			'text',
-			{
-				x: x + 12,
-				y: y + 5,
-				fill: 'var(--result)',
-				'font-family': 'var(--mono)',
-				'font-size': 13,
-				'font-weight': 500,
-				'text-anchor': 'middle',
-				'data-visual-load': '',
-			},
-			zText,
-		),
+		svgEl('circle', {
+			cx: x,
+			cy: y - 1,
+			r: 3.5,
+			fill: accent ? 'var(--on)' : 'var(--accent)',
+			'fill-opacity': 0.85,
+		}),
 	)
 	return g
+}
+
+function loadLabel(x: number, y: number, zText: string): SVGTextElement {
+	return svgEl(
+		'text',
+		{
+			x,
+			y,
+			fill: 'var(--result)',
+			'font-family': 'var(--mono)',
+			'font-size': 13,
+			'font-weight': 500,
+			'text-anchor': 'middle',
+			'data-visual-load': '',
+		},
+		zText,
+	)
 }
 
 function modeTitle(mode: ImpedanceMode): string {
@@ -54,12 +67,19 @@ function modeTitle(mode: ImpedanceMode): string {
 	return 'Parallel wiring'
 }
 
+function loadXs(n: number, left: number, right: number): number[] {
+	if (n <= 1) return [(left + right) / 2]
+	const inset = ICON_W / 2 + 8
+	const span = right - left - inset * 2
+	return Array.from({ length: n }, (_, i) => left + inset + (span * i) / (n - 1))
+}
+
 export function speakerImpedanceSvg(
 	result: SpeakerImpedanceSuccess,
 	layout: ImpedanceVisualLayout,
 ): SVGSVGElement {
 	const W = 640
-	const H = 260
+	const H = 268
 	const totalText = formatOhms(result.zLoad)
 	const loads = layout.impedances.filter((z) => Number.isFinite(z) && z > 0).slice(0, MAX_LOADS)
 	const loadLabels = loads.map((z) => `${formatOhms(z)} Ω`)
@@ -87,7 +107,7 @@ export function speakerImpedanceSvg(
 			x: 16,
 			y: 52,
 			width: 608,
-			height: 192,
+			height: 200,
 			rx: 8,
 			fill: 'var(--surface-2)',
 			stroke: 'var(--border)',
@@ -96,25 +116,27 @@ export function speakerImpedanceSvg(
 	)
 
 	const n = Math.max(loads.length, 1)
+	const xs = loadXs(n, 72, 568)
+
 	if (result.mode === 'parallel') {
-		const left = 88
-		const right = 552
-		const topY = 108
-		const botY = 196
+		const topY = 100
+		const iconY = 142
+		const botY = 184
+		const labelY = 220
 		svg.append(
 			svgEl('line', {
-				x1: left,
+				x1: 72,
 				y1: topY,
-				x2: right,
+				x2: 568,
 				y2: topY,
 				stroke: 'var(--accent)',
 				'stroke-width': 2.2,
 				'stroke-linecap': 'round',
 			}),
 			svgEl('line', {
-				x1: left,
+				x1: 72,
 				y1: botY,
-				x2: right,
+				x2: 568,
 				y2: botY,
 				stroke: 'var(--accent)',
 				'stroke-width': 2.2,
@@ -122,47 +144,47 @@ export function speakerImpedanceSvg(
 			}),
 		)
 		loads.forEach((z, i) => {
-			const x = left + 56 + ((right - left - 112) * i) / Math.max(n - 1, 1)
-			const cx = n === 1 ? (left + right) / 2 : x
+			const cx = xs[i]
+			const iconTop = iconY - ICON_H / 2
+			const iconBot = iconY + ICON_H / 2
 			svg.append(
 				svgEl('line', {
 					x1: cx,
 					y1: topY,
 					x2: cx,
-					y2: 130,
+					y2: iconTop,
 					stroke: 'var(--accent)',
 					'stroke-width': 1.4,
 				}),
 				svgEl('line', {
 					x1: cx,
-					y1: 174,
+					y1: iconBot,
 					x2: cx,
 					y2: botY,
 					stroke: 'var(--accent)',
 					'stroke-width': 1.4,
 				}),
-				cabinetBox(cx, 152, `${formatOhms(z)} Ω`, i === 0),
+				cabinetIcon(cx, iconY, i === 0),
+				loadLabel(cx, labelY, `${formatOhms(z)} Ω`),
 			)
 		})
 	} else {
-		const y = 150
-		const left = 72
-		const right = 568
-		const span = right - left
+		const iconY = 136
+		const labelY = 188
 		svg.append(
 			svgEl('line', {
-				x1: left,
-				y1: y,
-				x2: right,
-				y2: y,
+				x1: 72,
+				y1: iconY,
+				x2: 568,
+				y2: iconY,
 				stroke: 'var(--accent)',
 				'stroke-width': 2.2,
 				'stroke-linecap': 'round',
 			}),
 		)
 		loads.forEach((z, i) => {
-			const x = left + 48 + ((span - 96) * (i + 0.5)) / n
-			svg.append(cabinetBox(x, y, `${formatOhms(z)} Ω`, i === 0))
+			const cx = xs[i]
+			svg.append(cabinetIcon(cx, iconY, i === 0), loadLabel(cx, labelY, `${formatOhms(z)} Ω`))
 		})
 		if (result.mode === 'bridged' && result.zPerChannel != null && Number.isFinite(result.zPerChannel)) {
 			svg.append(
@@ -170,7 +192,7 @@ export function speakerImpedanceSvg(
 					'text',
 					{
 						x: W / 2,
-						y: 204,
+						y: 214,
 						fill: 'var(--on)',
 						'font-family': 'var(--mono)',
 						'font-size': 13,
