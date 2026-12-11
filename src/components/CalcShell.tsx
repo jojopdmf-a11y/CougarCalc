@@ -24,6 +24,7 @@ function slotName(child: ReactNode): string | undefined {
  * Shared calculator chrome. Section order around this shell lives in ToolPage.
  * The result card keeps a short safety line. The full warning sits below the calculator.
  * Result type uses --result size, not a second hue.
+ * Optional slots: `visual` (live SVG under the card), `after-card`, `below`.
  */
 export default function CalcShell({
   formId,
@@ -37,13 +38,15 @@ export default function CalcShell({
   const warningClass = warningKind === 'irreversible' ? 'safety safety-irreversible' : 'safety safety-warn'
   const main: ReactNode[] = []
   const afterCard: ReactNode[] = []
+  const visual: ReactNode[] = []
   const below: ReactNode[] = []
 
   Children.forEach(children, (child) => {
     const slot = slotName(child)
-    if ((slot === 'below' || slot === 'after-card') && isValidElement(child)) {
+    if ((slot === 'below' || slot === 'after-card' || slot === 'visual') && isValidElement(child)) {
       const next = cloneElement(child, { slot: undefined } as { slot?: undefined })
       if (slot === 'below') below.push(next)
+      else if (slot === 'visual') visual.push(next)
       else afterCard.push(next)
       return
     }
@@ -81,6 +84,7 @@ export default function CalcShell({
         <p className={`${warningClass} safety-note`}>{shortSafetyNote(warning)}</p>
         {afterCard}
       </section>
+      {visual}
       {below}
     </form>
   )

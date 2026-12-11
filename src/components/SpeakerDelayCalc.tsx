@@ -3,6 +3,7 @@ import ExampleActions from './ExampleActions.tsx';
 import { shortSafetyNote } from './safetyNote.ts';
 import { DELAY_SAFETY } from '../site.ts';
 import { bindSpeakerDelayForm } from '../islands/speaker-delay-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SpeakerDelayCalc() {
 	const formRef = useCalcForm(bindSpeakerDelayForm)
@@ -120,6 +121,8 @@ export default function SpeakerDelayCalc() {
 		<p className="copy-status" data-copy-status hidden></p>
 		<p className="safety safety-warn safety-note">{shortSafetyNote(DELAY_SAFETY)}</p>
 	</section>
+
+	<ToolVisual emptyMessage="Enter both path lengths to see the delay diagram." />
 </form>
 	)
 }

@@ -9,6 +9,7 @@ import {
 import { formatSamples, formatSpeed, unitLabel } from '../calcs/format.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import type { LengthUnit, TemperatureUnit } from '../calcs/units.ts';
+import { renderSpeakerDelayVisual } from '../visuals/speaker-delay-visual.ts';
 
 function lengthUnit(value: string): LengthUnit {
 	if (value === 'ft' || value === 'in' || value === 'm') return value;
@@ -49,6 +50,7 @@ export function bindSpeakerDelayForm(form: HTMLFormElement): void {
 		copyBtn.disabled = true;
 		lastCopy = '';
 		cDrawer.textContent = 'Enter paths and temperature to see c.';
+		renderSpeakerDelayVisual(form, null, lengthUnit(unit.value));
 	}
 
 	function render(): void {
@@ -188,6 +190,7 @@ export function bindSpeakerDelayForm(form: HTMLFormElement): void {
 
 		cDrawer.textContent = `${formatSpeed(result.c_m_s)} m/s  =  331.3 + 0.6 × ${result.temperatureC}  (Sengpiel simplified)`;
 		lastCopy = formatDelayCopy(result);
+		renderSpeakerDelayVisual(form, result, lu);
 	}
 
 	form.addEventListener('input', render);
