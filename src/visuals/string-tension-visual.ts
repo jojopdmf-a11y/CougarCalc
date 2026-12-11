@@ -91,8 +91,8 @@ export function stringTensionSvg(result: TensionSuccess): SVGSVGElement {
 		svgEl(
 			'text',
 			{
-				x: nutX - 18,
-				y: stringY + 4,
+				x: nutX - 22,
+				y: stringY - 22,
 				fill: 'var(--accent)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
@@ -104,8 +104,8 @@ export function stringTensionSvg(result: TensionSuccess): SVGSVGElement {
 		svgEl(
 			'text',
 			{
-				x: saddleX + 24,
-				y: stringY + 4,
+				x: saddleX + 28,
+				y: stringY - 22,
 				fill: 'var(--on)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
@@ -145,7 +145,7 @@ export function stringTensionSvg(result: TensionSuccess): SVGSVGElement {
 			'text',
 			{
 				x: (nutX + saddleX) / 2,
-				y: dimY + 22,
+				y: dimY + 26,
 				fill: 'var(--result)',
 				'font-family': 'var(--mono)',
 				'font-size': 14,

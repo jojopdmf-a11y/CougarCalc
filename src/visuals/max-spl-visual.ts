@@ -199,7 +199,7 @@ export function maxSplSvg(result: MaxSplSuccess): SVGSVGElement {
 			'text',
 			{
 				x: (spk.x + 18 + listenX) / 2,
-				y: dimY + 18,
+				y: dimY + 26,
 				fill: 'var(--result)',
 				'font-family': 'var(--mono)',
 				'font-size': 13,

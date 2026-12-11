@@ -101,7 +101,7 @@ export function saddleCompensationSvg(result: SaddleSuccess): SVGSVGElement {
 			x1: scaleX,
 			y1: boardY - 8,
 			x2: scaleX,
-			y2: boardY + boardH + 8,
+			y2: boardY + boardH,
 			stroke: 'var(--on)',
 			'stroke-width': 1.7,
 			'stroke-dasharray': '4 4',
@@ -125,7 +125,7 @@ export function saddleCompensationSvg(result: SaddleSuccess): SVGSVGElement {
 			'text',
 			{
 				x: boardX,
-				y: boardY + boardH + 18,
+				y: boardY + boardH + 22,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
@@ -136,32 +136,34 @@ export function saddleCompensationSvg(result: SaddleSuccess): SVGSVGElement {
 		svgEl(
 			'text',
 			{
-				x: scaleX,
-				y: boardY + boardH + 18,
+				x: scaleX - 16,
+				y: boardY + boardH + 22,
 				fill: 'var(--on)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
 				'font-weight': 600,
-				'text-anchor': 'middle',
+				'text-anchor': 'end',
+				'data-visual-scale-caption': '',
 			},
 			'Scale',
 		),
 		svgEl(
 			'text',
 			{
-				x: signed >= 0 ? saddleX + 16 : saddleX - 16,
-				y: boardY + boardH / 2 + 4,
+				x: signed >= 0 ? saddleX + 18 : saddleX - 18,
+				y: boardY - 20,
 				fill: 'var(--accent)',
 				'font-family': 'var(--sans)',
 				'font-size': 12,
 				'font-weight': 600,
 				'text-anchor': signed >= 0 ? 'start' : 'end',
+				'data-visual-saddle-caption': '',
 			},
 			'Saddle',
 		),
 	)
 
-	const dimY = 200
+	const dimY = 204
 	const dimLeft = Math.min(scaleX, saddleX)
 	const dimRight = Math.max(scaleX, saddleX)
 	svg.append(

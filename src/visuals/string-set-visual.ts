@@ -93,7 +93,7 @@ export function stringSetSvg(result: StringSetSuccess): SVGSVGElement {
 				'text',
 				{
 					x: cx,
-					y: baseY + 20,
+					y: baseY + 24,
 					fill: accent ? 'var(--on)' : 'var(--accent)',
 					'font-family': 'var(--sans)',
 					'font-size': 12,
@@ -106,7 +106,7 @@ export function stringSetSvg(result: StringSetSuccess): SVGSVGElement {
 				'text',
 				{
 					x: cx,
-					y: baseY + 38,
+					y: baseY + 46,
 					fill: 'var(--result)',
 					'font-family': 'var(--mono)',
 					'font-size': 13,

@@ -649,7 +649,7 @@ describe('live tool visuals', () => {
 		const meter = svg.querySelector('[data-visual-meter]')
 		expect(meter).toBeTruthy()
 		const meterRight = Number(meter?.getAttribute('x')) + Number(meter?.getAttribute('width'))
-		for (const sel of ['[data-visual-dbu]', '[data-visual-dbfs]', '[data-visual-headroom]']) {
+		for (const sel of ['[data-visual-fs]', '[data-visual-dbu]', '[data-visual-dbfs]', '[data-visual-headroom]']) {
 			const label = svg.querySelector(sel)
 			expect(label).toBeTruthy()
 			expect(Number(label?.getAttribute('x'))).toBeGreaterThan(meterRight)
@@ -659,6 +659,24 @@ describe('live tool visuals', () => {
 		expect(svg.querySelector('[data-visual-headroom]')?.textContent).toBe(
 			`Headroom ${formatDb(result.headroomDb ?? Number.NaN)} dB`,
 		)
+	})
+
+	it('gain staging ladder labels stay off the ticks and have room between them', () => {
+		const result = computeGainStaging({ mode: 'analog-to-dbfs', dBu: 4, fsDbu: 24, applyRanePad: false })
+		if (!result.ok) throw new Error('gain example failed')
+		const svg = gainStagingSvg(result, { mode: 'analog-to-dbfs' })
+		const fsTickY = Number(svg.querySelector('[data-visual-fs-tick]')?.getAttribute('y1'))
+		const analogTickY = Number(svg.querySelector('[data-visual-analog-tick]')?.getAttribute('y1'))
+		const fsY = Number(svg.querySelector('[data-visual-fs]')?.getAttribute('y'))
+		const dbuY = Number(svg.querySelector('[data-visual-dbu]')?.getAttribute('y'))
+		const dbfsY = Number(svg.querySelector('[data-visual-dbfs]')?.getAttribute('y'))
+		const headY = Number(svg.querySelector('[data-visual-headroom]')?.getAttribute('y'))
+		expect(Math.abs(fsY - fsTickY)).toBeGreaterThanOrEqual(12)
+		expect(Math.abs(dbuY - analogTickY)).toBeGreaterThanOrEqual(12)
+		const stacked = [fsY, dbuY, dbfsY, headY].sort((a, b) => a - b)
+		for (let i = 1; i < stacked.length; i++) {
+			expect(stacked[i] - stacked[i - 1]).toBeGreaterThanOrEqual(20)
+		}
 	})
 
 	it('show latency stage times sit below the timeline segments', () => {
@@ -697,5 +715,25 @@ describe('live tool visuals', () => {
 		if (!result.ok) throw new Error('saddle example failed')
 		const svg = saddleCompensationSvg(result)
 		expectLabelsBelowIcons(svg, '[data-visual-offset]', '[data-visual-saddle]')
+	})
+
+	it('saddle Scale caption sits clear of the dashed scale line', () => {
+		const sharp = computeSaddleCompensation({ scale: 25.5, centsError: 5, unit: 'in' })
+		const flat = computeSaddleCompensation({ scale: 25.5, centsError: -5, unit: 'in' })
+		if (!sharp.ok || !flat.ok) throw new Error('saddle example failed')
+		for (const result of [sharp, flat]) {
+			const svg = saddleCompensationSvg(result)
+			const line = svg.querySelector('[data-visual-scale-line]')
+			const caption = svg.querySelector('[data-visual-scale-caption]')
+			expect(line).toBeTruthy()
+			expect(caption).toBeTruthy()
+			const lineX = Number(line?.getAttribute('x1'))
+			const lineY2 = Number(line?.getAttribute('y2'))
+			const capX = Number(caption?.getAttribute('x'))
+			const capY = Number(caption?.getAttribute('y'))
+			expect(capY).toBeGreaterThan(lineY2 + 12)
+			expect(lineX - capX).toBeGreaterThanOrEqual(12)
+			expect(caption?.getAttribute('text-anchor')).toBe('end')
+		}
 	})
 })

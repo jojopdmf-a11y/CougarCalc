@@ -113,10 +113,10 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 	const topDb = Math.max(fs, dBu) + 4
 	const botDb = Math.min(dBu, 0) - 8
 	const span = Math.max(topDb - botDb, 1)
-	const meterX = 96
-	const meterY = 80
-	const meterW = 28
-	const meterH = 140
+	const meterX = 88
+	const meterY = 100
+	const meterW = 26
+	const meterH = 118
 	const yAt = (db: number) => meterY + ((topDb - db) / span) * meterH
 	const fsY = clamp(yAt(fs), meterY, meterY + meterH)
 	const analogY = clamp(yAt(dBu), meterY, meterY + meterH)
@@ -165,35 +165,42 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 
 	svg.append(
 		svgEl('line', {
-			x1: meterX - 6,
+			x1: meterX,
 			y1: fsY,
-			x2: meterX + meterW + 6,
+			x2: meterX + meterW,
 			y2: fsY,
 			stroke: 'var(--on)',
 			'stroke-width': 1.6,
+			'data-visual-fs-tick': '',
 		}),
 		svgEl('line', {
-			x1: meterX - 6,
+			x1: meterX,
 			y1: analogY,
-			x2: meterX + meterW + 6,
+			x2: meterX + meterW,
 			y2: analogY,
 			stroke: 'var(--accent)',
 			'stroke-width': 1.6,
+			'data-visual-analog-tick': '',
 		}),
 	)
 
-	const labelX = meterX + meterW + 20
-	const analogLabelY = clamp(Math.max(analogY + 4, fsY + 22), 108, 196)
+	const labelX = meterX + meterW + 28
+	const fsLabelY = fsY - 16
+	const analogStackY = Math.max(analogY + 22, fsLabelY + 28)
+	const dbfsY = analogStackY + 24
+	const headY = analogStackY + (finite(result.dBfs) ? 48 : 24)
+
 	svg.append(
 		svgEl(
 			'text',
 			{
 				x: labelX,
-				y: clamp(fsY - 8, 96, analogLabelY - 18),
+				y: fsLabelY,
 				fill: 'var(--on)',
 				'font-family': 'var(--mono)',
 				'font-size': 13,
 				'font-weight': 500,
+				'data-visual-fs': '',
 			},
 			`FS ${formatDb(fs)} dBu`,
 		),
@@ -201,7 +208,7 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 			'text',
 			{
 				x: labelX,
-				y: analogLabelY,
+				y: analogStackY,
 				fill: 'var(--result)',
 				'font-family': 'var(--mono)',
 				'font-size': 14,
@@ -218,7 +225,7 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 				'text',
 				{
 					x: labelX,
-					y: analogLabelY + 18,
+					y: dbfsY,
 					fill: 'var(--accent)',
 					'font-family': 'var(--mono)',
 					'font-size': 13,
@@ -243,7 +250,7 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 				'text',
 				{
 					x: labelX,
-					y: analogLabelY + (finite(result.dBfs) ? 36 : 18),
+					y: headY,
 					fill: 'var(--result)',
 					'font-family': 'var(--mono)',
 					'font-size': 13,
@@ -259,7 +266,7 @@ function appendLadder(svg: SVGSVGElement, result: GainStagingSuccess): void {
 			'text',
 			{
 				x: 320,
-				y: 246,
+				y: 272,
 				fill: 'var(--text-muted)',
 				'font-family': 'var(--mono)',
 				'font-size': 12,
@@ -437,7 +444,7 @@ function appendHaTrim(svg: SVGSVGElement, result: GainStagingSuccess): void {
 
 export function gainStagingSvg(result: GainStagingSuccess, layout: GainVisualLayout): SVGSVGElement {
 	const W = 640
-	const H = 280
+	const H = 300
 	const primary = gainStagingPrimary(result, layout.mode)
 	const primaryText = primary ? `${primary.formatted} ${primary.unit}` : '—'
 	const bits = [

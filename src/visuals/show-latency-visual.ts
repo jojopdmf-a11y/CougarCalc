@@ -108,7 +108,7 @@ export function showLatencySvg(result: ShowLatencySuccess, layout: LatencyVisual
 				'text',
 				{
 					x: x + w / 2,
-					y: barY + barH + 18,
+					y: barY + barH + 24,
 					fill: accent ? 'var(--on)' : 'var(--accent)',
 					'font-family': 'var(--sans)',
 					'font-size': 11,
@@ -121,7 +121,7 @@ export function showLatencySvg(result: ShowLatencySuccess, layout: LatencyVisual
 				'text',
 				{
 					x: x + w / 2,
-					y: barY + barH + 36,
+					y: barY + barH + 46,
 					fill: 'var(--result)',
 					'font-family': 'var(--mono)',
 					'font-size': 13,
