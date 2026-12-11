@@ -16,6 +16,12 @@ afterEach(() => {
 })
 
 function renderAt(path: string) {
+  if (!document.querySelector('meta[name="description"]')) {
+    const meta = document.createElement('meta')
+    meta.setAttribute('name', 'description')
+    meta.setAttribute('content', 'CougarCalc')
+    document.head.appendChild(meta)
+  }
   window.history.pushState({}, '', path)
   const el = document.createElement('div')
   document.body.appendChild(el)
@@ -106,12 +112,16 @@ describe('existing routes stay mounted beside the calculators', () => {
     root?.unmount()
     document.body.innerHTML = ''
     renderAt('/buy')
-    expect(document.body.textContent).toContain('Coming soon')
+    await settle()
+    expect(window.location.pathname).toBe('/apps')
+    expect(document.body.textContent).toContain('The Lounge')
     expectPodParlorWithoutCheckout()
 
     root?.unmount()
     document.body.innerHTML = ''
     renderAt('/buy/success')
+    await settle()
+    expect(window.location.pathname).toBe('/apps')
     expectPodParlorWithoutCheckout()
 
     root?.unmount()
@@ -120,14 +130,24 @@ describe('existing routes stay mounted beside the calculators', () => {
     await settle()
     expect(document.body.textContent).not.toContain('Coming soon')
     expect(document.body.textContent).toMatch(/3D electric guitar visualizer|Loading viewer/)
+    expect(document.body.textContent).not.toContain('Visualizer spike')
   })
 
-  it('serves the audio hub, a live tool with a trailing slash, and coming soon for unknown slugs', async () => {
+  it('serves the audio hub, a live tool with a trailing slash, and 404 for unknown slugs', async () => {
     renderAt('/audio-live-sound')
     await settle()
     expect(window.location.pathname).toBe('/audio-live-sound/')
     expect(document.body.textContent).toContain('12 tools')
     expect(document.body.textContent).not.toContain('prototype')
+    const hubLede = document.querySelector('main .lede')
+    expect(hubLede?.textContent).toContain('speaker delay')
+    expect(hubLede?.textContent).toContain('70 V tap')
+    expect(hubLede?.textContent).not.toMatch(/^Milliseconds on the closer/)
+    const meta = document.querySelector('meta[name="description"]')
+    expect(meta?.getAttribute('content')).toContain('Twelve audio and live-sound calculators')
+    expect(meta?.getAttribute('content')).not.toBe(
+      'Milliseconds on the closer (earlier) path so both arrivals meet at one seat.',
+    )
 
     root?.unmount()
     document.body.innerHTML = ''
@@ -142,6 +162,10 @@ describe('existing routes stay mounted beside the calculators', () => {
     document.body.innerHTML = ''
     renderAt('/guitar-building/not-a-calculator')
     await settle()
-    expect(document.body.textContent).toContain('Coming soon')
+    const main = document.querySelector('main')
+    expect(main?.textContent).toContain('Page not found')
+    expect(main?.textContent).not.toContain('This calculator is not available yet')
+    expect(main?.querySelector('a[href="/"]')).toBeTruthy()
+    expect(main?.querySelector('a[href="/tools"]')).toBeTruthy()
   })
 })

@@ -44,6 +44,30 @@ export function HomePage() {
           </Link>
         ))}
       </div>
+      <section className="home-toolbox" aria-labelledby="home-toolbox-heading">
+        <h2 id="home-toolbox-heading">Free tools</h2>
+        <p className="lede">
+          Twenty-four browser calculators for live-sound techs and guitar builders, plus a 3D guitar
+          visualizer preview. Math runs in your browser.
+        </p>
+        <div className="home-toolbox-grid">
+          <Link className="home-toolbox-card" to="/audio-live-sound/">
+            <h3>Audio / live sound</h3>
+            <p>Twelve calculators for delay, level, coverage, impedance, and related live-sound work.</p>
+          </Link>
+          <Link className="home-toolbox-card" to="/guitar-building/">
+            <h3>Guitar building</h3>
+            <p>Twelve calculators for scale, frets, tension, nut and saddle geometry, and setup checks.</p>
+          </Link>
+          <Link className="home-toolbox-card" to="/guitar-building/visualizer">
+            <h3>3D guitar visualizer (preview)</h3>
+            <p>In-browser electric guitar viewer. Not one of the 24 calculators.</p>
+          </Link>
+        </div>
+        <p className="home-toolbox-more">
+          <Link to="/tools">See all free tools</Link>
+        </p>
+      </section>
     </div>
   )
 }

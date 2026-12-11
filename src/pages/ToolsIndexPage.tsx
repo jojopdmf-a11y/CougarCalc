@@ -29,7 +29,7 @@ export function ToolsIndexPage() {
         </li>
         <li>
           <a href="/guitar-building/visualizer">
-            <span className="title">3D guitar visualizer (spike)</span>
+            <span className="title">3D guitar visualizer (preview)</span>
             <p className="one-liner">Existing viewer. Not one of the 24 calculators.</p>
           </a>
         </li>

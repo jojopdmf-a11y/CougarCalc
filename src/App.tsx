@@ -1,18 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
+import { ScrollToHash } from './components/ScrollToHash'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
-import { StubPage } from './components/StubPage'
 import { roomBySlug } from './podparlor'
 import { AppsIndexPage } from './pages/AppsIndexPage'
 import { PodParlorRoomPage } from './pages/PodParlorRoomPage'
-import { BuyPage } from './pages/BuyPage'
-import { BuySuccessPage } from './pages/BuySuccessPage'
+import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
+import { MethodologyPage } from './pages/MethodologyPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { AUDIO_TOOL_PAGES } from './audioToolPages.ts'
 import { GUITAR_TOOL_PAGES } from './guitarToolPages.ts'
 import { AudioHubPage } from './pages/AudioHubPage.tsx'
-import { ComingSoonTool } from './pages/ComingSoonTool.tsx'
 import { GuitarHubPage } from './pages/GuitarHubPage.tsx'
 import { ToolsIndexPage } from './pages/ToolsIndexPage.tsx'
 import './styles/global.css'
@@ -20,7 +21,7 @@ import './styles/global.css'
 function AudioToolRoute() {
   const { slug = '' } = useParams()
   const Page = AUDIO_TOOL_PAGES[slug]
-  if (!Page) return <ComingSoonTool hubHref="/audio-live-sound/" hubLabel="Audio / live sound" />
+  if (!Page) return <NotFoundPage />
   return (
     <Suspense fallback={<section className="stub"><h1>Loading calculator…</h1></section>}>
       <Page />
@@ -31,7 +32,7 @@ function AudioToolRoute() {
 function GuitarToolRoute() {
   const { slug = '' } = useParams()
   const Page = GUITAR_TOOL_PAGES[slug]
-  if (!Page) return <ComingSoonTool hubHref="/guitar-building/" hubLabel="Guitar building" />
+  if (!Page) return <NotFoundPage />
   return (
     <Suspense fallback={<section className="stub"><h1>Loading calculator…</h1></section>}>
       <Page />
@@ -46,13 +47,14 @@ const GuitarVisualizerPage = lazy(() =>
 function PodParlorRoomRoute() {
   const { slug = '' } = useParams()
   const room = roomBySlug(slug)
-  if (!room) return <Navigate to="/apps" replace />
+  if (!room) return <NotFoundPage />
   return <PodParlorRoomPage room={room} />
 }
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToHash />
       <div className="wrap">
         <SiteHeader />
         <main>
@@ -83,17 +85,12 @@ export default function App() {
               }
             />
             <Route path="/guitar-building/:slug" element={<GuitarToolRoute />} />
-            <Route
-              path="/about"
-              element={
-                <StubPage title="About">
-                  <p>Local Mac apps. Keep this page short.</p>
-                </StubPage>
-              }
-            />
-            <Route path="/buy" element={<BuyPage />} />
-            <Route path="/buy/success" element={<BuySuccessPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/methodology" element={<MethodologyPage />} />
+            <Route path="/buy" element={<Navigate to="/apps" replace />} />
+            <Route path="/buy/success" element={<Navigate to="/apps" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <SiteFooter />

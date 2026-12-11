@@ -1,5 +1,4 @@
-import { NavLink } from 'react-router-dom'
-import { PODPARLOR_WAITLIST } from '../podparlor'
+import { Link, NavLink } from 'react-router-dom'
 
 const links = [
   { to: '/apps', label: 'Apps' },
@@ -26,9 +25,9 @@ export function SiteHeader() {
           </NavLink>
         ))}
       </nav>
-      <a className="btn btn-outline" href={PODPARLOR_WAITLIST}>
-        Join the list
-      </a>
+      <Link className="btn btn-outline" to="/about#contact">
+        Contact
+      </Link>
     </header>
   )
 }
