@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindWirelessAntennaForm } from '../islands/wireless-antenna-spacing-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function WirelessAntennaCalc() {
 const warning =
@@ -38,9 +39,10 @@ const warning =
 		</div>
 		<p className="hint">
 			α is not interpolated to other frequencies or cables. Shure cites 3.6 dB/100 ft for 9913 at 700 MHz, which is
-			11.8 dB/100 m. Other α values are not invented here.
+			11.8 dB/100 m. 			Other α values are not invented here.
 		</p>
 	</details>
+	<ToolVisual slot="visual" emptyMessage="Enter a frequency to see the antenna spacing." />
 </CalcShell>
 	)
 }

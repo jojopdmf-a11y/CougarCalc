@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindNutSpacingForm } from '../islands/nut-spacing-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function NutSpacingCalc() {
 const warning =
@@ -46,6 +47,7 @@ const warning =
 			</select>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter E-to-E and gauges to see the nut slots." />
 	<div className="table-wrap" data-table-wrap hidden slot="below">
 		<table>
 			<caption className="visually-hidden">String centers from the first E</caption>

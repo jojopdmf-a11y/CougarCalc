@@ -2,6 +2,7 @@ import { bindCalcForm, bindRepeatRows } from './bind-calc.ts';
 import { computeSpeakerImpedance, formatImpedanceCopy, type ImpedanceMode } from '../calcs/speaker-impedance.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatFixed, formatOhms } from '../calcs/format.ts';
+import { renderSpeakerImpedanceVisual } from '../visuals/speaker-impedance-visual.ts';
 
 export function bindSpeakerImpedanceForm(form: HTMLFormElement): void {
 	const list = form.querySelector<HTMLElement>('[data-row-list]')!;
@@ -13,6 +14,7 @@ export function bindSpeakerImpedanceForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter cabinet impedances',
 		isEmpty: () => [...list.querySelectorAll<HTMLInputElement>('.js-z')].every((el) => el.value.trim() === ''),
+		onEmpty: () => renderSpeakerImpedanceVisual(form, null),
 		evaluate: () => {
 			const mode = (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value ??
 				'parallel') as ImpedanceMode;
@@ -47,6 +49,7 @@ export function bindSpeakerImpedanceForm(form: HTMLFormElement): void {
 				extras.push(`I = ${formatFixed(result.currentA, 2)} A, P = ${formatFixed(result.powerW, 1)} W at the speakON.`);
 			}
 
+			renderSpeakerImpedanceVisual(form, result, { impedances });
 			return {
 				ok: true,
 				rendered: {

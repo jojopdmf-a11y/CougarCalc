@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { DUNCAN_HUMBUCKER_IN, DUNCAN_TREMBUCKER_IN } from '../calcs/pickup-poles.ts';
 import { bindPickupPolesForm } from '../islands/pickup-poles-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function PickupPolesCalc() {
 const warning =
@@ -45,6 +46,7 @@ const warning =
 			</button>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter E-to-E at the pickup to see the pole pieces." />
 </CalcShell>
 	)
 }

@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindSpeakerImpedanceForm } from '../islands/speaker-impedance-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SpeakerImpedanceCalc() {
 const warning =
@@ -46,6 +47,7 @@ const warning =
 			<p className="hint">Empty skips I and P. This is the amplifier output, not a mains receptacle.</p>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter cabinet impedances to see the wiring diagram." />
 </CalcShell>
 	)
 }

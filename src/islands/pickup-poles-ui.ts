@@ -8,6 +8,7 @@ import {
 } from '../calcs/pickup-poles.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderPickupPolesVisual } from '../visuals/pickup-poles-visual.ts';
 
 export function bindPickupPolesForm(form: HTMLFormElement): void {
 	const eToE = form.querySelector<HTMLInputElement>('#e-to-e')!;
@@ -16,6 +17,7 @@ export function bindPickupPolesForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter E-to-E at the pickup',
 		isEmpty: () => eToE.value.trim() === '',
+		onEmpty: () => renderPickupPolesVisual(form, null),
 		evaluate: () => {
 			const eRaw = parseFiniteNumber(eToE.value);
 			if (!eRaw.ok) return { ok: false, errors: ['Enter E-to-E at the pickup.'] };
@@ -35,6 +37,7 @@ export function bindPickupPolesForm(form: HTMLFormElement): void {
 					: result.suggestion === 'humbucker'
 						? 'Bridge E-to-E ≤ 2 in → standard humbucker (Duncan).'
 						: 'Neck position: Duncan treats spacing as a bridge-pickup question.';
+			renderPickupPolesVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

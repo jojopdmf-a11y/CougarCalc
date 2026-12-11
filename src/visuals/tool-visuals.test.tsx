@@ -5,29 +5,47 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { computeBridgePlacement } from '../calcs/bridge-placement.ts'
 import { computeCardioidSub } from '../calcs/cardioid-sub.ts'
-import { formatDb, formatInches, formatMs } from '../calcs/format.ts'
+import { formatDb, formatFixed, formatInches, formatMeters, formatMs, formatOhms } from '../calcs/format.ts'
 import { computeFretPositions, formatScaleDisplay } from '../calcs/fret-position.ts'
 import { computeFretboardRadius } from '../calcs/fretboard-radius.ts'
 import { computeNeckTaper } from '../calcs/neck-taper.ts'
+import { computeNutSpacing } from '../calcs/nut-spacing.ts'
+import { DUNCAN_TREMBUCKER_IN, computePickupPoles } from '../calcs/pickup-poles.ts'
+import { computeScaleCompare } from '../calcs/scale-compare.ts'
+import { VOLTAGE_70V, compute70vTap } from '../calcs/seventy-volt.ts'
 import { computeSpeakerCableLoss } from '../calcs/speaker-cable-loss.ts'
 import { computeSpeakerDelay, formatDelayMsDisplay } from '../calcs/speaker-delay.ts'
+import { computeSpeakerImpedance } from '../calcs/speaker-impedance.ts'
 import { computeSubMainDelay } from '../calcs/sub-main-delay.ts'
+import { computeWirelessSpacing } from '../calcs/wireless-antenna.ts'
+import SeventyPage from '../pages/audio-live-sound/70v-tap/index.tsx'
 import DelayPage from '../pages/audio-live-sound/speaker-delay/index.tsx'
 import CablePage from '../pages/audio-live-sound/speaker-cable-loss/index.tsx'
 import CardioidPage from '../pages/audio-live-sound/cardioid-sub-array/index.tsx'
+import ImpedancePage from '../pages/audio-live-sound/speaker-impedance/index.tsx'
 import SubPage from '../pages/audio-live-sound/sub-main-crossover-delay/index.tsx'
+import WirelessPage from '../pages/audio-live-sound/wireless-antenna-spacing/index.tsx'
 import BridgePage from '../pages/guitar-building/bridge-placement/index.tsx'
 import FretPage from '../pages/guitar-building/fret-position-calculator/index.tsx'
 import RadiusPage from '../pages/guitar-building/fretboard-radius-sagitta/index.tsx'
 import NeckPage from '../pages/guitar-building/neck-taper-width/index.tsx'
+import NutSpacingPage from '../pages/guitar-building/nut-spacing-slot-width/index.tsx'
+import PickupPage from '../pages/guitar-building/pickup-pole-spacing/index.tsx'
+import ScalePage from '../pages/guitar-building/scale-length-compare/index.tsx'
 import { bridgePlacementSvg } from './bridge-placement-visual.ts'
 import { cardioidSubSvg } from './cardioid-sub-visual.ts'
 import { fretPositionSvg } from './fret-position-visual.ts'
 import { fretboardRadiusSvg } from './fretboard-radius-visual.ts'
 import { neckTaperSvg } from './neck-taper-visual.ts'
+import { nutSpacingSvg } from './nut-spacing-visual.ts'
+import { pickupPolesSvg } from './pickup-poles-visual.ts'
+import { scaleCompareSvg } from './scale-compare-visual.ts'
+import { seventyVoltSvg } from './seventy-volt-visual.ts'
 import { speakerCableLossSvg } from './speaker-cable-loss-visual.ts'
 import { speakerDelaySvg } from './speaker-delay-visual.ts'
+import { speakerImpedanceSvg } from './speaker-impedance-visual.ts'
 import { subMainDelaySvg } from './sub-main-delay-visual.ts'
+import { wirelessAntennaSvg } from './wireless-antenna-visual.ts'
 
 let root: Root | null = null
 
@@ -173,8 +191,76 @@ describe('live tool visuals', () => {
 		expectVisualMatchesCard(el, formatted, `${formatted} ${result.unit}`)
 	})
 
+	it('70 V tap draws the worked example and matches the result card', () => {
+		const el = mount(<SeventyPage />)
+		const result = compute70vTap({ fireAlarm: false, voltage: VOLTAGE_70V, taps: [{ watts: 10, count: 1 }] })
+		if (!result.ok || result.refused) throw new Error('70v example failed')
+		const formatted = formatFixed(result.totalWatts, 1)
+		expectVisualMatchesCard(el, formatted, `${formatted} W`)
+	})
+
+	it('speaker impedance draws the worked example and matches the result card', () => {
+		const el = mount(<ImpedancePage />)
+		const result = computeSpeakerImpedance({ mode: 'parallel', impedances: [8, 8] })
+		if (!result.ok) throw new Error('impedance example failed')
+		const formatted = formatOhms(result.zLoad)
+		expectVisualMatchesCard(el, formatted, `${formatted} Ω`)
+	})
+
+	it('wireless antenna spacing draws the worked example and matches the result card', () => {
+		const el = mount(<WirelessPage />)
+		const result = computeWirelessSpacing({ frequencyHz: 500e6, applyCoax: false })
+		if (!result.ok) throw new Error('wireless example failed')
+		const formatted = formatMeters(result.quarterWave_m)
+		expectVisualMatchesCard(el, formatted, `${formatted} m`)
+	})
+
+	it('scale length compare draws the worked example and matches the result card', () => {
+		const el = mount(<ScalePage />)
+		const result = computeScaleCompare({ nutToTwelfth: 12.75, unit: 'in', compareId: 'metric-650' })
+		if (!result.ok) throw new Error('scale example failed')
+		const formatted = formatInches(result.sActual)
+		expectVisualMatchesCard(el, formatted, `${formatted} ${result.unit}`)
+	})
+
+	it('nut spacing draws the worked example and matches the result card', () => {
+		const el = mount(<NutSpacingPage />)
+		const result = computeNutSpacing({
+			eToE: 1.406,
+			unit: 'in',
+			gauges: [0.01, 0.013, 0.017, 0.026, 0.036, 0.046],
+			gaugeUnit: 'in',
+		})
+		if (!result.ok) throw new Error('nut spacing example failed')
+		const formatted = formatInches(result.gap)
+		expectVisualMatchesCard(el, formatted, `${formatted} ${result.unit}`)
+	})
+
+	it('pickup poles draws the worked example and matches the result card', () => {
+		const el = mount(<PickupPage />)
+		const result = computePickupPoles({ eToE: DUNCAN_TREMBUCKER_IN, unit: 'in', position: 'bridge' })
+		if (!result.ok) throw new Error('pickup example failed')
+		const formatted = formatInches(result.eToE_in)
+		expectVisualMatchesCard(el, formatted, `${formatted} in`)
+	})
+
 	it('Start blank shows a placeholder and does not crash either visual', () => {
-		for (const Page of [FretPage, DelayPage, SubPage, CardioidPage, CablePage, BridgePage, RadiusPage, NeckPage]) {
+		for (const Page of [
+			FretPage,
+			DelayPage,
+			SubPage,
+			CardioidPage,
+			CablePage,
+			BridgePage,
+			RadiusPage,
+			NeckPage,
+			SeventyPage,
+			ImpedancePage,
+			WirelessPage,
+			ScalePage,
+			NutSpacingPage,
+			PickupPage,
+		]) {
 			const el = mount(<Page />)
 			const blank = el.querySelector<HTMLButtonElement>('[data-start-blank]')
 			expect(blank).toBeTruthy()
@@ -289,5 +375,50 @@ describe('live tool visuals', () => {
 		const neckSvg = neckTaperSvg(neck, { x1: 0, w1: 1.65, x2: 12.75, w2: 2.062, x: 6.375 })
 		expect(neckSvg.outerHTML).not.toMatch(/NaN/)
 		expect(neckSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(neck.width)} in`)
+
+		const seventy = compute70vTap({ fireAlarm: false, voltage: VOLTAGE_70V, taps: [{ watts: 10, count: 1 }] })
+		if (!seventy.ok || seventy.refused) throw new Error('70v example failed')
+		const seventySvg = seventyVoltSvg(seventy)
+		expect(seventySvg.outerHTML).not.toMatch(/NaN/)
+		expect(seventySvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatFixed(seventy.totalWatts, 1)} W`,
+		)
+
+		const impedance = computeSpeakerImpedance({ mode: 'parallel', impedances: [8, 8] })
+		if (!impedance.ok) throw new Error('impedance example failed')
+		const impedanceSvg = speakerImpedanceSvg(impedance, { impedances: [8, 8] })
+		expect(impedanceSvg.outerHTML).not.toMatch(/NaN/)
+		expect(impedanceSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatOhms(impedance.zLoad)} Ω`)
+
+		const wireless = computeWirelessSpacing({ frequencyHz: 500e6, applyCoax: false })
+		if (!wireless.ok) throw new Error('wireless example failed')
+		const wirelessSvg = wirelessAntennaSvg(wireless)
+		expect(wirelessSvg.outerHTML).not.toMatch(/NaN/)
+		expect(wirelessSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatMeters(wireless.quarterWave_m)} m`,
+		)
+
+		const scale = computeScaleCompare({ nutToTwelfth: 12.75, unit: 'in', compareId: 'metric-650' })
+		if (!scale.ok) throw new Error('scale example failed')
+		const scaleSvg = scaleCompareSvg(scale)
+		expect(scaleSvg.outerHTML).not.toMatch(/NaN/)
+		expect(scaleSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(scale.sActual)} in`)
+
+		const nut = computeNutSpacing({
+			eToE: 1.406,
+			unit: 'in',
+			gauges: [0.01, 0.013, 0.017, 0.026, 0.036, 0.046],
+			gaugeUnit: 'in',
+		})
+		if (!nut.ok) throw new Error('nut spacing example failed')
+		const nutSvg = nutSpacingSvg(nut)
+		expect(nutSvg.outerHTML).not.toMatch(/NaN/)
+		expect(nutSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(nut.gap)} in`)
+
+		const pickup = computePickupPoles({ eToE: DUNCAN_TREMBUCKER_IN, unit: 'in', position: 'bridge' })
+		if (!pickup.ok) throw new Error('pickup example failed')
+		const pickupSvg = pickupPolesSvg(pickup)
+		expect(pickupSvg.outerHTML).not.toMatch(/NaN/)
+		expect(pickupSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(pickup.eToE_in)} in`)
 	})
 })

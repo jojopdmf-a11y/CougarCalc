@@ -2,6 +2,7 @@ import { bindCalcForm } from './bind-calc.ts';
 import { computeNutSpacing, formatNutSpacingCopy, type NutUnit } from '../calcs/nut-spacing.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderNutSpacingVisual } from '../visuals/nut-spacing-visual.ts';
 
 function parseGaugeList(raw: string): { ok: true; values: number[] } | { ok: false; message: string } {
 	const parts = raw
@@ -49,6 +50,7 @@ export function bindNutSpacingForm(form: HTMLFormElement): void {
 			if (empty) clearTable();
 			return empty;
 		},
+		onEmpty: () => renderNutSpacingVisual(form, null),
 		evaluate: () => {
 			const eRaw = parseFiniteNumber(eToE.value);
 			const list = parseGaugeList(gauges.value);
@@ -88,6 +90,7 @@ export function bindNutSpacingForm(form: HTMLFormElement): void {
 					return tr;
 				}),
 			);
+			renderNutSpacingVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

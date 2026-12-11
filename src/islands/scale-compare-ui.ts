@@ -7,6 +7,7 @@ import {
 } from '../calcs/scale-compare.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderScaleCompareVisual } from '../visuals/scale-compare-visual.ts';
 
 function formatLen(value: number, unit: ScaleUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -21,6 +22,7 @@ export function bindScaleCompareForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter nut-to-12th',
 		isEmpty: () => nutTo12.value.trim() === '',
+		onEmpty: () => renderScaleCompareVisual(form, null),
 		evaluate: () => {
 			const nutRaw = parseFiniteNumber(nutTo12.value);
 			if (!nutRaw.ok) return { ok: false, errors: ['Enter nut-to-12th greater than zero.'] };
@@ -40,6 +42,7 @@ export function bindScaleCompareForm(form: HTMLFormElement): void {
 					result.compare.source,
 				);
 			}
+			renderScaleCompareVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

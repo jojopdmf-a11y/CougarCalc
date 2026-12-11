@@ -3,6 +3,7 @@ import { computeWirelessSpacing, formatWirelessCopy } from '../calcs/wireless-an
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatDb, formatDualLength, formatFixed } from '../calcs/format.ts';
 import type { LengthUnit } from '../calcs/units.ts';
+import { renderWirelessAntennaVisual } from '../visuals/wireless-antenna-visual.ts';
 
 export function bindWirelessAntennaForm(form: HTMLFormElement): void {
 	const freq = form.querySelector<HTMLInputElement>('#freq-mhz')!;
@@ -13,6 +14,7 @@ export function bindWirelessAntennaForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter a frequency',
 		isEmpty: () => freq.value.trim() === '',
+		onEmpty: () => renderWirelessAntennaVisual(form, null),
 		evaluate: () => {
 			const freqRaw = parseFiniteNumber(freq.value);
 			const errors: string[] = [];
@@ -44,6 +46,7 @@ export function bindWirelessAntennaForm(form: HTMLFormElement): void {
 				extras.push(`Coax loss ${formatDb(result.coaxLossDb)} dB (9913 @ 700 MHz α only)`);
 			}
 
+			renderWirelessAntennaVisual(form, result);
 			return {
 				ok: true,
 				rendered: {
