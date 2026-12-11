@@ -86,7 +86,7 @@ const lede = 'Break length ≈ S. Speaking length ≈ S + compensation along the
 				<a href="https://www.liutaiomottola.com/formulae/fret.htm">Mottola — scale and fret layout (speaking length from the nut; compensation is a separate intonation job)</a>
 			</li>
 			<li>
-				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-building-and-guitar-repair/scale-length-explained/">StewMac — Scale length explained (nut-to-saddle as scale; compensation not a universal mm)</a>
+				<a href="https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-and-instrument-fretting-and-fretwork/scale-length-explained/">StewMac — Scale length explained (nut-to-saddle as scale; compensation not a universal mm)</a>
 			</li>
 		</ul>
 	</section>

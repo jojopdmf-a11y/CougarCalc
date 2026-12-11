@@ -165,8 +165,8 @@ const related = relatedAudioPage('speaker-delay');
 				{' '}(simplified c = 331.3 + 0.6 × T_C)
 			</li>
 			<li>
-				<a href="https://www.qsc.com/resource-files/whitepapers/q-sys/wp_qsys_haaseffect.pdf"
-					>QSC — Haas effect / delay fills (practice range, not a constant)</a
+				<a href="https://blogs.qsc.com/live-sound/what-is-haas-effect-and-how-to-take-advantage-of-it/"
+					>QSC — What is Haas Effect and how to take advantage of it (practice range, not a constant)</a
 				>
 			</li>
 			<li>

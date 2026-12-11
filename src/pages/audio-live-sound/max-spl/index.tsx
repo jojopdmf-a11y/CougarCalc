@@ -241,7 +241,7 @@ const related = relatedAudioPage('max-spl');
 				<a href="https://sengpielaudio.com/calculator-distance.htm">Sengpiel — level and distance</a>
 			</li>
 			<li>
-				<a href="https://eaw.com/support/aes-power-handling/">EAW — AES power handling</a>
+				<a href="https://eaw.com/wp-content/uploads/2020/12/Power_Handling.pdf">EAW — Understanding Loudspeaker Power Handling (AES power handling)</a>
 				{' '}(Znom vs marketing watts; cited above on this page)
 			</li>
 			<li>AES2-2012 — crest factor for loudspeaker power ratings (12 dB CF; not 4× peak watts as “AES peak”)</li>
