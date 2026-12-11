@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindFretboardRadiusForm } from '../islands/fretboard-radius-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function FretboardRadiusCalc() {
 const warning =
@@ -79,6 +80,7 @@ const warning =
 		</div>
 		<p className="hint">Hartstein via Mottola. Warmoth published nut/heel pairs are not listed here because they were not re-fetched.</p>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter radius and width to see the fretboard arc." />
 </CalcShell>
 	)
 }

@@ -3,6 +3,7 @@ import { computeSubMainDelay, formatSubMainCopy } from '../calcs/sub-main-delay.
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatDualLength, formatFixed, formatMs, formatSpeed } from '../calcs/format.ts';
 import type { LengthUnit, TemperatureUnit } from '../calcs/units.ts';
+import { renderSubMainDelayVisual } from '../visuals/sub-main-delay-visual.ts';
 
 export function bindSubMainDelayForm(form: HTMLFormElement): void {
 	const pathSub = form.querySelector<HTMLInputElement>('#path-sub')!;
@@ -27,6 +28,7 @@ export function bindSubMainDelayForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter both path lengths',
 		isEmpty: () => pathSub.value.trim() === '' && pathMain.value.trim() === '',
+		onEmpty: () => renderSubMainDelayVisual(form, null),
 		evaluate: () => {
 			const subRaw = parseFiniteNumber(pathSub.value);
 			const mainRaw = parseFiniteNumber(pathMain.value);
@@ -71,6 +73,7 @@ export function bindSubMainDelayForm(form: HTMLFormElement): void {
 				extras.push(`Geometric φ ${formatFixed(result.phaseDeg, 1)}° = 360·fc·Δt, wrap ±180°`);
 			}
 
+			renderSubMainDelayVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

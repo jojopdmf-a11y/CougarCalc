@@ -7,6 +7,7 @@ import {
 } from '../calcs/fretboard-radius.ts';
 import { parseFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderFretboardRadiusVisual } from '../visuals/fretboard-radius-visual.ts';
 
 function formatLen(value: number, unit: RadiusUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -45,6 +46,7 @@ export function bindFretboardRadiusForm(form: HTMLFormElement): void {
 
 	bindCalcForm(form, {
 		emptyMessage: 'Enter radius and width, or sagitta and width, or cone stations',
+		onEmpty: () => renderFretboardRadiusVisual(form, null),
 		isEmpty: () => {
 			const mode = currentMode(form);
 			if (mode === 'sagitta') return radius.value.trim() === '' && widthS.value.trim() === '';
@@ -64,6 +66,7 @@ export function bindFretboardRadiusForm(form: HTMLFormElement): void {
 				if (!rRaw.ok || !wRaw.ok) return { ok: false, errors: ['Fix the inputs'] };
 				const result = computeFretboardRadius({ mode, radius: rRaw.value, width: wRaw.value, unit: u });
 				if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+				renderFretboardRadiusVisual(form, result, { width: wRaw.value });
 				return {
 					ok: true,
 					rendered: {
@@ -85,6 +88,7 @@ export function bindFretboardRadiusForm(form: HTMLFormElement): void {
 				if (!sRaw.ok || !wRaw.ok) return { ok: false, errors: ['Fix the inputs'] };
 				const result = computeFretboardRadius({ mode, sagitta: sRaw.value, width: wRaw.value, unit: u });
 				if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+				renderFretboardRadiusVisual(form, result, { width: wRaw.value });
 				return {
 					ok: true,
 					rendered: {
@@ -121,6 +125,7 @@ export function bindFretboardRadiusForm(form: HTMLFormElement): void {
 				unit: u,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			renderFretboardRadiusVisual(form, result, { width: nums[1] ?? null });
 			return {
 				ok: true,
 				rendered: {

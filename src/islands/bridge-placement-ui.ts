@@ -2,6 +2,7 @@ import { bindCalcForm } from './bind-calc.ts';
 import { computeBridgePlacement, formatBridgeCopy, type BridgeUnit } from '../calcs/bridge-placement.ts';
 import { parseFiniteNumber, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatInches, formatMm } from '../calcs/format.ts';
+import { renderBridgePlacementVisual } from '../visuals/bridge-placement-visual.ts';
 
 function formatLen(value: number, unit: BridgeUnit): string {
 	return unit === 'in' ? formatInches(value) : formatMm(value);
@@ -15,6 +16,7 @@ export function bindBridgePlacementForm(form: HTMLFormElement): void {
 	bindCalcForm(form, {
 		emptyMessage: 'Enter a scale length',
 		isEmpty: () => scale.value.trim() === '',
+		onEmpty: () => renderBridgePlacementVisual(form, null),
 		evaluate: () => {
 			const scaleRaw = parseFiniteNumber(scale.value);
 			const compRaw = parseOptionalFiniteNumber(compensation.value);
@@ -29,6 +31,7 @@ export function bindBridgePlacementForm(form: HTMLFormElement): void {
 				unit: unit.value as BridgeUnit,
 			});
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
+			renderBridgePlacementVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

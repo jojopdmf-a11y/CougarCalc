@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindBridgePlacementForm } from '../islands/bridge-placement-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function BridgePlacementCalc() {
 const warning =
@@ -35,6 +36,7 @@ const warning =
 			</p>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter a scale length to see the bridge layout." />
 </CalcShell>
 	)
 }

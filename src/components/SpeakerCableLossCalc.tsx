@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { COPPER_DCR_OHM_PER_KFT, UNCITED_AWG_PRESET_IDS } from '../calcs/speaker-cable-loss.ts';
 import { bindSpeakerCableLossForm } from '../islands/speaker-cable-loss-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SpeakerCableLossCalc() {
 const warning =
@@ -79,6 +80,7 @@ const cited12 = COPPER_DCR_OHM_PER_KFT['12'];
 			<p className="hint">Required with Re for DF. Type 0 if you treat source Z as zero. Empty skips DF.</p>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter cable length and a DCR to see the run." />
 </CalcShell>
 	)
 }

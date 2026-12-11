@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindCardioidSubForm } from '../islands/cardioid-sub-array-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function CardioidSubCalc() {
 const warning =
@@ -32,6 +33,7 @@ const warning =
 			</div>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter a frequency to see the array diagram." />
 </CalcShell>
 	)
 }
