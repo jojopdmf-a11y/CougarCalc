@@ -7,6 +7,7 @@ import {
 } from '../calcs/seventy-volt.ts';
 import { parseFiniteNumber, parseInteger } from '../calcs/parse.ts';
 import { formatFixed, formatOhms } from '../calcs/format.ts';
+import { renderSeventyVoltVisual } from '../visuals/seventy-volt-visual.ts';
 
 export function bindSeventyVoltForm(form: HTMLFormElement): void {
 	const list = form.querySelector<HTMLElement>('[data-row-list]')!;
@@ -20,10 +21,12 @@ export function bindSeventyVoltForm(form: HTMLFormElement): void {
 		isEmpty: () =>
 			!fireAlarm.checked &&
 			[...list.querySelectorAll<HTMLInputElement>('.js-watts')].every((el) => el.value.trim() === ''),
+		onEmpty: () => renderSeventyVoltVisual(form, null),
 		evaluate: () => {
 			if (fireAlarm.checked) {
 				const refused = compute70vTap({ fireAlarm: true, voltage: 70.7, taps: [{ watts: 10, count: 1 }] });
 				const message = refused.ok && refused.refused ? refused.message : FIRE_ALARM_REFUSAL;
+				renderSeventyVoltVisual(form, null);
 				return {
 					ok: true,
 					rendered: {
@@ -55,6 +58,7 @@ export function bindSeventyVoltForm(form: HTMLFormElement): void {
 			const result = compute70vTap({ fireAlarm: false, voltage, taps });
 			if (!result.ok) return { ok: false, errors: result.errors.map((e) => e.message) };
 			if (result.refused) {
+				renderSeventyVoltVisual(form, null);
 				return {
 					ok: true,
 					rendered: {
@@ -76,6 +80,7 @@ export function bindSeventyVoltForm(form: HTMLFormElement): void {
 				'BGM / paging / under-balcony only.',
 			];
 
+			renderSeventyVoltVisual(form, result);
 			return {
 				ok: true,
 				rendered: {

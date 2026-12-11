@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { PUBLISHED_SCALES } from '../calcs/scale-compare.ts';
 import { bindScaleCompareForm } from '../islands/scale-compare-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function ScaleCompareCalc() {
 const warning =
@@ -44,6 +45,7 @@ const warning =
 		</div>
 		<p className="hint" data-compare-source>Chips are only the published rows. No invented scales.</p>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter nut-to-12th to compare the scales." />
 </CalcShell>
 	)
 }

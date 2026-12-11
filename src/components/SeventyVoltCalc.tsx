@@ -1,5 +1,6 @@
 import CalcShell from './CalcShell.tsx';
 import { bindSeventyVoltForm } from '../islands/70v-tap-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function SeventyVoltCalc() {
 const warning =
@@ -44,6 +45,7 @@ const warning =
 			<button type="button" className="btn-secondary" data-add-row>Add tap row</button>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter tap watts to see the line and speakers." />
 </CalcShell>
 	)
 }
