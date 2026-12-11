@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 
 const links = [
-  { to: '/tools', label: 'Free Tools' },
+  { to: '/tools/', label: 'Free Tools' },
   { to: '/audio-live-sound/', label: 'Audio' },
   { to: '/guitar-building/', label: 'Guitar' },
-  { to: '/apps', label: 'PodParlor' },
-  { to: '/about', label: 'About' },
+  { to: '/apps/', label: 'PodParlor' },
+  { to: '/about/', label: 'About' },
   { to: '/methodology/', label: 'Methodology' },
   { to: '/privacy/', label: 'Privacy' },
-  { to: '/about#contact', label: 'Contact' },
+  { to: '/about/#contact', label: 'Contact' },
 ]
 
 export function SiteFooter() {

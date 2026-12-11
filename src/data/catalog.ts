@@ -274,17 +274,3 @@ export const AUDIO_RELATED_INTRO =
 export function liveCount(tools: ToolEntry[]): { live: number; total: number } {
 	return { live: tools.filter((t) => t.built).length, total: tools.length };
 }
-
-/** Pathnames that may appear in sitemap.xml. Stubs are excluded. */
-export function liveSitemapPathnames(): string[] {
-	return [
-		'/',
-		'/about/',
-		'/privacy/',
-		'/methodology/',
-		AUDIO_CATEGORY.href,
-		GUITAR_CATEGORY.href,
-		...AUDIO_TOOLS.filter((t) => t.built).map((t) => t.href),
-		...GUITAR_TOOLS.filter((t) => t.built).map((t) => t.href),
-	];
-}

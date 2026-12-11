@@ -33,7 +33,7 @@ export const loungeShot: Shot = {
 export const rooms: Room[] = [
   {
     slug: 'the-strip',
-    path: '/apps/the-strip',
+    path: '/apps/the-strip/',
     word: 'Strip',
     job: 'Splits a stereo episode into one track per speaker plus a Music/SFX track.',
     card: {
@@ -53,7 +53,7 @@ export const rooms: Room[] = [
   },
   {
     slug: 'the-decks',
-    path: '/apps/the-decks',
+    path: '/apps/the-decks/',
     word: 'Decks',
     job: 'A real-time record-and-mix desk.',
     card: {
@@ -73,7 +73,7 @@ export const rooms: Room[] = [
   },
   {
     slug: 'the-cut',
-    path: '/apps/the-cut',
+    path: '/apps/the-cut/',
     word: 'Cut',
     job: 'A three-track episode editor for trims, crossfades, ads and intros, and chapter markers.',
     card: {
@@ -87,7 +87,7 @@ export const rooms: Room[] = [
   },
   {
     slug: 'the-roof',
-    path: '/apps/the-roof',
+    path: '/apps/the-roof/',
     word: 'Roof',
     job: 'Sets the final loudness for each podcast platform.',
     card: {

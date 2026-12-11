@@ -81,7 +81,7 @@ describe('launch site shell', () => {
     renderAt('/')
     const contact = document.querySelector('.site-header a.btn')
     expect(contact?.textContent?.trim()).toBe('Contact')
-    expect(contact?.getAttribute('href')).toBe('/about#contact')
+    expect(contact?.getAttribute('href')).toBe('/about/#contact')
     expect(document.querySelector('.site-header')?.textContent).not.toContain('Join the list')
 
     root?.unmount()
@@ -145,14 +145,14 @@ describe('launch site shell', () => {
 
   it('renders footer links and the 2026 copyright', () => {
     renderAt('/')
-    expect(footerLink('/tools')?.textContent).toBe('Free Tools')
+    expect(footerLink('/tools/')?.textContent).toBe('Free Tools')
     expect(footerLink('/audio-live-sound/')?.textContent).toBe('Audio')
     expect(footerLink('/guitar-building/')?.textContent).toBe('Guitar')
-    expect(footerLink('/apps')?.textContent).toBe('PodParlor')
-    expect(footerLink('/about')?.textContent).toBe('About')
+    expect(footerLink('/apps/')?.textContent).toBe('PodParlor')
+    expect(footerLink('/about/')?.textContent).toBe('About')
     expect(footerLink('/methodology/')?.textContent).toBe('Methodology')
     expect(footerLink('/privacy/')?.textContent).toBe('Privacy')
-    expect(footerLink('/about#contact')?.textContent).toBe('Contact')
+    expect(footerLink('/about/#contact')?.textContent).toBe('Contact')
     expect(document.querySelector('.site-footer')?.textContent).toContain('© 2026 CougarCalc')
   })
 
@@ -164,7 +164,7 @@ describe('launch site shell', () => {
     expect(main?.textContent).toContain('Page not found')
     expect(main?.textContent).not.toContain('Coming soon')
     expect(main?.querySelector('a[href="/"]')).toBeTruthy()
-    expect(main?.querySelector('a[href="/tools"]')).toBeTruthy()
+    expect(main?.querySelector('a[href="/tools/"]')).toBeTruthy()
     expect(document.body.textContent).not.toContain('TheStrip')
   })
 })

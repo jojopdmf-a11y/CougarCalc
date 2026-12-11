@@ -32,7 +32,7 @@ export function MethodologyPage() {
           closed instead of inventing a number.
         </p>
         <p>
-          <Link to="/tools">Free tools</Link>
+          <Link to="/tools/">Free tools</Link>
           {' · '}
           <Link to="/audio-live-sound/">Audio / live sound</Link>
           {' · '}

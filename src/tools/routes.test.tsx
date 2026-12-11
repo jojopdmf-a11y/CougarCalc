@@ -113,7 +113,7 @@ describe('existing routes stay mounted beside the calculators', () => {
     document.body.innerHTML = ''
     renderAt('/buy')
     await settle()
-    expect(window.location.pathname).toBe('/apps')
+    expect(window.location.pathname).toBe('/apps/')
     expect(document.body.textContent).toContain('The Lounge')
     expectPodParlorWithoutCheckout()
 
@@ -121,7 +121,7 @@ describe('existing routes stay mounted beside the calculators', () => {
     document.body.innerHTML = ''
     renderAt('/buy/success')
     await settle()
-    expect(window.location.pathname).toBe('/apps')
+    expect(window.location.pathname).toBe('/apps/')
     expectPodParlorWithoutCheckout()
 
     root?.unmount()
@@ -166,6 +166,6 @@ describe('existing routes stay mounted beside the calculators', () => {
     expect(main?.textContent).toContain('Page not found')
     expect(main?.textContent).not.toContain('This calculator is not available yet')
     expect(main?.querySelector('a[href="/"]')).toBeTruthy()
-    expect(main?.querySelector('a[href="/tools"]')).toBeTruthy()
+    expect(main?.querySelector('a[href="/tools/"]')).toBeTruthy()
   })
 })

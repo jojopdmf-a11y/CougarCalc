@@ -20,7 +20,7 @@ export function HomePage() {
       </p>
       <p className="cta-row">
         <JoinListLink />
-        <Link className="btn btn-ghost" to="/tools">
+        <Link className="btn btn-ghost" to="/tools/">
           Browse free tools
         </Link>
       </p>
@@ -59,13 +59,13 @@ export function HomePage() {
             <h3>Guitar building</h3>
             <p>Twelve calculators for scale, frets, tension, nut and saddle geometry, and setup checks.</p>
           </Link>
-          <Link className="home-toolbox-card" to="/guitar-building/visualizer">
+          <Link className="home-toolbox-card" to="/guitar-building/visualizer/">
             <h3>3D guitar visualizer (preview)</h3>
             <p>In-browser electric guitar viewer. Not one of the 24 calculators.</p>
           </Link>
         </div>
         <p className="home-toolbox-more">
-          <Link to="/tools">See all free tools</Link>
+          <Link to="/tools/">See all free tools</Link>
         </p>
       </section>
     </div>

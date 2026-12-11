@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import ToolIndex from '../components/ToolIndex.tsx'
 import { useCanonicalSlash } from '../components/ToolPage.tsx'
 import { GUITAR_CATEGORY, GUITAR_TOOLS, liveCount } from '../data/catalog.ts'
+import { applyDocumentHead } from '../seo/applyHead.ts'
+import { routeByPath } from '../seo/routes.ts'
 import { SITE_NAME } from '../site.ts'
 
 const GUITAR_HUB_DESCRIPTION =
@@ -11,17 +13,17 @@ const GUITAR_HUB_DESCRIPTION =
 
 export function GuitarHubPage() {
   const slash = useCanonicalSlash()
+  const { pathname } = useLocation()
+  const catalog = routeByPath(pathname)
   useEffect(() => {
-    const prevTitle = document.title
-    document.title = `${GUITAR_CATEGORY.title} calculators — ${SITE_NAME}`
-    const meta = document.querySelector('meta[name="description"]')
-    const prevDesc = meta?.getAttribute('content') ?? ''
-    if (meta) meta.setAttribute('content', GUITAR_HUB_DESCRIPTION)
-    return () => {
-      document.title = prevTitle
-      if (meta) meta.setAttribute('content', prevDesc)
-    }
-  }, [])
+    applyDocumentHead(
+      catalog ?? {
+        path: pathname,
+        title: `${GUITAR_CATEGORY.title} calculators — ${SITE_NAME}`,
+        description: GUITAR_HUB_DESCRIPTION,
+      },
+    )
+  }, [catalog, pathname])
   if (slash) return <Navigate to={slash} replace />
   const { live } = liveCount(GUITAR_TOOLS)
   return (
@@ -40,7 +42,7 @@ export function GuitarHubPage() {
       </p>
       <ToolIndex tools={GUITAR_TOOLS} />
       <p className="prose">
-        <a href="/guitar-building/visualizer">3D guitar visualizer (preview)</a>
+        <a href="/guitar-building/visualizer/">3D guitar visualizer (preview)</a>
       </p>
     </div>
   )

@@ -18,7 +18,7 @@ export function AppsIndexPage() {
       </p>
       <p className="cta-row">
         <JoinListLink />
-        <Link className="btn btn-ghost" to="/tools">
+        <Link className="btn btn-ghost" to="/tools/">
           Browse free tools
         </Link>
       </p>
