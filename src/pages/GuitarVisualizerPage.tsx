@@ -81,7 +81,7 @@ export function GuitarVisualizerPage() {
       <div className="gv-top">
         <div>
           <p className="gv-eyebrow">
-            <Link to="/guitar-building">Guitar building</Link> / Visualizer spike
+            <Link to="/guitar-building">Guitar building</Link> / Visualizer (preview)
           </p>
           <h1 className="gv-title">3D electric guitar visualizer</h1>
           <p className="gv-status" aria-live="polite">

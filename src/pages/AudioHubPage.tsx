@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.tsx'
 import ToolIndex from '../components/ToolIndex.tsx'
 import { useCanonicalSlash } from '../components/ToolPage.tsx'
 import { AUDIO_CATEGORY, AUDIO_TOOLS, liveCount } from '../data/catalog.ts'
-import { DELAY_CATEGORY_ONELINER, SITE_NAME } from '../site.ts'
+import { AUDIO_HUB_DESCRIPTION, SITE_NAME } from '../site.ts'
 
 export function AudioHubPage() {
   const slash = useCanonicalSlash()
@@ -13,7 +13,7 @@ export function AudioHubPage() {
     document.title = `${AUDIO_CATEGORY.title} calculators — ${SITE_NAME}`
     const meta = document.querySelector('meta[name="description"]')
     const prevDesc = meta?.getAttribute('content') ?? ''
-    if (meta) meta.setAttribute('content', DELAY_CATEGORY_ONELINER)
+    if (meta) meta.setAttribute('content', AUDIO_HUB_DESCRIPTION)
     return () => {
       document.title = prevTitle
       if (meta) meta.setAttribute('content', prevDesc)
@@ -31,7 +31,7 @@ export function AudioHubPage() {
       />
       <p className="kicker">Category</p>
       <h1>{AUDIO_CATEGORY.title}</h1>
-      <p className="lede">{AUDIO_CATEGORY.summary}</p>
+      <p className="lede">{AUDIO_HUB_DESCRIPTION}</p>
       <p className="prose">
         {live} tools
       </p>

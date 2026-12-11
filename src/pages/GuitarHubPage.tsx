@@ -40,7 +40,7 @@ export function GuitarHubPage() {
       </p>
       <ToolIndex tools={GUITAR_TOOLS} />
       <p className="prose">
-        <a href="/guitar-building/visualizer">3D guitar visualizer (spike)</a>
+        <a href="/guitar-building/visualizer">3D guitar visualizer (preview)</a>
       </p>
     </div>
   )

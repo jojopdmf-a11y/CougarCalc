@@ -17,6 +17,9 @@ export const DELAY_LEDE =
 export const DELAY_CATEGORY_ONELINER =
 	'Milliseconds on the closer (earlier) path so both arrivals meet at one seat.';
 
+export const AUDIO_HUB_DESCRIPTION =
+	'Twelve audio and live-sound calculators: speaker delay, max SPL, gain staging, wireless antenna spacing, speaker cable loss, phantom power budget, show latency, speaker impedance, cardioid sub array, 70 V tap, noise dose, and sub/main crossover delay. Time, level, and coverage helpers for techs aligning a system to a seat or a zone.';
+
 export const DELAY_SAFETY =
 	'Geometric delay is valid at one seat. Haas extra is signal- and level-dependent, not a physical constant. Verify with an impulse response (or a known measurement method) before the show. This is not Smaart and not a manufacturer preset.';
 

@@ -1,0 +1,16 @@
+{
+  "name": "CougarCalc",
+  "short_name": "CougarCalc",
+  "description": "Free calculators for audio and guitar builders, and PodParlor local Mac podcast apps.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
