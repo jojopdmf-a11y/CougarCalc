@@ -20,6 +20,7 @@ import {
 import { parseFiniteNumber, parseInteger, parseOptionalFiniteNumber } from '../calcs/parse.ts';
 import { formatDb, formatDualLength, formatFixed } from '../calcs/format.ts';
 import type { LengthUnit } from '../calcs/units.ts';
+import { renderMaxSplVisual } from '../visuals/max-spl-visual.ts';
 
 function radioValue(form: HTMLFormElement, name: string): string | null {
 	return form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? null;
@@ -96,6 +97,7 @@ export function bindMaxSplForm(form: HTMLFormElement): void {
 			power.value.trim() === '' &&
 			target.value.trim() === '' &&
 			headroom.value.trim() === '',
+		onEmpty: () => renderMaxSplVisual(form, null),
 		evaluate: () => {
 			syncModeUi();
 			const currentMode = mode();
@@ -228,6 +230,8 @@ export function bindMaxSplForm(form: HTMLFormElement): void {
 				extras.push(LEA_LIMITER_DISCLAIMER);
 				copy += ' ' + formatLimiterCopy(lim);
 			}
+
+			renderMaxSplVisual(form, result);
 
 			if (result.wattsForTarget !== null && result.wattsPerBox !== null && result.dBW !== null && result.headroomDb !== null) {
 				return {

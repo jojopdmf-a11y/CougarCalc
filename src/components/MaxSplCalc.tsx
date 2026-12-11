@@ -2,6 +2,7 @@ import CalcShell from './CalcShell.tsx';
 import { HEADROOM_CHIP_DB, LEA_LIMITER_DISCLAIMER } from '../calcs/max-spl.ts';
 import { MAX_SPL_SAFETY } from '../site.ts';
 import { bindMaxSplForm } from '../islands/max-spl-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function MaxSplCalc() {
 const warning = MAX_SPL_SAFETY;
@@ -156,6 +157,7 @@ const warning = MAX_SPL_SAFETY;
 			<p className="hint">Empty skips this drawer. All four limiter fields are required together.</p>
 		</div>
 	</details>
+	<ToolVisual slot="visual" emptyMessage="Enter sensitivity and throw to see the SPL falloff." />
 </CalcShell>
 	)
 }

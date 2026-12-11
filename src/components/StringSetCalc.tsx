@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { DADDARIO_WAYBACK_SOURCE, UNIT_WEIGHT_TABLE } from '../calcs/string-tension.ts';
 import { bindStringSetForm } from '../islands/string-set-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function StringSetCalc() {
 const warning =
@@ -165,6 +166,7 @@ const extra = UNIT_WEIGHT_TABLE.filter((row) => !row.label.startsWith('EXL110'))
 			<tbody data-table-body></tbody>
 		</table>
 	</div>
+	<ToolVisual slot="visual" emptyMessage="Enter scale and strings to see the tension chart." />
 </CalcShell>
 	)
 }

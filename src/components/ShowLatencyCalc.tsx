@@ -1,6 +1,7 @@
 import CalcShell from './CalcShell.tsx';
 import { DANTE_HOP_TABLE } from '../calcs/show-latency.ts';
 import { bindShowLatencyForm } from '../islands/show-latency-ui.ts';
+import ToolVisual from './ToolVisual.tsx';
 
 export default function ShowLatencyCalc() {
 const warning =
@@ -65,6 +66,7 @@ const warning =
 			</label>
 		</div>
 	</fieldset>
+	<ToolVisual slot="visual" emptyMessage="Enter a stage to see the signal-chain timeline." />
 </CalcShell>
 	)
 }

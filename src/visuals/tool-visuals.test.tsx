@@ -5,20 +5,29 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { computeBridgePlacement } from '../calcs/bridge-placement.ts'
 import { computeCardioidSub } from '../calcs/cardioid-sub.ts'
-import { formatDb, formatFixed, formatInches, formatMeters, formatMs, formatOhms } from '../calcs/format.ts'
+import { formatDb, formatFixed, formatInches, formatLbf, formatMeters, formatMs, formatOhms } from '../calcs/format.ts'
 import { computeFretPositions, formatScaleDisplay } from '../calcs/fret-position.ts'
 import { computeFretboardRadius } from '../calcs/fretboard-radius.ts'
+import { computeGainStaging } from '../calcs/gain-staging-dbu-dbfs.ts'
+import { computeMaxSpl } from '../calcs/max-spl.ts'
 import { computeNeckTaper } from '../calcs/neck-taper.ts'
 import { computeNutSpacing } from '../calcs/nut-spacing.ts'
 import { DUNCAN_TREMBUCKER_IN, computePickupPoles } from '../calcs/pickup-poles.ts'
+import { computeSaddleCompensation } from '../calcs/saddle-compensation.ts'
 import { computeScaleCompare } from '../calcs/scale-compare.ts'
 import { VOLTAGE_70V, compute70vTap } from '../calcs/seventy-volt.ts'
+import { computeShowLatency } from '../calcs/show-latency.ts'
 import { computeSpeakerCableLoss } from '../calcs/speaker-cable-loss.ts'
 import { computeSpeakerDelay, formatDelayMsDisplay } from '../calcs/speaker-delay.ts'
 import { computeSpeakerImpedance } from '../calcs/speaker-impedance.ts'
+import { computeStringSet } from '../calcs/string-set.ts'
+import { computeStringTension } from '../calcs/string-tension.ts'
 import { computeSubMainDelay } from '../calcs/sub-main-delay.ts'
 import { computeWirelessSpacing } from '../calcs/wireless-antenna.ts'
 import SeventyPage from '../pages/audio-live-sound/70v-tap/index.tsx'
+import GainPage from '../pages/audio-live-sound/gain-staging-dbu-dbfs/index.tsx'
+import MaxSplPage from '../pages/audio-live-sound/max-spl/index.tsx'
+import LatencyPage from '../pages/audio-live-sound/show-latency/index.tsx'
 import DelayPage from '../pages/audio-live-sound/speaker-delay/index.tsx'
 import CablePage from '../pages/audio-live-sound/speaker-cable-loss/index.tsx'
 import CardioidPage from '../pages/audio-live-sound/cardioid-sub-array/index.tsx'
@@ -31,19 +40,28 @@ import RadiusPage from '../pages/guitar-building/fretboard-radius-sagitta/index.
 import NeckPage from '../pages/guitar-building/neck-taper-width/index.tsx'
 import NutSpacingPage from '../pages/guitar-building/nut-spacing-slot-width/index.tsx'
 import PickupPage from '../pages/guitar-building/pickup-pole-spacing/index.tsx'
+import SaddlePage from '../pages/guitar-building/saddle-compensation/index.tsx'
 import ScalePage from '../pages/guitar-building/scale-length-compare/index.tsx'
+import StringSetPage from '../pages/guitar-building/string-set-tension/index.tsx'
+import StringTensionPage from '../pages/guitar-building/string-tension-calculator/index.tsx'
 import { bridgePlacementSvg } from './bridge-placement-visual.ts'
 import { cardioidSubSvg } from './cardioid-sub-visual.ts'
 import { fretPositionSvg } from './fret-position-visual.ts'
 import { fretboardRadiusSvg } from './fretboard-radius-visual.ts'
+import { gainStagingSvg } from './gain-staging-visual.ts'
+import { maxSplSvg } from './max-spl-visual.ts'
 import { neckTaperSvg } from './neck-taper-visual.ts'
 import { nutSpacingSvg } from './nut-spacing-visual.ts'
 import { pickupPolesSvg } from './pickup-poles-visual.ts'
+import { saddleCompensationSvg } from './saddle-compensation-visual.ts'
 import { scaleCompareSvg } from './scale-compare-visual.ts'
 import { seventyVoltSvg } from './seventy-volt-visual.ts'
+import { showLatencySvg } from './show-latency-visual.ts'
 import { speakerCableLossSvg } from './speaker-cable-loss-visual.ts'
 import { speakerDelaySvg } from './speaker-delay-visual.ts'
 import { speakerImpedanceSvg } from './speaker-impedance-visual.ts'
+import { stringSetSvg } from './string-set-visual.ts'
+import { stringTensionSvg } from './string-tension-visual.ts'
 import { subMainDelaySvg } from './sub-main-delay-visual.ts'
 import { wirelessAntennaSvg } from './wireless-antenna-visual.ts'
 
@@ -265,6 +283,80 @@ describe('live tool visuals', () => {
 		expectVisualMatchesCard(el, formatted, `${formatted} in`)
 	})
 
+	it('gain staging draws the worked example and matches the result card', () => {
+		const el = mount(<GainPage />)
+		const result = computeGainStaging({ mode: 'analog-to-dbfs', dBu: 4, fsDbu: 24, applyRanePad: false })
+		if (!result.ok || result.dBfs === null) throw new Error('gain example failed')
+		const formatted = formatDb(result.dBfs)
+		expectVisualMatchesCard(el, formatted, `${formatted} dBFS`)
+	})
+
+	it('max SPL draws the worked example and matches the result card', () => {
+		const el = mount(<MaxSplPage />)
+		const result = computeMaxSpl({
+			sensitivityDb: 95,
+			sensitivityRef: '1w1m',
+			impedanceOhm: 8,
+			powerW: 1,
+			distance: 100,
+			distanceUnit: 'm',
+			radiation: 'point',
+			count: 1,
+			summing: 'incoherent',
+			mode: 'watts-for-target',
+			targetSpl: 85,
+			headroomDb: 3,
+			indoorNote: false,
+		})
+		if (!result.ok || result.wattsForTarget === null) throw new Error('max-spl example failed')
+		const formatted = formatFixed(result.wattsForTarget, 1)
+		expectVisualMatchesCard(el, formatted, `${formatted} W`)
+	})
+
+	it('show latency draws the worked example and matches the result card', () => {
+		const el = mount(<LatencyPage />)
+		const result = computeShowLatency({
+			stages: [{ label: 'buffer', samples: 32, sampleRate: 48000 }],
+			includeAirPath: true,
+		})
+		if (!result.ok) throw new Error('latency example failed')
+		const formatted = formatMs(result.totalMs)
+		expectVisualMatchesCard(el, formatted, `${formatted} ms`)
+	})
+
+	it('string tension draws the worked example and matches the result card', () => {
+		const el = mount(<StringTensionPage />)
+		const result = computeStringTension({
+			scale: 25.5,
+			scaleUnit: 'in',
+			frequencyHz: 329.6,
+			uwLbPerIn: null,
+			tableId: 'PL010',
+		})
+		if (!result.ok) throw new Error('tension example failed')
+		const formatted = formatLbf(result.tensionLbf)
+		expectVisualMatchesCard(el, formatted, `${formatted} lbf`)
+	})
+
+	it('string-set tension draws the worked example and matches the result card', () => {
+		const el = mount(<StringSetPage />)
+		const result = computeStringSet([
+			{ name: 'E4', scale: 25.5, scaleUnit: 'in', frequencyHz: 329.6, uwLbPerIn: null, tableId: 'PL010' },
+			{ name: 'G3', scale: 25.5, scaleUnit: 'in', frequencyHz: 196, uwLbPerIn: null, tableId: 'NW018' },
+		])
+		if (!result.ok) throw new Error('string-set example failed')
+		const formatted = formatLbf(result.totalLbf)
+		expectVisualMatchesCard(el, formatted, `${formatted} lbf`)
+	})
+
+	it('saddle compensation draws the worked example and matches the result card', () => {
+		const el = mount(<SaddlePage />)
+		const result = computeSaddleCompensation({ scale: 25.5, centsError: 5, unit: 'in' })
+		if (!result.ok) throw new Error('saddle example failed')
+		const formatted = formatInches(result.displacement)
+		expectVisualMatchesCard(el, formatted, `${formatted} in`)
+	})
+
 	it('Start blank shows a placeholder and does not crash either visual', () => {
 		for (const Page of [
 			FretPage,
@@ -281,6 +373,12 @@ describe('live tool visuals', () => {
 			ScalePage,
 			NutSpacingPage,
 			PickupPage,
+			GainPage,
+			MaxSplPage,
+			LatencyPage,
+			StringTensionPage,
+			StringSetPage,
+			SaddlePage,
 		]) {
 			const el = mount(<Page />)
 			const blank = el.querySelector<HTMLButtonElement>('[data-start-blank]')
@@ -442,6 +540,72 @@ describe('live tool visuals', () => {
 		const pickupSvg = pickupPolesSvg(pickup)
 		expect(pickupSvg.outerHTML).not.toMatch(/NaN/)
 		expect(pickupSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatInches(pickup.eToE_in)} in`)
+
+		const gain = computeGainStaging({ mode: 'analog-to-dbfs', dBu: 4, fsDbu: 24, applyRanePad: false })
+		if (!gain.ok || gain.dBfs === null) throw new Error('gain example failed')
+		const gainSvg = gainStagingSvg(gain, { mode: 'analog-to-dbfs' })
+		expect(gainSvg.outerHTML).not.toMatch(/NaN/)
+		expect(gainSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatDb(gain.dBfs)} dBFS`)
+
+		const maxSpl = computeMaxSpl({
+			sensitivityDb: 95,
+			sensitivityRef: '1w1m',
+			impedanceOhm: 8,
+			powerW: 1,
+			distance: 100,
+			distanceUnit: 'm',
+			radiation: 'point',
+			count: 1,
+			summing: 'incoherent',
+			mode: 'watts-for-target',
+			targetSpl: 85,
+			headroomDb: 3,
+			indoorNote: false,
+		})
+		if (!maxSpl.ok || maxSpl.wattsForTarget === null) throw new Error('max-spl example failed')
+		const maxSplDrawn = maxSplSvg(maxSpl)
+		expect(maxSplDrawn.outerHTML).not.toMatch(/NaN/)
+		expect(maxSplDrawn.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatFixed(maxSpl.wattsForTarget, 1)} W`,
+		)
+
+		const latency = computeShowLatency({
+			stages: [{ label: 'buffer', samples: 32, sampleRate: 48000 }],
+			includeAirPath: true,
+		})
+		if (!latency.ok) throw new Error('latency example failed')
+		const latencySvg = showLatencySvg(latency, { labels: ['buffer'] })
+		expect(latencySvg.outerHTML).not.toMatch(/NaN/)
+		expect(latencySvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatMs(latency.totalMs)} ms`)
+
+		const tension = computeStringTension({
+			scale: 25.5,
+			scaleUnit: 'in',
+			frequencyHz: 329.6,
+			uwLbPerIn: null,
+			tableId: 'PL010',
+		})
+		if (!tension.ok) throw new Error('tension example failed')
+		const tensionSvg = stringTensionSvg(tension)
+		expect(tensionSvg.outerHTML).not.toMatch(/NaN/)
+		expect(tensionSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatLbf(tension.tensionLbf)} lbf`)
+
+		const set = computeStringSet([
+			{ name: 'E4', scale: 25.5, scaleUnit: 'in', frequencyHz: 329.6, uwLbPerIn: null, tableId: 'PL010' },
+			{ name: 'G3', scale: 25.5, scaleUnit: 'in', frequencyHz: 196, uwLbPerIn: null, tableId: 'NW018' },
+		])
+		if (!set.ok) throw new Error('string-set example failed')
+		const setSvg = stringSetSvg(set)
+		expect(setSvg.outerHTML).not.toMatch(/NaN/)
+		expect(setSvg.querySelector('[data-visual-primary]')?.textContent).toBe(`${formatLbf(set.totalLbf)} lbf`)
+
+		const saddle = computeSaddleCompensation({ scale: 25.5, centsError: 5, unit: 'in' })
+		if (!saddle.ok) throw new Error('saddle example failed')
+		const saddleSvg = saddleCompensationSvg(saddle)
+		expect(saddleSvg.outerHTML).not.toMatch(/NaN/)
+		expect(saddleSvg.querySelector('[data-visual-primary]')?.textContent).toBe(
+			`${formatInches(saddle.displacement)} in`,
+		)
 	})
 
 	it('speaker impedance load labels sit below the cabinets in every mode', () => {
@@ -476,5 +640,62 @@ describe('live tool visuals', () => {
 		if (!result.ok || result.refused) throw new Error('70v multi-tap failed')
 		const svg = seventyVoltSvg(result)
 		expectLabelsBelowIcons(svg, '[data-visual-tap]', '[data-visual-speaker]')
+	})
+
+	it('gain staging dBu / dBFS / headroom sit to the right of the meter', () => {
+		const result = computeGainStaging({ mode: 'analog-to-dbfs', dBu: 4, fsDbu: 24, applyRanePad: false })
+		if (!result.ok) throw new Error('gain example failed')
+		const svg = gainStagingSvg(result, { mode: 'analog-to-dbfs' })
+		const meter = svg.querySelector('[data-visual-meter]')
+		expect(meter).toBeTruthy()
+		const meterRight = Number(meter?.getAttribute('x')) + Number(meter?.getAttribute('width'))
+		for (const sel of ['[data-visual-dbu]', '[data-visual-dbfs]', '[data-visual-headroom]']) {
+			const label = svg.querySelector(sel)
+			expect(label).toBeTruthy()
+			expect(Number(label?.getAttribute('x'))).toBeGreaterThan(meterRight)
+		}
+		expect(svg.querySelector('[data-visual-dbu]')?.textContent).toBe(`${formatDb(result.dBu ?? Number.NaN)} dBu`)
+		expect(svg.querySelector('[data-visual-dbfs]')?.textContent).toBe(`${formatDb(result.dBfs ?? Number.NaN)} dBFS`)
+		expect(svg.querySelector('[data-visual-headroom]')?.textContent).toBe(
+			`Headroom ${formatDb(result.headroomDb ?? Number.NaN)} dB`,
+		)
+	})
+
+	it('show latency stage times sit below the timeline segments', () => {
+		const result = computeShowLatency({
+			stages: [
+				{ label: 'buffer', samples: 32, sampleRate: 48000 },
+				{ label: 'dsp', ms: 1.2 },
+				{ label: 'radio', ms: 3 },
+			],
+			includeAirPath: false,
+		})
+		if (!result.ok) throw new Error('latency multi-stage failed')
+		const svg = showLatencySvg(result, { labels: ['buffer', 'dsp', 'radio'] })
+		expectLabelsBelowIcons(svg, '[data-visual-stage]', '[data-visual-stage-bar]')
+		expect([...svg.querySelectorAll('[data-visual-stage]')].map((el) => el.textContent)).toEqual(
+			result.stageMs.map((ms) => `${formatMs(ms)} ms`),
+		)
+	})
+
+	it('string-set tension values sit below the bars', () => {
+		const result = computeStringSet([
+			{ name: 'E4', scale: 25.5, scaleUnit: 'in', frequencyHz: 329.6, uwLbPerIn: null, tableId: 'PL010' },
+			{ name: 'G3', scale: 25.5, scaleUnit: 'in', frequencyHz: 196, uwLbPerIn: null, tableId: 'NW018' },
+			{ name: 'D3', scale: 25.5, scaleUnit: 'in', frequencyHz: 146.8, uwLbPerIn: null, tableId: 'NW026' },
+		])
+		if (!result.ok) throw new Error('string-set bars failed')
+		const svg = stringSetSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-string]', '[data-visual-bar]')
+		expect([...svg.querySelectorAll('[data-visual-string]')].map((el) => el.textContent)).toEqual(
+			result.strings.map((s) => `${formatLbf(s.tensionLbf)} lbf`),
+		)
+	})
+
+	it('saddle offset sits below the saddle block', () => {
+		const result = computeSaddleCompensation({ scale: 25.5, centsError: 5, unit: 'in' })
+		if (!result.ok) throw new Error('saddle example failed')
+		const svg = saddleCompensationSvg(result)
+		expectLabelsBelowIcons(svg, '[data-visual-offset]', '[data-visual-saddle]')
 	})
 })
