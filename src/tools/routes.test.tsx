@@ -55,6 +55,7 @@ function expectPodParlorWithoutCheckout() {
   const html = document.body.innerHTML
   expect(text).toContain('PodParlor')
   expect(text).toContain('Join the list')
+  expect(document.querySelector('a[href="https://podparlor.com"]')).toBeTruthy()
   expect(text).not.toContain('ClubPod')
   expect(html.toLowerCase()).not.toContain('clubpod')
   expect(text).not.toContain('Buy')

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { PodParlorSiteLink } from '../components/podparlor'
 
 export const CONTACT_EMAIL = 'hello@cougarcalc.com'
 export const EDITING_INQUIRY_MAIL = `mailto:${CONTACT_EMAIL}?subject=Podcast%20Editing%20Inquiry`
@@ -23,7 +24,9 @@ export function PodcastEditingPage() {
     <div className="podparlor service-page">
       <p className="kicker">Live service · Powered by PodParlor</p>
       <h1>Podcast editing and audio rescue</h1>
-      <p className="lede">Hands-on podcast processing, powered by PodParlor.</p>
+      <p className="lede">
+        Hands-on podcast processing, powered by <PodParlorSiteLink />.
+      </p>
       <p className="service-built-for">Built for:</p>
       <ul className="service-audience">
         <li>
@@ -194,6 +197,7 @@ export function PodcastEditingPage() {
           <dd>
             Editing and rescue use PodParlor plus hands-on review. PodParlor itself is a local Mac
             suite still coming soon — see{' '}
+            <PodParlorSiteLink>podparlor.com</PodParlorSiteLink> and{' '}
             <Link to="/apps/">the rooms on /apps/</Link> if you want to follow that build.
           </dd>
         </dl>

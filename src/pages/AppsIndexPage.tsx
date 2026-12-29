@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
 import { loungeShot, rooms, roomShots } from '../podparlor'
-import { JoinListLink, PodParlorMark, PreviewFigure, RoomName } from '../components/podparlor'
+import {
+  JoinListLink,
+  PodParlorMark,
+  PodParlorSiteLink,
+  PreviewFigure,
+  RoomName,
+} from '../components/podparlor'
 
 export function AppsIndexPage() {
   return (
@@ -21,6 +27,7 @@ export function AppsIndexPage() {
         <Link className="btn btn-ghost" to="/tools/">
           Browse free tools
         </Link>
+        <PodParlorSiteLink>Visit podparlor.com</PodParlorSiteLink>
       </p>
       <PreviewFigure shot={loungeShot} />
       <h2>The rooms</h2>
