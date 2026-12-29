@@ -1,5 +1,6 @@
 /** PodParlor copy. Facts only — see PRODUCT-NAMES. Nothing here is for sale. */
 
+export const PODPARLOR_SITE = 'https://podparlor.com'
 export const PODPARLOR_WAITLIST = 'mailto:hello@cougarcalc.com?subject=PodParlor%20waitlist'
 
 export type Shot = {

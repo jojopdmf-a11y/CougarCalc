@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Room } from '../podparlor'
 import { roomShots } from '../podparlor'
-import { JoinListLink, PreviewFigure, RoomName } from '../components/podparlor'
+import { JoinListLink, PodParlorSiteLink, PreviewFigure, RoomName } from '../components/podparlor'
 
 export function PodParlorRoomPage({ room }: { room: Room }) {
   return (
@@ -12,14 +12,15 @@ export function PodParlorRoomPage({ room }: { room: Room }) {
       </h1>
       <p className="lede">{room.job}</p>
       <p className="lede">
-        A room in the Lounge. PodParlor is a suite of native macOS 14+ apps for Apple Silicon. They
-        run locally on your Mac.
+        A room in the Lounge. <PodParlorSiteLink /> is a suite of native macOS 14+ apps for Apple
+        Silicon. They run locally on your Mac.
       </p>
       <p className="cta-row">
         <JoinListLink />
         <Link className="btn btn-ghost" to="/apps/">
           All rooms
         </Link>
+        <PodParlorSiteLink>Visit podparlor.com</PodParlorSiteLink>
       </p>
       {roomShots(room).map((shot) => (
         <PreviewFigure key={shot.src} shot={shot} />

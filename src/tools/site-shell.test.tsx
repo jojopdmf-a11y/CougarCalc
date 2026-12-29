@@ -41,6 +41,13 @@ describe('launch site shell', () => {
     renderAt('/')
     const text = document.body.textContent ?? ''
     expect(text).toContain('PodParlor')
+    expect(document.querySelector('h1 a[href="https://podparlor.com"]')).toBeTruthy()
+    expect(document.querySelector('.cta-row a[href="https://podparlor.com"]')?.textContent).toBe(
+      'Visit podparlor.com',
+    )
+    expect(
+      document.querySelector('.home-service-card a[href="https://podparlor.com"]')?.textContent,
+    ).toBe('PodParlor')
     const parlor = text.indexOf('The rooms')
     const tools = text.indexOf('Twenty-four browser calculators')
     const editing = text.indexOf('Podcast editing & audio rescue')
@@ -49,7 +56,9 @@ describe('launch site shell', () => {
     expect(editing).toBeLessThan(parlor)
     expect(tools).toBeGreaterThan(parlor)
     expect(text).toContain('Live service')
-    expect(document.querySelector('a.home-service-card')?.getAttribute('href')).toBe('/podcast-editing/')
+    expect(document.querySelector('.home-service-card a[href="/podcast-editing/"]')?.textContent).toContain(
+      'Podcast editing',
+    )
     expect(text).toContain('Audio / live sound')
     expect(text).toContain('Guitar building')
     expect(text).toContain('3D guitar visualizer (preview)')
@@ -111,6 +120,8 @@ describe('launch site shell', () => {
     expect(text).not.toContain('Local Mac apps. Keep this page short.')
     expect(text).toContain('free browser-based calculators')
     expect(text).toContain('PodParlor')
+    expect(document.querySelector('main a[href="https://podparlor.com"]')?.textContent).toBe('PodParlor')
+    expect(document.querySelector('main a[href="/apps/"]')?.textContent).toBe('Apps')
     expect(document.getElementById('contact')?.textContent).toContain('hello@cougarcalc.com')
   })
 
@@ -158,6 +169,10 @@ describe('launch site shell', () => {
     const text = document.body.textContent ?? ''
     expect(text).toContain('Podcast editing and audio rescue')
     expect(text).toContain('Hands-on podcast processing, powered by PodParlor.')
+    expect(document.querySelector('.lede a[href="https://podparlor.com"]')?.textContent).toBe('PodParlor')
+    expect(document.querySelector('.service-faq a[href="https://podparlor.com"]')?.textContent).toBe(
+      'podparlor.com',
+    )
     expect(text).toContain('Built for:')
     expect(text).toContain('editing, mastering, and distribution preparation')
     expect(text).toContain('inconsistent levels or unwanted noise')
@@ -203,7 +218,8 @@ describe('launch site shell', () => {
     expect(footerLink('/tools/')?.textContent).toBe('Free Tools')
     expect(footerLink('/audio-live-sound/')?.textContent).toBe('Audio')
     expect(footerLink('/guitar-building/')?.textContent).toBe('Guitar')
-    expect(footerLink('/apps/')?.textContent).toBe('PodParlor')
+    expect(footerLink('https://podparlor.com')?.textContent).toBe('PodParlor')
+    expect(footerLink('/apps/')?.textContent).toBe('Apps')
     expect(footerLink('/podcast-editing/')?.textContent).toBe('Podcast Editing')
     expect(footerLink('/about/')?.textContent).toBe('About')
     expect(footerLink('/methodology/')?.textContent).toBe('Methodology')

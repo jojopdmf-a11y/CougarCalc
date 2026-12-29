@@ -23,7 +23,7 @@ const SPA_HTML = `<!doctype html>
     <meta charset="UTF-8" />
     <meta
       name="description"
-      content="CougarCalc — PodParlor, local Mac podcast apps and free calculators for guitar builders and live sound."
+      content="CougarCalc — PodParlor (https://podparlor.com), local Mac podcast apps and free calculators for guitar builders and live sound."
     />
     <title>CougarCalc — PodParlor</title>
   </head>
@@ -114,6 +114,23 @@ describe('live route catalog', () => {
 			expect(route.title, route.path).not.toBe(FALLBACK_TITLE)
 			expect(route.title, route.path).toContain('CougarCalc')
 			expect(route.description.length, route.path).toBeGreaterThan(20)
+		}
+	})
+
+	it('puts https://podparlor.com in PodParlor product-page descriptions', () => {
+		const paths = [
+			'/',
+			'/apps/',
+			'/apps/the-strip/',
+			'/apps/the-decks/',
+			'/apps/the-cut/',
+			'/apps/the-roof/',
+			'/podcast-editing/',
+			'/about/',
+		]
+		for (const path of paths) {
+			const route = LIVE_ROUTES.find((row) => row.path === path)
+			expect(route?.description, path).toContain('https://podparlor.com')
 		}
 	})
 })

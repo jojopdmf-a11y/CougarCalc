@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
 import { loungeShot, rooms } from '../podparlor'
-import { JoinListLink, PodParlorMark, PreviewFigure, RoomName } from '../components/podparlor'
+import {
+  JoinListLink,
+  PodParlorMark,
+  PodParlorSiteLink,
+  PreviewFigure,
+  RoomName,
+} from '../components/podparlor'
 
 export function HomePage() {
   return (
@@ -23,16 +29,21 @@ export function HomePage() {
         <Link className="btn btn-ghost" to="/tools/">
           Browse free tools
         </Link>
+        <PodParlorSiteLink>Visit podparlor.com</PodParlorSiteLink>
       </p>
-      <Link className="home-service-card" to="/podcast-editing/">
+      <article className="home-service-card">
         <p className="soon">Live service</p>
-        <h2>Podcast editing &amp; audio rescue</h2>
+        <h2>
+          <Link to="/podcast-editing/">Podcast editing &amp; audio rescue</Link>
+        </h2>
         <p>
-          Hands-on episode edits and strip-and-remix rescue, powered by PodParlor. Per-episode
-          pricing for people who need a show finished now.
+          Hands-on episode edits and strip-and-remix rescue, powered by <PodParlorSiteLink />.
+          Per-episode pricing for people who need a show finished now.
         </p>
-        <p className="home-service-more">See editing and rescue</p>
-      </Link>
+        <p className="home-service-more">
+          <Link to="/podcast-editing/">See editing and rescue</Link>
+        </p>
+      </article>
       <PreviewFigure shot={loungeShot} />
       <h2>The rooms</h2>
       <div className="room-grid">

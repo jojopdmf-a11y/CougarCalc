@@ -9,7 +9,7 @@ import {
 	GUITAR_CATEGORY,
 	GUITAR_TOOLS,
 } from '../data/catalog.ts';
-import { rooms } from '../podparlor.ts';
+import { PODPARLOR_SITE, rooms } from '../podparlor.ts';
 import {
 	AUDIO_HUB_DESCRIPTION,
 	DELAY_LEDE,
@@ -117,7 +117,7 @@ export const HOME_META: RouteMeta = {
 	path: '/',
 	title: FALLBACK_TITLE,
 	description:
-		'CougarCalc — PodParlor, local Mac podcast apps and free calculators for guitar builders and live sound.',
+		`CougarCalc — PodParlor (${PODPARLOR_SITE}), local Mac podcast apps and free calculators for guitar builders and live sound.`,
 };
 
 export const NOT_FOUND_META: RouteMeta = {
@@ -147,12 +147,12 @@ export const LIVE_ROUTES: RouteMeta[] = [
 		path: '/apps/',
 		title: withSiteName('PodParlor'),
 		description:
-			'PodParlor is a suite of native macOS 14+ apps for Apple Silicon. The Lounge is the hub. Four rooms run locally on your Mac. Coming soon.',
+			`PodParlor is a suite of native macOS 14+ apps for Apple Silicon. The Lounge is the hub. Four rooms run locally on your Mac. Coming soon. Visit ${PODPARLOR_SITE}.`,
 	},
 	...rooms.map((room) => ({
 		path: `${room.path.endsWith('/') ? room.path : `${room.path}/`}`,
 		title: roomTitle(room.word),
-		description: `${room.job} A room in PodParlor, native macOS 14+ apps for Apple Silicon. Coming soon.`,
+		description: `${room.job} A room in PodParlor, native macOS 14+ apps for Apple Silicon. Coming soon. Visit ${PODPARLOR_SITE}.`,
 	})),
 	{
 		path: '/tools/',
@@ -182,13 +182,13 @@ export const LIVE_ROUTES: RouteMeta[] = [
 		path: '/podcast-editing/',
 		title: withSiteName('Podcast editing'),
 		description:
-			'Hands-on podcast editing and strip-and-remix audio rescue, powered by PodParlor. Per-episode pricing by raw recording length, including a free 2-minute rescue sample check.',
+			`Hands-on podcast editing and strip-and-remix audio rescue, powered by PodParlor (${PODPARLOR_SITE}). Per-episode pricing by raw recording length, including a free 2-minute rescue sample check.`,
 	},
 	{
 		path: '/about/',
 		title: withSiteName('About'),
 		description:
-			'CougarCalc is a focused toolbox of free browser-based calculators for audio and live-sound engineers and guitar builders, alongside PodParlor local Mac podcast apps.',
+			`CougarCalc is a focused toolbox of free browser-based calculators for audio and live-sound engineers and guitar builders, alongside PodParlor (${PODPARLOR_SITE}) local Mac podcast apps.`,
 	},
 	{
 		path: '/methodology/',

@@ -1,11 +1,28 @@
-import { PODPARLOR_WAITLIST, type RoomWord, type Shot } from '../podparlor'
+import type { ReactNode } from 'react'
+import { PODPARLOR_SITE, PODPARLOR_WAITLIST, type RoomWord, type Shot } from '../podparlor'
+
+export function PodParlorSiteLink({
+  children = 'PodParlor',
+  className,
+}: {
+  children?: ReactNode
+  className?: string
+}) {
+  return (
+    <a className={className} href={PODPARLOR_SITE}>
+      {children}
+    </a>
+  )
+}
 
 export function PodParlorMark() {
   return (
-    <span className="podparlor-mark">
-      <span className="tile" aria-hidden="true">P</span>
-      <span className="name">Pod<span className="accent">Parlor</span></span>
-    </span>
+    <PodParlorSiteLink className="podparlor-mark-link">
+      <span className="podparlor-mark">
+        <span className="tile" aria-hidden="true">P</span>
+        <span className="name">Pod<span className="accent">Parlor</span></span>
+      </span>
+    </PodParlorSiteLink>
   )
 }
 
